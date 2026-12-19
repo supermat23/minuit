@@ -5,13 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MINUIT — Bureau des affaires non résolues</title>
 <meta name="claude:search" content="Jeu d’enquête criminelle en français. Chaque nuit, un dossier généré : lisez les pièces, épinglez des indices, reliez-les pour confondre le coupable parmi les suspects. Ambiance polar nordique, pistes trompeuses, mandat d’arrêt final. Proche d’un jeu de déduction ou d’un escape game papier.">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a0f14">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MINUIT">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="description" content="Chaque nuit, un dossier criminel. Scène, profil, science, ombres. Reliez les indices, confondez le coupable. Aucun retour en arrière.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f14'/%3E%3Ccircle cx='13' cy='13' r='7' fill='none' stroke='%234fd0d8' stroke-width='2.4'/%3E%3Cline x1='18' y1='18' x2='26' y2='26' stroke='%23c2323a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -606,6 +599,18 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 @media (max-width:420px){.brand .ic{display:none}}
 .name-input{width:100%;margin:10px 0 6px;padding:12px;border-radius:6px;border:1px solid rgba(79,208,216,.4);background:#0b1218;color:var(--creme);font-size:15px;font-family:var(--font-doc)}
 .prof-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--creme-doux);margin-bottom:10px;flex-wrap:wrap}.prof-line button{padding:4px 10px;border:1px solid rgba(79,208,216,.4);border-radius:5px;font-size:11px;color:var(--uv-pale)}
+.r-common{--rc:#9fb0bd}.r-rare{--rc:#6f9fd8}.r-epic{--rc:#b58cf0}.r-legend{--rc:#f6bd60}.r-ultimate{--rc:#e0454e}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.ach{position:relative;display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:7px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.09);opacity:.74}
+.ach.got{opacity:1;background:linear-gradient(165deg,var(--slate2),var(--slate));border-color:var(--rc)}
+.ach.got.r-ultimate{box-shadow:0 0 16px rgba(224,69,78,.4)}
+.ach>div{min-width:0;padding-right:58px}.ach-ic{font-size:23px;width:30px;text-align:center;flex:none;line-height:1.2}
+.ach b{display:block;font-size:12.5px;font-family:var(--font-titre);color:var(--creme);letter-spacing:.02em}
+.ach-d{display:block;font-size:11px;color:var(--creme-doux);line-height:1.5;margin-top:2px}
+.ach em{font-style:normal;font-size:9.5px;color:var(--creme-faible);font-family:var(--font-doc)}
+.ach-r{position:absolute;top:8px;right:9px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--rc)}
+.ach-p,.ach-bar{display:block;height:5px;border-radius:3px;background:#05090c;overflow:hidden;margin:6px 0 3px}
+.ach-bar{height:7px;margin:0 0 12px}.ach-p i,.ach-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--uv-fonce),var(--uv))}
 </style>
 </head>
 <body>
@@ -1132,12 +1137,13 @@ let settings=store.get('minuit_settings',{sound:true,lastMode:'daily'});
 let meta=store.get('minuit_meta',{streak:0,lastDailyWin:'',best:0});
 let archive=store.get('minuit_archive',[]);
 if(!Array.isArray(archive))archive=[];
+let prog=store.get('minuit_ach',null);if(!prog||typeof prog!=='object')prog={};if(!prog.u||typeof prog.u!=='object')prog.u={};if(!prog.s||typeof prog.s!=='object')prog.s={};
 let state=null,C=null;
-let ui={view:'briefing',reading:false,docId:null,tab:'docs',accused:null,motive:null,modal:null,freshDed:null,dedLink:null,archFilter:'all',archSort:'recent',archQuery:'',archId:null,catFilter:null};
+let ui={view:'briefing',reading:false,docId:null,tab:'docs',accused:null,motive:null,modal:null,freshDed:null,dedLink:null,archFilter:'all',archSort:'recent',archQuery:'',archId:null,catFilter:null,achF:'all'};
 const dailySeed=()=>'MINUIT-'+todayStr();
 function freshState(seed,mode,diff){return{seed,mode,diff,started:false,read:[],solved:[],selection:[],cred:100,hints:DIFFS[diff].hints,seals:3,fails:0,failStreak:0,wrong:[],cleared:[],finished:null,score:0,elapsed:0,newDocs:[],journal:[],notes:'',created:todayStr(),recordId:null}}
 const slotKey=st=>st.mode==='daily'?'minuit_daily_'+st.created:'minuit_free';
-function save(){if(state)store.set(slotKey(state),state);store.set('minuit_settings',settings);store.set('minuit_meta',meta);store.set('minuit_archive',archive.slice(0,220))}
+function save(){if(state)store.set(slotKey(state),state);store.set('minuit_settings',settings);store.set('minuit_meta',meta);store.set('minuit_archive',archive.slice(0,220));store.set('minuit_ach',prog)}
 function loadSlot(mode){
   if(mode==='daily'){const st=store.get('minuit_daily_'+todayStr(),null);if(st&&st.seed===dailySeed()&&DIFFS[st.diff])return st;return freshState(dailySeed(),'daily','normal')}
   const st=store.get('minuit_free',null);if(st&&st.seed&&DIFFS[st.diff])return st;return null;
@@ -1160,6 +1166,169 @@ function rankOf(s){return s>=125?'Maître Limier':s>=105?'Profiler':s>=85?'Inspe
 function canNewCase(){const f=loadSlot('free');if(f&&f.started&&!f.finished)return{ok:false,reason:'Le dossier libre en cours doit être mené à son terme. On n’abandonne pas une enquête.'};return{ok:true}}
 function logJournal(kind,a,b,ok,note){state.journal.push({t:state.elapsed,kind,a:a||'',b:b||'',ok:!!ok,note:note||''});if(state.journal.length>80)state.journal=state.journal.slice(-80)}
 
+/* ══════════ SUCCÈS ══════════ */
+const RAR={common:'Commun',rare:'Rare',epic:'Épique',legend:'Légendaire',ultimate:'Ultime'},RK=Object.keys(RAR);
+const ACH=[];
+const ADD=(id,name,desc,icon,rar,t,p)=>ACH.push({id,name,desc,icon,rar,t,p});
+const pl=(n,a,b)=>n+' '+(n>1?b:a);
+const FAM=(key,fmt,rows)=>rows.forEach(([n,name,icon,rar])=>ADD(key+'_'+n,name,fmt(n),icon,rar,x=>x.v[key]>=n,x=>[x.v[key]||0,n]));
+FAM('plays',n=>'Terminer '+pl(n,'dossier','dossiers'),[[1,'Première nuit','🌙','common'],[5,'Habitué du bureau','🗂️','common'],[10,'Enquêteur régulier','🔎','rare'],[25,'Dossier après dossier','📚','rare'],[50,'Vétéran du bureau','🎖️','epic'],[100,'Cent nuits blanches','🌃','epic'],[250,'Insomniaque notoire','🦉','legend'],[500,'Veilleur éternel','🕯️','legend'],[1000,'Gardien de minuit','🕛','legend']]);
+FAM('wins',n=>'Résoudre '+pl(n,'dossier','dossiers'),[[1,'Affaire classée','🏆','common'],[5,'Sceau du parquet','📜','common'],[10,'Limier','🐕','rare'],[25,'Légende du bureau','⭐','epic'],[50,'Terreur des coupables','😈','epic'],[100,'Centurion','💯','legend'],[250,'Intraitable','🗡️','legend'],[500,'Mythe vivant','🌟','legend']]);
+FAM('losses',n=>'Perdre '+pl(n,'dossier','dossiers'),[[1,'Affaire non résolue','🌫️','common'],[5,'Dossiers froids','🧊','common'],[25,'Cimetière des affaires','🪦','rare']]);
+FAM('links',n=>'Établir '+pl(n,'lien','liens'),[[1,'Premier fil','🧵','common'],[10,'Pelote de laine','🧶','common'],[50,'Toile d’araignée','🕸️','rare'],[200,'Tisseur de preuves','🪡','epic'],[500,'Liège saturé','📌','epic'],[2000,'Labyrinthe de ficelle','🌀','legend']]);
+FAM('badLinks',n=>'Rater '+pl(n,'lien','liens'),[[1,'Fausse route','🚧','common'],[10,'Tâtonnements','🙈','common'],[50,'Mauvaise piste','🤥','rare'],[200,'Obstination','🧱','epic'],[1000,'Têtu comme un mur','🐂','legend']]);
+FAM('bonusLinks',n=>'Établir '+pl(n,'lien secondaire','liens secondaires'),[[1,'Fil secondaire','🪢','common'],[5,'Détails qui comptent','🔍','rare'],[25,'Souci du détail','🧐','epic'],[100,'Maniaque du détail','🧬','legend']]);
+FAM('hints',n=>'Utiliser '+pl(n,'intuition','intuitions'),[[1,'Intuition','💡','common'],[10,'Sixième sens','👁️','rare'],[50,'Voyant sans boule de cristal','🔮','epic']]);
+FAM('docsRead',n=>'Lire '+pl(n,'pièce','pièces')+' du dossier',[[10,'Lecteur','📖','common'],[100,'Rat de dossiers','🐀','rare'],[500,'Bibliothécaire','🏛️','epic'],[2000,'Mémoire d’archiviste','🗄️','legend']]);
+FAM('dailyWins',n=>'Résoudre '+pl(n,'dossier du jour','dossiers du jour'),[[1,'Le dossier du jour','📅','common'],[7,'Semaine bouclée','🗓️','rare'],[30,'Mois sous surveillance','📆','epic'],[100,'Sentinelle de minuit','🛎️','legend']]);
+FAM('streak',n=>'Atteindre une série quotidienne de '+pl(n,'jour','jours'),[[2,'Deux nuits de suite','🔥','common'],[3,'Trois nuits de suite','🔥','common'],[7,'Semaine de feu','🔥','rare'],[14,'Quinzaine obstinée','🔥','epic'],[30,'Un mois sans faillir','🌋','legend'],[60,'Deux mois sans faillir','☄️','legend'],[100,'Cent jours','🌠','legend']]);
+FAM('occWins',n=>'Résoudre '+pl(n,'affaire ésotérique','affaires ésotériques'),[[1,'Sceptique converti','🔮','common'],[5,'Chasseur d’ombres','🕯️','rare'],[25,'Exorciste en chef','⛪','epic']]);
+FAM('perfects',n=>'Réussir '+pl(n,'dossier parfait','dossiers parfaits')+' (tout lu, tout relié, zéro erreur, zéro intuition, zéro sceau brisé)',[[1,'Dossier parfait','💎','legend'],[3,'Obsessionnel','🏅','legend'],[10,'Perfection mécanique','🤖','legend']]);
+FAM('cleared',n=>'Disculper '+pl(n,'suspect','suspects')+' par un alibi recoupé',[[1,'Blanchi','🧼','common'],[10,'Avocat de la défense','⚖️','rare'],[50,'Présomption d’innocence','🕊️','epic']]);
+FAM('wrongAcc',n=>'Accuser '+pl(n,'innocent','innocents'),[[1,'Erreur judiciaire','🚔','common'],[5,'Parquet pressé','🔨','rare'],[20,'Fabrique de coupables','🪓','epic']]);
+FAM('arch',n=>'Conserver '+pl(n,'dossier','dossiers')+' aux archives',[[10,'Premières archives','🗃️','common'],[50,'Tiroir plein','🗄️','rare'],[100,'Salle des archives','📚','epic'],[220,'Archives saturées','🏛️','legend']]);
+FAM('sec',n=>'Cumuler '+pl(n/3600,'heure','heures')+' d’enquête',[[3600,'Une heure sur le terrain','⏱️','common'],[36000,'Dix heures de filature','⌛','rare'],[180000,'Cinquante heures de planque','🛌','epic'],[360000,'Cent heures de veille','🧿','legend']]);
+FAM('kinds',n=>'Résoudre '+n+' types de crime différents',[[4,'Polyvalent','🎭','rare'],[8,'Tous les crimes','🩸','epic']]);
+FAM('locs',n=>'Résoudre des affaires dans '+n+' lieux différents',[[5,'Globe-trotter','🧭','rare'],[10,'Tour de France du crime','🗺️','epic'],[16,'Cartographe de la nuit','📍','legend']]);
+FAM('colds',n=>'Rouvrir '+n+' dossiers anciens différents',[[5,'Fouineur d’archives','🗂️','rare'],[9,'Mémoire du bureau','🧠','epic']]);
+FAM('vics',n=>'Venger '+n+' victimes différentes',[[6,'Porteur de deuil','🥀','rare'],[12,'Toutes les victimes','🕊️','epic']]);
+FAM('mots',n=>'Démasquer '+n+' mobiles différents',[[6,'Psychologue du crime','🧩','rare'],[12,'Tous les mobiles','🎯','epic']]);
+FAM('bestScore',n=>'Obtenir un score de '+n+' sur un dossier classé',[[40,'Enquêteur tenace','🔦','common'],[62,'Limier confirmé','🐾','common'],[85,'Inspecteur de première classe','🎗️','rare'],[105,'Profileur','🧠','epic'],[125,'Maître limier','👑','legend'],[140,'Score maximal','💠','legend']]);
+FAM('bestWinStreak',n=>'Enchaîner '+n+' victoires consécutives',[[3,'Sur ma lancée','🔥','rare'],[5,'Série noire… pour eux','💪','epic'],[10,'Rouleau compresseur','🚜','legend'],[25,'Invaincu','🛡️','legend']]);
+FAM('bestRun',n=>'Établir '+n+' liens d’affilée sans erreur',[[3,'Fil continu','🧵','common'],[6,'Enchaînement','⛓️','rare'],[10,'Déduction en cascade','🌊','epic'],[15,'Sans une fausse note','🎼','legend']]);
+FAM('nA',n=>'Débloquer '+n+' succès',[[10,'Collectionneur','📦','common'],[25,'Chasseur de trophées','🗃️','rare'],[50,'Archiviste des exploits','🏺','epic'],[75,'Maître du jeu','🏆','epic'],[100,'Légende de MINUIT','🔱','legend']]);
+ADD('sans_faute','Sans-faute','Résoudre un dossier sans rater un seul lien','🎯','rare',x=>x.w&&!x.fl);
+ADD('sans_intuition','À l’instinct','Résoudre un dossier sans utiliser d’intuition','🧠','common',x=>x.w&&!x.h);
+ADD('sceaux_intacts','Parquet satisfait','Résoudre un dossier sans briser un sceau','📜','common',x=>x.w&&!x.sb);
+ADD('sur_le_fil','Dernier sceau','Gagner avec un seul sceau restant','🕯️','rare',x=>x.w&&x.S.seals===1);
+ADD('erreur_jeunesse','Erreur de jeunesse','Gagner après avoir accusé un innocent','🤕','common',x=>x.w&&(x.S.wrong||[]).length>0);
+ADD('plafond','Crédibilité au plafond','Atteindre 140 de crédibilité','📈','epic',x=>x.started&&x.S.cred>=140);
+ADD('cred_intacte','Réputation intacte','Gagner avec au moins 100 de crédibilité','🛡️','rare',x=>x.w&&x.S.cred>=100);
+ADD('cred_miettes','Crédibilité en miettes','Perdre un dossier faute de crédibilité','💔','common',x=>x.lost&&x.S.cred<=0);
+ADD('trois_sceaux','Trois sceaux brisés','Perdre un dossier après trois mandats rejetés','🔨','common',x=>x.lost&&x.S.seals<=0);
+ADD('revanche','Revanche','Gagner juste après une défaite','🔁','rare',x=>x.w&&x.P.prevRes==='lose');
+ADD('fiasco','Fiasco','Perdre un dossier sans avoir établi une seule déduction','🫠','rare',x=>x.lost&&x.mc===0);
+ADD('si_pres','Si près du but','Perdre un dossier alors que le mandat était déverrouillé','😖','common',x=>x.lost&&x.sv('l8'));
+ADD('intuition_epuisee','Plus une idée','Épuiser toutes ses intuitions dans un dossier','💤','common',x=>x.started&&x.S.hints===0);
+ADD('vite_fait','Pas de temps à perdre','Gagner en moins de 15 minutes','⏱️','common',x=>x.w&&x.el<900);
+ADD('dix_min','Dix minutes chrono','Gagner en moins de 10 minutes','⌚','rare',x=>x.w&&x.el<600);
+ADD('cinq_min','Cinq minutes','Gagner en moins de 5 minutes','⚡','epic',x=>x.w&&x.el<300);
+ADD('flash','Flash','Gagner en moins de 3 minutes','🌩️','legend',x=>x.w&&x.el<180);
+ADD('instantane','Instantané','Gagner en moins de 90 secondes','💨','legend',x=>x.w&&x.el<90);
+ADD('siege','Siège patient','Gagner après plus d’une heure d’enquête','🐢','common',x=>x.w&&x.el>3600);
+ADD('dossier_complet','Dossier complet','Établir tous les liens d’un dossier, principaux et secondaires','🗂️','rare',x=>x.w&&x.all);
+ADD('complet_propre','Complet et propre','Établir tous les liens d’un dossier sans en rater un seul','✨','epic',x=>x.w&&x.all&&!x.fl);
+ADD('tout_lu','Rien laissé au hasard','Lire toutes les pièces d’un même dossier','📚','rare',x=>x.started&&x.rd);
+ADD('nv_facile','Niveau Enquêteur','Résoudre un dossier en difficulté Enquêteur','🟢','common',x=>x.w&&x.d==='facile');
+ADD('nv_normal','Niveau Inspecteur','Résoudre un dossier en difficulté Inspecteur','🔵','common',x=>x.w&&x.d==='normal');
+ADD('nv_difficile','Niveau Profiler','Résoudre un dossier en difficulté Profiler','🟣','rare',x=>x.w&&x.d==='difficile');
+ADD('nv_cauchemar','Niveau Cauchemar','Résoudre un dossier en difficulté Cauchemar','🩸','epic',x=>x.w&&x.d==='cauchemar');
+ADD('tous_niveaux','Quatre niveaux','Résoudre au moins un dossier à chaque difficulté','🎚️','rare',x=>x.cnt('dS')>=4);
+ADD('caum_sans_filet','Sans filet','Gagner en Cauchemar sans utiliser l’unique intuition','🪢','epic',x=>x.w&&x.d==='cauchemar'&&!x.h);
+ADD('caum_sans_faute','Cauchemar sans fausse note','Gagner en Cauchemar sans rater un seul lien','😈','legend',x=>x.w&&x.d==='cauchemar'&&!x.fl);
+ADD('occulte_propre','Exorcisme sans bavure','Résoudre une affaire ésotérique sans rater un lien','🕯️','legend',x=>x.w&&x.C.occ&&!x.fl);
+ADD('deux_rites','Cercle et séance','Résoudre un rituel occulte et une séance fatale','🔮','rare',x=>!!(x.P.kS&&x.P.kS.occulte&&x.P.kS.seance));
+ADD('eclipse_neige','Éclipse sur la neige','Résoudre une affaire ésotérique en pleine tempête de neige','🌑','rare',x=>x.w&&x.C.occ&&x.C.loc.climat==='snow');
+ADD('neige','Sous la neige','Résoudre une affaire en plein hiver polaire','❄️','common',x=>x.w&&x.C.loc.climat==='snow');
+ADD('pluie','Sous la pluie','Résoudre une affaire sous la pluie battante','🌧️','common',x=>x.w&&x.C.loc.climat==='rain');
+ADD('siecle_dernier','Dossier du siècle dernier','Résoudre une affaire liée à un dossier de l’an 2000 ou avant','📼','rare',x=>x.w&&x.C.cold.annee<=2000);
+ADD('capuche','L’homme à la capuche','Confondre un coupable qui porte une capuche','🥷','epic',x=>x.w&&x.C.culprit.hat==='hood');
+ADD('jour_sans_faute','Courrier du jour sans faute','Résoudre le dossier du jour sans rater un lien','📬','rare',x=>x.w&&x.S.mode==='daily'&&!x.fl);
+ADD('hors_programme','Hors programme','Résoudre un dossier libre','🎲','common',x=>x.w&&x.S.mode==='free');
+ADD('double_jour','Jour et nuit','Terminer le dossier du jour et un dossier libre le même jour','☯️','rare',x=>x.P.dayD>0&&x.P.dayF>0);
+ADD('piege','Piège à indices','Tomber dans un indice leurre','🪤','common',x=>x.S.dec>0);
+ADD('tous_leurres','Collectionneur de leurres','Tomber dans les quatre leurres différents','🎭','epic',x=>x.cnt('decS')>=4);
+ADD('esprit_clair','Esprit clair','Gagner sans tomber dans un seul leurre','🧊','common',x=>x.w&&!x.S.dec);
+ADD('porte_close','Porte close','Tenter un lien verrouillé trop tôt','🔒','common',x=>x.S.lockTry>0);
+ADD('verrou_force','Verrou forcé','Établir le lien du numéro de service','🔓','rare',x=>x.sv('lv1'));
+ADD('trois_verrous','Les trois verrous','Établir les trois liens issus des auditions complémentaires','🗝️','epic',x=>x.sv('lv1')&&x.sv('lv2')&&x.sv('lm2'));
+ADD('menteur','Menteur démasqué','Démasquer le suspect qui ment sur son départ','🤥','common',x=>x.sv('lm'));
+ADD('alibis_blindes','Alibis blindés','Recouper tous les alibis recoupables d’un dossier','🔗','rare',x=>{const l=x.C.links.filter(q=>/^ca\d/.test(q.id));return l.length>0&&l.every(q=>x.sv(q.id))});
+ADD('reaudition','Seconde audition','Lire une audition complémentaire','🎤','common',x=>x.S.read.includes('reaud_k')||x.S.read.includes('reaud_l'));
+ADD('carnet','Carnet ouvert','Écrire dans le carnet de l’enquêteur','✍️','common',x=>x.v.maxNotes>0);
+ADD('chroniqueur','Chroniqueur','Écrire plus de 200 caractères dans le carnet','📓','rare',x=>x.v.maxNotes>200);
+ADD('romancier','Romancier','Écrire plus de 1000 caractères dans le carnet','📖','epic',x=>x.v.maxNotes>1000);
+ADD('nuit','Oiseau de nuit','Enquêter entre minuit et 5 h du matin','🌙','common',x=>x.started&&x.n.getHours()<5);
+ADD('matin','Lève-tôt','Enquêter entre 5 h et 7 h du matin','🌅','common',x=>x.started&&x.n.getHours()>=5&&x.n.getHours()<7);
+ADD('midi','Pause déjeuner','Enquêter entre 12 h et 14 h','🍽️','common',x=>x.started&&x.n.getHours()>=12&&x.n.getHours()<14);
+ADD('weekend','Week-end au bureau','Enquêter un samedi ou un dimanche','📅','common',x=>x.started&&[0,6].includes(x.n.getDay()));
+ADD('vendredi13','Vendredi 13','Enquêter un vendredi 13','🐈‍⬛','rare',x=>x.started&&x.n.getDay()===5&&x.n.getDate()===13);
+ADD('halloween','Nuit d’Halloween','Enquêter le 31 octobre','🎃','rare',x=>x.started&&x.n.getMonth()===9&&x.n.getDate()===31);
+ADD('noel','Trêve de Noël','Enquêter le 25 décembre','🎄','rare',x=>x.started&&x.n.getMonth()===11&&x.n.getDate()===25);
+ADD('nouvel_an','Vœux du Nouvel An','Enquêter le 1er janvier','🎆','rare',x=>x.started&&x.n.getMonth()===0&&x.n.getDate()===1);
+ADD('quatorze','Quatorze juillet','Enquêter le 14 juillet','🎇','rare',x=>x.started&&x.n.getMonth()===6&&x.n.getDate()===14);
+ADD('poisson','Poisson d’avril','Enquêter le 1er avril','🐟','rare',x=>x.started&&x.n.getMonth()===3&&x.n.getDate()===1);
+ADD('bissextile','Un jour de plus','Enquêter un 29 février','🗓️','epic',x=>x.started&&x.n.getMonth()===1&&x.n.getDate()===29);
+ADD('minuit_pile','Minuit pile','Enquêter à minuit pile, à la minute près','🕛','legend',x=>x.started&&x.n.getHours()===0&&x.n.getMinutes()===0);
+ADD('identite','Identité','Choisir son nom d’enquêteur','🪪','common',x=>!!x.name);
+ADD('homonyme','Homonyme','Confondre un coupable qui porte votre prénom','👥','epic',x=>!!(x.w&&x.name&&x.name.split(' ')[0].toLowerCase()===x.C.culprit.prenom.toLowerCase()));
+ADD('palindrome','Numérologie','Résoudre un dossier dont le numéro est un palindrome','🔢','rare',x=>{const q=x.C.no.replace(/\D/g,'');return x.w&&q===[...q].reverse().join('')});
+ADD('quatre_pareils','Quatre pareils','Résoudre un dossier dont le numéro a quatre chiffres identiques','🎰','legend',x=>x.w&&/^(\d)\1{3}$/.test(x.C.no.replace(/\D/g,'')));
+ADD('export','Copie conforme','Exporter vos archives','💾','common',x=>x.v.exports>0);
+ADD('import','Transfert de dossier','Importer un historique','📥','common',x=>x.v.imports>0);
+ADD('partage','Faites circuler','Copier un bilan pour le partager','📤','common',x=>x.v.shares>0);
+ADD('manuel','Lecteur de notice','Ouvrir le manuel de l’enquêteur','❓','common',x=>x.v.help>0);
+ADD('archiviste','Archiviste','Rouvrir un dossier classé depuis les archives','🗄️','common',x=>x.v.recOpen>0);
+ADD('reprise','Reprise de nuit','Reprendre une enquête en cours','🌒','common',x=>x.v.resumes>0);
+ADD('silence','Silence radio','Résoudre un dossier avec le son coupé','🔇','common',x=>x.w&&!settings.sound);
+ADD('trois_jour','Trois dans la journée','Terminer 3 dossiers le même jour','📚','rare',x=>x.P.dayN>=3);
+ADD('cinq_jour','Insomniaque','Terminer 5 dossiers le même jour','🦉','epic',x=>x.P.dayN>=5);
+ADD('dix_jour','Nuit blanche','Terminer 10 dossiers le même jour','🌃','legend',x=>x.P.dayN>=10);
+ADD('ach_all','Maître de MINUIT','Débloquer tous les autres succès','👑','ultimate',x=>ACH.every(a=>a.id==='ach_all'||prog.u[a.id]));
+function inc(k,n=1){prog.s[k]=(prog.s[k]||0)+n}
+function addSet(k,v){const o=prog.s[k]&&typeof prog.s[k]==='object'?prog.s[k]:(prog.s[k]={});o[v]=1}
+function perfect(S){return S.finished==='win'&&S.solved.length===C.links.length&&!S.fails&&S.hints===DIFFS[S.diff].hints&&S.seals===3&&C.docs.every(d=>S.read.includes(d.id))}
+function achVals(){const P=prog.s,cn=k=>Object.keys(P[k]||{}).length;
+  return Object.assign({},P,{arch:archive.length,streak:Math.max(P.bestStreak||0,meta.streak||0),kinds:cn('kS'),locs:cn('lS'),colds:cn('cS'),vics:cn('vS'),mots:cn('mS'),nA:Object.keys(prog.u).length,
+    bestRun:Math.max(P.bestRun||0,(state&&state.bestRun)||0),maxNotes:Math.max(P.maxNotes||0,(state&&(state.notes||'').length)||0)})}
+function endStats(res){
+  const S=state,P=prog.s,win=res==='win',d=todayStr();
+  inc('plays');inc(win?'wins':'losses');P.sec=(P.sec||0)+S.elapsed;
+  if(P.dayK!==d){P.dayK=d;P.dayN=0;P.dayD=0;P.dayF=0}
+  P.dayN++;S.mode==='daily'?P.dayD++:P.dayF++;
+  P.prevRes=P.lastRes||'';P.lastRes=res;
+  if(win){P.winStreak=(P.winStreak||0)+1;P.bestWinStreak=Math.max(P.bestWinStreak||0,P.winStreak);
+    if(S.mode==='daily')inc('dailyWins');if(C.occ)inc('occWins');
+    addSet('kS',C.crime.kind);addSet('lS',C.loc.nom);addSet('cS',C.cold.id);addSet('vS',C.vic.nom);addSet('mS',C.motif.id);addSet('dS',S.diff);
+    P.bestScore=Math.max(P.bestScore||0,S.score);if(perfect(S))inc('perfects')}
+  else P.winStreak=0;
+}
+function mergeProg(o){
+  if(!o||typeof o!=='object')return 0;let n=0;const ids=new Set(ACH.map(a=>a.id)),u=o.u&&typeof o.u==='object'?o.u:{},t=o.s&&typeof o.s==='object'?o.s:{};
+  Object.keys(u).forEach(k=>{if(ids.has(k)&&!prog.u[k]){prog.u[k]=Number(u[k])||Date.now();n++}});
+  Object.keys(t).forEach(k=>{if(!/^[a-zA-Z]{1,14}$/.test(k))return;const v=t[k];
+    if(typeof v==='number'&&isFinite(v))prog.s[k]=Math.max(prog.s[k]||0,v);
+    else if(/S$/.test(k)&&v&&typeof v==='object'){Object.keys(v).slice(0,60).forEach(q=>addSet(k,String(q).slice(0,60)))}});
+  return n}
+let achBusy=false;
+function checkAch(){
+  if(!state||!C||achBusy)return;achBusy=true;
+  try{
+    const S=state,P=prog.s,v0=achVals();P.bestStreak=v0.streak;P.bestRun=v0.bestRun;P.maxNotes=v0.maxNotes;
+    const w=S.finished==='win',all=[];
+    const x={S,C,P,n:new Date(),w,lost:S.finished==='lose',started:!!S.started,name:settings.name||'',el:S.elapsed,fl:S.fails,d:S.diff,sb:3-S.seals,h:DIFFS[S.diff].hints-S.hints,mc:mainCount(),
+      all:S.solved.length===C.links.length,rd:C.docs.every(d=>S.read.includes(d.id)),cnt:k=>Object.keys(P[k]||{}).length,sv:id=>S.solved.includes(id)};
+    for(let i=0;i<3;i++){
+      x.v=achVals();const fresh=[];
+      ACH.forEach(a=>{if(prog.u[a.id])return;let ok=false;try{ok=!!a.t(x)}catch(e){}if(ok){prog.u[a.id]=Date.now();fresh.push(a)}});
+      all.push(...fresh);if(!fresh.length)break}
+    if(all.length){save();
+      all.slice(0,2).forEach(a=>toast(`<b>Succès : ${esc(a.name)}</b> ${a.icon} · ${RAR[a.rar]}`,'success','star'));
+      if(all.length>2)toast(`+ ${all.length-2} autre${all.length>3?'s':''} succès débloqué${all.length>3?'s':''}`,'success','star');
+      Audio2.unlock();renderDocs();if(ui.view==='succes')renderReader()}
+  }catch(e){console.error(e)}finally{achBusy=false}
+}
+function renderSucces(){
+  const u=prog.u,n=Object.keys(u).length,tot=ACH.length,f=ui.achF||'all',v=achVals();
+  const rows=ACH.filter(a=>f==='all'||(f==='done'?u[a.id]:f==='todo'?!u[a.id]:a.rar===f)).sort((a,b)=>RK.indexOf(a.rar)-RK.indexOf(b.rar));
+  const fb=(k,l)=>`<button class="lg ${f===k?'on':''}" data-action="ach-filter" data-id="${k}">${l}</button>`;
+  $('#reader-body').innerHTML=`<div class="reader-back mobile-only"><button data-action="back-docs">${ic('arrowL',14)}Toutes les pièces</button><span>Succès</span></div>
+  <div style="padding:4px 2px"><div class="board-head">${ic('star',20)}<h3>Succès</h3><span style="margin-left:auto;font-family:var(--font-doc);font-size:11px;color:var(--creme-faible)">${n} / ${tot}</span></div>
+  <div class="ach-bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>
+  <div class="legend">${fb('all','Tous')}${fb('done','Obtenus')}${fb('todo','À obtenir')}${RK.map(r=>fb(r,RAR[r])).join('')}</div>
+  ${rows.length?`<div class="ach-grid">${rows.map(a=>{const d=u[a.id],p=!d&&a.p?a.p({v}):null;
+    return `<div class="ach ${d?'got':''} r-${a.rar}"><span class="ach-ic">${d?a.icon:'🔒'}</span><div><b>${esc(a.name)}</b><span class="ach-d">${esc(a.desc)}</span>${p?`<span class="ach-p"><i style="width:${Math.min(100,Math.round(p[0]/p[1]*100))}%"></i></span><em>${Math.min(p[0],p[1])} / ${p[1]}</em>`:d?`<em>Obtenu le ${new Date(d).toLocaleDateString('fr-FR')}</em>`:''}</div><span class="ach-r">${RAR[a.rar]}</span></div>`}).join('')}</div>`:'<div class="board-empty">Aucun succès dans cette catégorie.</div>'}</div>`;
+}
 /* ══════════ AUDIO ══════════ */
 const Audio2={ctx:null,master:null,amb:null,
   init(){if(this.ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ctx=new AC();
@@ -1277,7 +1446,8 @@ function renderDocs(){
   let h=`<button class="nav-row ${ui.view==='briefing'?'active':''}" data-action="open-briefing">${ic('folder',17)}<span>Note de service</span></button>
   <button class="nav-row ${ui.view==='indices'?'active':''}" data-action="open-indices">${ic('pin',17)}<span>Table des indices</span><span class="sub">${Object.keys(C.chipIndex).filter(id=>un.has(C.chipIndex[id].docId)).length}</span></button>
   <button class="nav-row ${ui.view==='suspects'?'active':''}" data-action="open-suspects">${ic('user',17)}<span>Les suspects</span><span class="sub">${C.nS-elim.size-state.cleared.filter(j=>!elim.has(j)).length}/${C.nS}</span></button>
-  <button class="nav-row ${ui.view==='archive'||ui.view==='archiveDetail'?'active':''}" data-action="open-archive">${ic('archive',17)}<span>Archives</span><span class="sub">${archive.length}</span></button>`;
+  <button class="nav-row ${ui.view==='archive'||ui.view==='archiveDetail'?'active':''}" data-action="open-archive">${ic('archive',17)}<span>Archives</span><span class="sub">${archive.length}</span></button>
+  <button class="nav-row ${ui.view==='succes'?'active':''}" data-action="open-succes">${ic('star',17)}<span>Succès</span><span class="sub">${Object.keys(prog.u).length}/${ACH.length}</span></button>`;
   const roman=['I','II','III','IV','V','VI','VII','VIII'];
   for(let a=1;a<=8;a++){
     const ds=C.docs.filter(d=>d.act===a&&!d.bonus),open=ds.filter(d=>un.has(d.id));
@@ -1299,6 +1469,7 @@ function docNav(){const un=Array.from(unlockedDocs()),i=ui.docId?un.indexOf(ui.d
   return `<div class="doc-nav"><button data-action="open-doc" data-id="${p||''}" ${p?'':'disabled'}>${ic('arrowL',14)}Précédente</button><button data-action="open-doc" data-id="${n||''}" ${n?'':'disabled'}>Suivante${ic('arrowR',14)}</button></div>`}
 function renderReader(){
   const rb=$('#reader-body');
+  if(ui.view==='succes'){renderSucces();return}
   if(ui.view==='briefing'){
     const daily=state.mode==='free'&&store.get('minuit_daily_'+todayStr(),null);
     rb.innerHTML=`<div class="reader-back mobile-only"><button data-action="back-docs">${ic('arrowL',14)}Toutes les pièces</button><span>Note de service</span></div>
@@ -1478,7 +1649,7 @@ function renderTabs(){
   $('#app').dataset.tab=ui.tab;$('#app').dataset.reading=ui.reading?'1':'0';
 }
 function updateChips(){$$('.chip,.ev-card').forEach(el=>{const id=el.dataset.id;if(!id)return;el.classList.toggle('selected',state.selection.includes(id));el.classList.toggle('used',chipUsed(id));el.classList.toggle('inert',!!state.finished)})}
-function refresh(){renderActbar();renderDocs();renderFil();renderTray();renderTabs();renderHeader();updateChips();if(['suspects','mandat','indices'].includes(ui.view))renderReader()}
+function refresh(){checkAch();renderActbar();renderDocs();renderFil();renderTray();renderTabs();renderHeader();updateChips();if(['suspects','mandat','indices','succes'].includes(ui.view))renderReader()}
 function renderAll(){renderHeader();renderActbar();renderDocs();renderReader();renderFil();renderTray();renderTabs()}
 
 /* ══════════ TOASTS / MODALES ══════════ */
@@ -1511,7 +1682,7 @@ function coverHTML(){
     <div class="cover-foot">${settings.name?'Enquêteur : <b>'+esc(settings.name)+'</b><br>':''}Un nouveau dossier chaque nuit à minuit.<br>Sur téléphone : onglets « Pièces », « Indices », « Le fil » en bas.</div></div>`;
 }
 function showCover(){openModal(coverHTML(),'cover',false)}
-function showHelp(){
+function showHelp(){inc('help');checkAch();
   openModal(`<h3>${ic('question',20)}Manuel de l’enquêteur</h3><div class="help-list">
     <div class="help-item">${ic('folder',19)}<span><b>Pièces.</b> L’onglet <b>Pièces</b> liste le dossier par acte. Touchez une pièce pour la lire, « Toutes les pièces » pour revenir. Les actes scellés s’ouvrent par les déductions.</span></div>
     <div class="help-item">${ic('pin',19)}<span><b>Indices.</b> L’onglet <b>Indices</b> rassemble tous les indices découverts, catalogués et classés par nature (trace, biologie, temps, témoignage, accès, signature, mobile, alibi). Épinglez-en deux depuis n’importe quelle vue, puis <b>Lier</b>. Votre carnet y est conservé.</span></div>
@@ -1519,6 +1690,7 @@ function showHelp(){
     <div class="help-item">${ic('bulb',19)}<span><b>Intuition.</b> ${DIFFS[state.diff].hints} par dossier, −8 points : elle vous conduit à la pièce qui murmure quelque chose.</span></div>
     <div class="help-item">${ic('scales',19)}<span><b>Mandat.</b> Après la huitième déduction : un nom <b>et</b> un mobile. Trois sceaux ; chaque rejet en brise un.</span></div>
     <div class="help-item">${ic('warn',19)}<span><b>Irréversible.</b> Ni reprise, ni réinitialisation. La main courante consigne tout. Le dossier clos est archivé avec son score et son résumé.</span></div>
+    <div class="help-item">${ic('star',19)}<span><b>Succès.</b> Une cinquantaine de défis, du plus simple à l’improbable, se débloquent au fil des enquêtes. Cinq niveaux de rareté ; certains se jouent sur plusieurs dossiers.</span></div>
     <div class="help-item">${ic('archive',19)}<span><b>Archives.</b> Tous vos dossiers clos, filtrables, triables, exportables. <kbd>Échap</kbd> vide la sélection.</span></div>
   </div><div class="modal-actions"><button class="btn-cyan" data-action="close-modal">Compris</button></div>`,'help');
 }
@@ -1617,7 +1789,7 @@ function showVerdict(flash){
 
 /* ══════════ MÉCANIQUES ══════════ */
 function setView(v){
-  ui.view=v;ui.reading=['briefing','doc','mandat'].includes(v);
+  ui.view=v;ui.reading=['briefing','doc','mandat','succes'].includes(v);
   if(isMobile())ui.tab=v==='indices'?'indices':v==='suspects'?'sus':(v==='archive'||v==='archiveDetail')?'archive':'docs';
   renderReader();renderDocs();renderTabs();
   if(isMobile())window.scrollTo({top:0,behavior:'auto'});
@@ -1630,8 +1802,8 @@ function credDelta(d){
 function openDoc(id){
   if(!id||!C.docMap[id])return;
   if(!unlockedDocs().has(id)){toast('Ce pli est scellé. Une déduction doit l’ouvrir.','error','lock');return}
-  ui.docId=id;if(!state.read.includes(id))state.read.push(id);
-  state.newDocs=state.newDocs.filter(x=>x!==id);save();Audio2.paper();setView('doc');updateChips();
+  ui.docId=id;if(!state.read.includes(id)){state.read.push(id);inc('docsRead')}
+  state.newDocs=state.newDocs.filter(x=>x!==id);save();Audio2.paper();setView('doc');updateChips();checkAch();
 }
 function selectChip(id){
   if(state.finished){toast('Dossier scellé. Les indices se reposent.','info','check');return}
@@ -1659,8 +1831,8 @@ function attemptLink(){
   if(lid&&state.solved.includes(lid)){toast('Ce lien est déjà épinglé au fil.','info-blue','check');state.selection=[];save();renderTray();updateChips();return}
   if(lid){
     const l=C.linkMap[lid];
-    if(l.req&&!state.solved.includes(l.req)){toast('Lien verrouillé : une autre déduction doit d’abord l’éclairer.','info-blue','lock');state.selection=[];save();renderTray();updateChips();return}
-    state.solved.push(lid);state.selection=[];state.failStreak=0;if(l.clear!==undefined&&!state.cleared.includes(l.clear))state.cleared.push(l.clear);
+    if(l.req&&!state.solved.includes(l.req)){state.lockTry=(state.lockTry||0)+1;toast('Lien verrouillé : une autre déduction doit d’abord l’éclairer.','info-blue','lock');state.selection=[];save();renderTray();updateChips();checkAch();return}
+    state.solved.push(lid);state.selection=[];state.failStreak=0;state.run=(state.run||0)+1;state.bestRun=Math.max(state.bestRun||0,state.run);inc('links');if(l.bonus)inc('bonusLinks');if(l.clear!==undefined&&!state.cleared.includes(l.clear)){state.cleared.push(l.clear);inc('cleared')}
     logJournal('link',la,lb,true);
     if(l.bonus)credDelta(l.cred||10);
     state.newDocs.push(...l.unlocks.filter(id=>!state.read.includes(id)));
@@ -1668,7 +1840,7 @@ function attemptLink(){
     tray.classList.add('success');Audio2.success();buzz([20,40,20]);
     setTimeout(()=>{tray.classList.remove('success');refresh();if(l.unlocks.length)setTimeout(()=>Audio2.unlock(),180);showDeduction(l);setTimeout(()=>{ui.freshDed=null},1600)},520);
   }else{
-    state.fails++;state.failStreak++;logJournal('link',la,lb,false);
+    state.fails++;state.failStreak++;logJournal('link',la,lb,false);state.run=0;inc('badLinks');if(C.decoyMap&&C.decoyMap[key]){state.dec=(state.dec||0)+1;addSet('decS',key)}
     Audio2.fail();buzz(45);tray.classList.remove('shake');void tray.offsetWidth;tray.classList.add('shake');
     toast(failMessage(a,b)+` (−${DIFFS[state.diff].failCost})`,'error');
     state.selection=[];save();credDelta(-DIFFS[state.diff].failCost);
@@ -1681,7 +1853,7 @@ function useHint(){
   const next=C.links.filter(l=>l.main&&!state.solved.includes(l.id)).sort((a,b)=>a.order-b.order)[0];
   if(!next){toast('Le fil est complet. Le mandat vous attend : un nom, un mobile.','info-blue','scales');if(isMobile()){ui.tab='fil';renderTabs()}return}
   const A=C.chipIndex[next.a].chip,B=C.chipIndex[next.b].chip,nat='nature « '+CATLABEL[A.cat]+' » / « '+CATLABEL[B.cat]+' »';
-  state.hints--;credDelta(-8);Audio2.hint();logJournal('hint','','',false,nat);
+  state.hints--;inc('hints');credDelta(-8);Audio2.hint();logJournal('hint','','',false,nat);
   toast(`Intuition : un indice de ${nat} attend son écho. À vous de le trouver. (−8)`,'info-blue','bulb');
   save();refresh();
 }
@@ -1698,7 +1870,7 @@ function confirmMandat(){
   if(s.isCulprit&&mid===C.motif.id){logJournal('mandat','','',true,s.nom+' — '+C.motif.court);finish('win');return}
   state.seals--;
   if(!s.isCulprit){
-    state.wrong.push(j);if(!state.cleared.includes(j))state.cleared.push(j);
+    inc('wrongAcc');state.wrong.push(j);if(!state.cleared.includes(j))state.cleared.push(j);
     logJournal('mandat','','',false,s.nom+' — erreur judiciaire');credDelta(-25);
     toast(`Erreur judiciaire. ${esc(s.nom)} était ailleurs — alibi vérifié. (−25, un sceau brisé)`,'error');
     ui.accused=null;ui.motive=null;
@@ -1718,7 +1890,7 @@ function finish(result){
   if(result==='win'){meta.best=Math.max(meta.best,state.score);
     if(state.mode==='daily'&&meta.lastDailyWin!==todayStr()){meta.streak=meta.lastDailyWin===yesterdayStr()?meta.streak+1:1;meta.lastDailyWin=todayStr()}
     buzz([30,60,30,60,80]);}
-  state.selection=[];save();refresh();renderReader();
+  endStats(result);state.selection=[];save();refresh();renderReader();
   setTimeout(()=>{showVerdict(true);result==='win'?Audio2.victory():Audio2.defeat()},450);
 }
 function askName(edit){
@@ -1740,8 +1912,8 @@ function importArchive(file){
     const m=o&&o.meta;if(m&&typeof m==='object'){meta.best=Math.max(meta.best,Number(m.best)||0);
       if((Number(m.streak)||0)>meta.streak&&[todayStr(),yesterdayStr()].includes(m.lastDailyWin)){meta.streak=Number(m.streak);meta.lastDailyWin=m.lastDailyWin}}
     const pn=o&&o.profil&&o.profil.nom;if(!settings.name&&pn)settings.name=String(pn).slice(0,24);
-    save();renderHeader();renderDocs();if(ui.view==='archive')renderReader();
-    toast(`${add} dossier${add>1?'s':''} importé${add>1?'s':''}${dup?`, ${dup} déjà présent${dup>1?'s':''}`:''}${bad?`, ${bad} ignoré${bad>1?'s':''}`:''}.`,add?'success':'info-blue','archive');
+    const gn=mergeProg(o&&o.succes);inc('imports');save();checkAch();renderHeader();renderDocs();if(ui.view==='archive')renderReader();
+    toast(`${add} dossier${add>1?'s':''} importé${add>1?'s':''}${dup?`, ${dup} déjà présent${dup>1?'s':''}`:''}${bad?`, ${bad} ignoré${bad>1?'s':''}`:''}${gn?`, ${gn} succès récupéré${gn>1?'s':''}`:''}.`,(add||gn)?'success':'info-blue','archive');
   }catch(e){toast('Fichier non reconnu : exportez d’abord vos archives depuis MINUIT.','error')}};
   rd.readAsText(file);
 }
@@ -1761,7 +1933,7 @@ ${steps}
 ❌ ${r.fails} erreurs · 🔎 ${r.hintsUsed} intuitions · 🩸 ${r.sealsBroken} sceaux
 🔥 Série : ${meta.streak} j
 « ${r.title} » — ${r.culprit}, ${r.motive}`;
-  const done=()=>toast('Bilan copié. Faites-le circuler sous le manteau.','success','copy');
+  const done=()=>{inc('shares');save();checkAch();toast('Bilan copié. Faites-le circuler sous le manteau.','success','copy')};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
   else fallbackCopy(txt,done);
 }
@@ -1769,7 +1941,7 @@ function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.val
 function download(name,obj){
   try{const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-    toast('Export téléchargé.','success','download')}catch(e){toast('Export impossible sur ce navigateur.','error')}
+    inc('exports');save();checkAch();toast('Export téléchargé.','success','download')}catch(e){toast('Export impossible sur ce navigateur.','error')}
 }
 
 /* ══════════ ÉVÉNEMENTS ══════════ */
@@ -1791,14 +1963,16 @@ document.addEventListener('click',e=>{
       case 'open-indices':setView('indices');Audio2.paper();break;
       case 'open-suspects':setView('suspects');Audio2.paper();break;
       case 'open-archive':if(ui.modal)closeModal();ui.archId=null;setView('archive');Audio2.paper();break;
-      case 'open-record':ui.archId=el.dataset.id;setView('archiveDetail');Audio2.paper();break;
+      case 'open-record':inc('recOpen');ui.archId=el.dataset.id;setView('archiveDetail');Audio2.paper();checkAch();break;
       case 'open-doc':if(ui.modal)closeModal();openDoc(el.dataset.id);break;
       case 'sealed-doc':toast('Acte scellé. Une déduction doit l’ouvrir.','error','lock');Audio2.fail();break;
       case 'open-suspect':showSuspect(Number(el.dataset.id));break;
+      case 'open-succes':setView('succes');Audio2.paper();break;
+      case 'ach-filter':ui.achF=el.dataset.id;renderReader();break;
       case 'import-archive':{const f=$('#imp-file');if(f)f.click();break}
       case 'edit-name':askName(true);break;
       case 'save-name':{const v=($('#inp-name').value||'').replace(/\s+/g,' ').trim().slice(0,24);if(v.length<2){toast('Un nom d’au moins deux caractères, s’il vous plaît.','error');break}
-        settings.name=v;save();closeModal();renderHeader();if(ui.view==='archive')renderReader();if(!state.started)showCover();else toast('Bienvenue, '+esc(v)+'.','info-blue','user');break}
+        settings.name=v;save();checkAch();closeModal();renderHeader();if(ui.view==='archive')renderReader();if(!state.started)showCover();else toast('Bienvenue, '+esc(v)+'.','info-blue','user');break}
       case 'cat-filter':ui.catFilter=ui.catFilter===el.dataset.id?null:el.dataset.id;renderReader();break;
       case 'select-chip':selectChip(el.dataset.id);break;
       case 'tray-slot':{const i=Number(el.dataset.idx);if(state.selection[i]!==undefined){state.selection.splice(i,1);Audio2.deselect();save();renderTray();updateChips()}break}
@@ -1815,7 +1989,7 @@ document.addEventListener('click',e=>{
       case 'open-verdict':showVerdict(false);break;
       case 'share-record':shareRecord(el.dataset.id);break;
       case 'export-record':{const r=archive.find(x=>x.id===el.dataset.id);if(r)download('minuit-'+r.no.replace(/[^0-9]/g,'')+'.json',r);break}
-      case 'export-archive':download('minuit-archives.json',{app:'minuit',version:2,exported:new Date().toISOString(),profil:{nom:settings.name||''},meta,dossiers:archive});break;
+      case 'export-archive':download('minuit-archives.json',{app:'minuit',version:2,exported:new Date().toISOString(),profil:{nom:settings.name||''},meta,succes:prog,dossiers:archive});break;
       case 'close-modal':if(ui.modal&&ui.modal.type==='deduction')closeDeduction();else closeModal();break;
       case 'scrim':if(ui.modal&&ui.modal.closable){if(ui.modal.type==='deduction')closeDeduction();else closeModal()}break;
       case 'back-docs':ui.reading=false;ui.tab='docs';renderTabs();Audio2.paper();window.scrollTo({top:0,behavior:'auto'});break;
@@ -1846,7 +2020,7 @@ document.addEventListener('change',e=>{
   }
   if(t.dataset.role==='arch-f'){ui.archFilter=t.value;$('#arch-list').innerHTML=archListHTML()}
   if(t.dataset.role==='arch-s'){ui.archSort=t.value;$('#arch-list').innerHTML=archListHTML()}
-  if(t.dataset.role==='notes'){state.notes=t.value;save()}
+  if(t.dataset.role==='notes'){state.notes=t.value;save();checkAch()}
   if(t.id==='imp-file'&&t.files&&t.files[0]){importArchive(t.files[0]);t.value=''}
 });
 document.addEventListener('input',e=>{
@@ -1892,10 +2066,9 @@ try{
   if(!settings.name)askName(false);
   else if(!state.started)showCover();
   else if(state.finished)toast('Dossier scellé et archivé. Lecture seule — le verdict reste consultable.','info-blue','archive');
-  else toast('Reprise de l’enquête. Vos pièces sont dans l’onglet « Pièces ».','info-blue','folder');
+  else{inc('resumes');save();toast('Reprise de l’enquête. Vos pièces sont dans l’onglet « Pièces ».','info-blue','folder')}
   if(!store.ok)toast('Sauvegarde indisponible — la session vivra en mémoire.','error');
 }catch(err){console.error(err);showFatal(err)}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
