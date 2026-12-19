@@ -594,7 +594,16 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
   #fx-grain,#fx-weather,.uv-sweep{display:none}
 }
 .lg.on{border-color:var(--uv);color:var(--uv-pale);background:rgba(79,208,216,.14)}button.lg{cursor:pointer;font-family:inherit}
-#topbar .brand-txt span{display:block;font-size:8.5px;letter-spacing:.06em;color:var(--creme-faible);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#topbar .brand-txt span{display:block;font-size:8.5px;letter-spacing:.06em;color:var(--creme-faible);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+@media (max-width:1023px){
+  #topbar{gap:5px}
+  .brand{flex:0 1 auto;overflow:hidden}
+  .brand-txt{min-width:0;overflow:hidden}
+  #topbar .brand-txt span{width:0;min-width:100%}
+  .top-btn{padding:8px 7px}
+}
+@media (max-width:599px){.bm-l{display:none}}
+@media (max-width:420px){.brand .ic{display:none}}
 .name-input{width:100%;margin:10px 0 6px;padding:12px;border-radius:6px;border:1px solid rgba(79,208,216,.4);background:#0b1218;color:var(--creme);font-size:15px;font-family:var(--font-doc)}
 .prof-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--creme-doux);margin-bottom:10px;flex-wrap:wrap}.prof-line button{padding:4px 10px;border:1px solid rgba(79,208,216,.4);border-radius:5px;font-size:11px;color:var(--uv-pale)}
 </style>
@@ -1238,7 +1247,7 @@ function portraitSVG(s,uid){
 
 /* ══════════ RENDUS ══════════ */
 function renderHeader(){
-  const bm=$('#badge-mode');bm.textContent=state.mode==='daily'?'Dossier du jour':'Dossier libre';bm.classList.toggle('free',state.mode!=='daily');
+  const bm=$('#badge-mode');bm.innerHTML='<span class="bm-l">Dossier </span>'+(state.mode==='daily'?'du jour':'libre');bm.classList.toggle('free',state.mode!=='daily');
   $('#badge-num').textContent=C.no;const bs=document.querySelector('.brand-txt span');if(bs)bs.textContent=settings.name||'Bureau des affaires non résolues';
   $('#cred-num').textContent=state.cred;$('#cred-fill').style.width=clamp(state.cred,0,100)+'%';
   $('#cred-wrap').classList.toggle('low',state.cred<30&&!state.finished&&state.started);
