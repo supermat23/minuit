@@ -1105,8 +1105,157 @@ preuve:c=>`Dans les affaires de ${c.k.nom}, un sachet de soie noire identique et
 methode:c=>`a endormi ${c.vic.court}, noué le sachet de soie, puis retourné la carte de la Mort`,
 headline:()=>'LA DERNIÈRE CARTE EST POUR LE COUPABLE',status:()=>'victime assise devant le tirage'}];
 const CRIMES_ALL=CRIMES.concat(CRIMES_X),CRIMES_OCC_ALL=CRIMES_OCC.concat(CRIMES_OCC_X);
+/* ══════════ SCÉNARIOS MODULAIRES (v3) ══════════ */
+const LEGACY_AX=[{ax:'main',link:'l3',txt:s=>cap(s.main),ic:'hand',unk:'Latéralité à établir'},{ax:'marqueur',link:'l4',txt:s=>cap(s.marqueur.obs),ic:'adn',unk:'Marqueur à établir'},{ax:'signe',link:'l5',txt:s=>cap(s.signe.obs),ic:'star',unk:'Signe à établir'},{ax:'vehicule',link:'l6',txt:s=>cap(s.vehicule.obs),ic:'car',unk:'Transport à établir'}];
+const axInfo=()=>C.axisInfo||LEGACY_AX;
+function curStep(){const n=mainCount();if(C.steps){const st=C.steps.find(q=>!state.solved.includes(q.id))||C.steps[C.steps.length-1];return{act:'Étape '+(C.steps.indexOf(st)+1)+' — '+st.name,obj:st.obj}}return{act:ACT_NAMES[Math.min(n,8)],obj:OBJECTIVES[Math.min(n,8)]}}
+const AXD={},AXK=['main','marqueur','signe','vehicule','pointure','cle','ecriture','tenue','fenetre','arrivee'];
+const _tb=(X,f)=>X.rows(f);
+AXD.main={ic:'hand',unk:'Latéralité à établir',name:'La main',obj:'Un geste a laissé sa signature. Pas forcément celle qu’on croit.',pool:()=>['gaucher','droitier'],txt:s=>cap(s.main),sum:s=>'une main '+(s.main==='gaucher'?'gauche':'droite'),
+ mk:(X,v)=>{const g=h=>h==='gaucher'?'gauche':'droite',ap=X.staged?(v==='gaucher'?'droitier':'gaucher'):v;
+  return{base:[['scene',X.chip('c_traceA','Main '+g(ap)+' (stries)','trace')]],docs:[{id:'biomeca',title:'Expertise biomécanique',icon:'adn',stamp:'LABORATOIRE',forensic:true,
+   body:`<p>Reconstitution du geste sur modèle 3D à partir des stries et des appuis relevés sur la scène.</p><p class="lab">${X.staged?`Conclusion : les stries sont <b>inversées</b> par rapport au geste réel. L’angle de torsion du poignet ne correspond qu’à un individu <b>${v}</b> : la scène a été <b>maquillée</b> pour désigner l’autre main.`:`Conclusion : l’angle d’attaque, la torsion du poignet et le sens de la pression désignent un individu <b>${v}</b>. Marge d’erreur : 2 %. Trois experts concordants.`}</p>`,
+   chips:[X.chip('c_biomeca','Verdict : auteur '+v+(X.staged?' (geste inversé)':''),'trace')]}],a:'c_traceA',b:'c_biomeca',title:X.staged?'La main trompeuse':'La main',
+   text:X.staged?`La scène désigne une main ${g(ap)}, mais l’expertise démontre l’inverse : le coupable est ${v}, et il a tracé les stries de l’autre main pour égarer l’enquête.`:`Les stries de la scène et la biomécanique concordent : le coupable est ${v}.`}}};
+AXD.marqueur={ic:'adn',unk:'Marqueur à établir',name:'Le marqueur',obj:'Ce qu’on sent et ce qu’on trouve finissent par se recouper.',pool:()=>MARQ_ALL,txt:s=>cap(s.marqueur.obs),sum:s=>'un marqueur — '+s.marqueur.obs,
+ mk:(X,v)=>({base:[],docs:[{id:'labo',title:'Rapport du laboratoire',icon:'fiole',stamp:'ANALYSE',forensic:true,body:`<p>Relevés biologiques et traces de transfert, ${X.loc.salle} et abords :</p><p class="lab"><b>Marqueur :</b> ${v.trace}.</p><p>Le personnel a fourni le tableau des marqueurs connus :</p><table><tr><th>Présent</th><th>Marqueur</th></tr>${_tb(X,s=>s.marqueur.obs)}</table>`,chips:[X.chip('c_traceB',v.chipTrace,'bio')]},
+  {id:'temoin',title:'Témoignage nocturne',icon:'oeil',stamp:'DÉPOSITION',body:`<p>${cap(X.loc.temoin)}, qui ne dort jamais avant l’aube, déclare :</p><p class="quote">« Vers <b>${X.tT}</b>, j’ai perçu ${v.temoin}. Je n’ai pas vu le visage. Mais c’était l’un des vôtres — l’un des ${X.nS}. »</p><p class="doc-meta">Déposition sous serment. Cohérence évaluée : élevée.</p>`,chips:[X.chip('c_temoinB',v.chipTemoin,'temoin')]}],
+  a:'c_traceB',b:'c_temoinB',title:'Le marqueur biologique',text:`Le relevé du laboratoire et le témoignage nocturne se répondent : le coupable ${v.val}.`})};
+AXD.signe={ic:'star',unk:'Signe à établir',name:'Le signe distinctif',obj:'Les fiches disent ce que la fouille suggère.',pool:()=>SIGN_ALL,txt:s=>cap(s.signe.obs),sum:s=>'un signe — '+s.signe.obs,
+ mk:(X,v)=>{const n=X.suspects.filter(s=>s.signe===v).length;return{base:[],docs:[{id:'fouille',title:'Fouille des effets',icon:'cle',stamp:'PERQUISITION',body:`<p>Fouille des vestiaires, sacs et effets personnels, sur réquisition :</p><p class="lab">${cap(v.trace)}.</p><p>La piste est mince. Elle existe.</p>`,chips:[X.chip('c_traceC',v.chip,'trace')]},
+  {id:'fiches',title:'Fiches signalétiques',icon:'photo',stamp:'FICHIER',body:`<p>Fiches des ${X.nS} présents, mises à jour cette nuit :</p><table><tr><th>Individu</th><th>Signe distinctif</th></tr>${_tb(X,s=>s.signe.obs)}</table><p><b>${n}</b> d’entre eux portent le signe relevé par la fouille.</p>`,chips:[X.chip('c_signes',n+' porteur'+(n>1?'s':'')+' du signe','signature')]}],
+  a:'c_traceC',b:'c_signes',title:'Le signe distinctif',text:`La fouille et les fiches signalétiques concordent : le coupable ${v.val}.`}}};
+AXD.vehicule={ic:'car',unk:'Transport à établir',name:'Le transport',obj:'Les fibres ont voyagé. Quel habitacle les a portées ?',pool:()=>VEH_ALL,txt:s=>cap(s.vehicule.obs),sum:s=>'un transport — '+s.vehicule.obs,
+ mk:(X,v)=>({base:[],docs:[{id:'transfert',title:'Analyse des transferts',icon:'fiole',stamp:'ANALYSE',forensic:true,body:`<p>Fibres et résidus prélevés sur les vêtements de la victime :</p><p class="lab">${cap(v.fibres)}.</p>`,chips:[X.chip('c_fibres','Fibres de transfert','trace')]},
+  {id:'vehicules',title:'Fichier des véhicules',icon:'car',stamp:'FICHIER',body:`<p>Véhicules et moyens de transport déclarés des ${X.nS} présents :</p><table><tr><th>Individu</th><th>Transport</th></tr>${_tb(X,s=>s.vehicule.obs)}</table><p>Les fibres de transfert ne correspondent qu’à un seul type d’habitacle ou de chargement.</p>`,chips:[X.chip('c_vehicule',v.chip,'acces')]}],
+  a:'c_fibres',b:'c_vehicule',title:'Le transport',text:`Les fibres de transfert correspondent à un seul transport : le coupable ${v.val}.`})};
+const TS=o=>({ic:o.ic,unk:o.unk,name:o.name,obj:o.obj,pool:o.pool,txt:s=>cap(s[o.k].obs),sum:s=>o.sum(s[o.k]),
+ mk:(X,v)=>{const n=X.suspects.filter(s=>s[o.k]===v).length;return{base:[],docs:[
+  {id:o.k+'A',title:o.tA,icon:o.iA,stamp:o.sA,forensic:!!o.fA,body:`<p>${o.bA(X,v)}</p>`,chips:[X.chip('m_'+o.k+'a',o.cA(v),o.catA||'trace')]},
+  {id:o.k+'B',title:o.tB,icon:o.iB,stamp:o.sB,body:`<p>${o.intro}</p><table><tr><th>Présent</th><th>${o.th}</th></tr>${_tb(X,s=>s[o.k].obs)}</table><p><b>${n}</b> ${n>1?'concordent':'concorde'} avec la pièce relevée.</p>`,chips:[X.chip('m_'+o.k+'b',o.cB(v,n),'signature')]}],
+  a:'m_'+o.k+'a',b:'m_'+o.k+'b',title:o.title,text:o.text(v,n)}}});
+const _SZ=[];[38,39,40,41,42,43,44,45,46,47].forEach(n=>['crantée','lisse','à chevrons','à damier'].forEach(t=>_SZ.push({id:'pt'+n+t.length,val:`chausse du ${n}, semelle ${t}`,obs:`du ${n}, semelle ${t}`,n,t})));
+AXD.pointure=TS({k:'pointure',ic:'photo',unk:'Chaussure à établir',name:'La semelle',obj:'Une semelle ne ment pas, sauf si on la compte mal.',pool:()=>_SZ,sum:v=>'une paire '+v.obs,
+ tA:'Relevé d’empreintes de semelle',iA:'photo',sA:'IDENTITÉ JUDICIAIRE',bA:(X,v)=>`Une empreinte de semelle, nette, relevée ${X.loc.salle} : pointure ${v.n}, semelle ${v.t}.`,cA:v=>`Empreinte du ${v.n} (semelle ${v.t})`,
+ tB:'Inventaire des chaussures du site',iB:'livre',sB:'FICHIER',intro:'Relevé des chaussures des présents, ce matin :',th:'Chaussure',cB:(v,n)=>`${n} paire${n>1?'s':''} du ${v.n}, ${v.t}`,
+ title:'La semelle',text:(v,n)=>`L’empreinte du ${v.n} à semelle ${v.t} ne correspond qu’à ${n>1?n+' paires':'une paire'} : le coupable ${v.val}.`});
+const _KL=['de la cave','du local technique','de la bibliothèque','du bureau de direction','du coffre à archives','de la réserve','de l’atelier','du grenier','de la salle des machines','du vestiaire','de la chambre froide','de l’armurerie','du secrétariat','de la cabine de projection'].map((p,i)=>({id:'kl'+i,val:'détient la clé '+p,obs:'clé '+p,p}));
+AXD.cle=TS({k:'cle',ic:'cle',unk:'Clé à établir',name:'La clé',obj:'Une porte ouverte sans effraction a forcément une clé.',pool:()=>_KL,sum:v=>'un trousseau — '+v.obs,
+ tA:'Expertise de serrurerie',iA:'cle',sA:'LABORATOIRE',fA:1,bA:(X,v)=>`La serrure ${v.p} a été ouverte à la clé, sans la moindre effraction. Les rayures sont celles d’un trousseau d’habitué.`,cA:v=>`Serrure ${v.p} ouverte sans effraction`,
+ tB:'Registre des clés',iB:'livre',sB:'CONSIGNÉ',intro:'Registre des détenteurs de clés, mis à jour ce matin :',th:'Clé détenue',cB:(v,n)=>`${n} détenteur${n>1?'s':''} de la clé ${v.p}`,
+ title:'Le trousseau',text:(v,n)=>`La serrure ouverte à la clé ${v.p} ne s’ouvre qu’avec ${n>1?n+' trousseaux':'un trousseau'} : le coupable ${v.val}.`});
+const _EC=[['barre ses 7','barre des 7'],['écrit en majuscules penchées','majuscules penchées'],['termine ses signatures par un paraphe en boucle','paraphe en boucle'],['laisse un blanc avant chaque virgule','blancs avant virgule'],['écrit ses « e » comme des « c » ouverts','« e » ouverts'],['appuie très fort sur le papier','écriture appuyée'],['écrit tout en minuscules, sans accents','sans accents'],['relie toutes ses lettres sans lever le stylo','écriture liée'],['souligne deux fois chaque mot important','double soulignement'],['fait ses « t » sans barre','« t » sans barre'],['utilise des guillemets anglais','guillemets anglais'],['abrège « Madame » en « Mme »','abréviations']].map(([val,short],i)=>({id:'ec'+i,val,obs:val,short}));
+AXD.ecriture=TS({k:'ecriture',ic:'carnet',unk:'Écriture à établir',name:'L’écriture',obj:'Une main qui écrit se trahit par ses tics.',pool:()=>_EC,sum:v=>'une écriture qui '+v.obs,
+ tA:'Message manuscrit retrouvé',iA:'carnet',sA:'SAISI',bA:(X,v)=>`Un mot griffonné, retrouvé ${X.loc.salle}. L’expert relève que l’auteur ${v.val}.`,cA:v=>`Mot manuscrit : ${v.short}`,
+ tB:'Spécimens d’écriture',iB:'carnet',sB:'EXPERTISE',intro:'Spécimens recueillis auprès des présents :',th:'Écriture',cB:(v,n)=>`${n} écriture${n>1?'s':''} concordante${n>1?'s':''}`,
+ title:'Le mot manuscrit',text:(v,n)=>`Le mot retrouvé et les spécimens se recoupent : l’auteur ${v.val}. ${n>1?n+' présents partagent ce tic.':'Un seul présent a ce tic.'}`});
+const _TN=[['porte un long manteau beige','des fibres de laine beige et un fil de doublure rouge','manteau beige'],['porte une parka kaki','un fil de coton kaki et un fragment de fourrure synthétique','parka kaki'],['porte un blouson de cuir noir','un éclat de cuir noir craquelé','blouson de cuir'],['porte un ciré jaune','un lambeau de plastique jaune','ciré jaune'],['porte une veste de tweed','des fils de tweed chiné, gris et roux','veste de tweed'],['porte un trench bleu nuit','un bouton de trench bleu nuit','trench bleu nuit'],['porte un manteau de loden vert','des fibres de loden vert','loden vert'],['porte une doudoune grise','une plume grise échappée d’une doudoune','doudoune grise'],['porte un caban marine','un bouton d’ancre doré','caban marine'],['porte une veste de chasse','un fil orange fluo de veste de chasse','veste de chasse'],['porte un poncho de laine','des franges de laine rouge','poncho rouge'],['porte un blazer à boutons dorés','un bouton doré armorié','blazer à boutons dorés']].map(([val,trace,short],i)=>({id:'tn'+i,val,obs:val.replace(/^porte /,''),trace,short}));
+AXD.tenue=TS({k:'tenue',ic:'oeil',unk:'Tenue à établir',name:'La silhouette',obj:'Une silhouette dans un hall, un fil sur une porte.',pool:()=>_TN,sum:v=>'une tenue — '+v.obs,
+ tA:'Vidéosurveillance du hall',iA:'oeil',sA:'RÉQUISITION',catA:'temoin',bA:(X,v)=>`Une silhouette traverse le hall à ${X.tT}, filmée de dos. Sur la porte du hall, ${v.trace}.`,cA:v=>`Silhouette : ${v.short}`,
+ tB:'Vestiaire & tenues déclarées',iB:'photo',sB:'FICHIER',intro:'Tenues déclarées par les présents, ce soir :',th:'Tenue',cB:(v,n)=>`${n} porteur${n>1?'s':''} : ${v.short}`,
+ title:'La silhouette',text:(v,n)=>`La silhouette filmée et le vestiaire concordent : le coupable ${v.val}.`});
+AXD.fenetre={ic:'clock',unk:'Écart à établir',name:'Le temps manquant',obj:'Le temps manque à un seul d’entre eux. Cherchez qui n’est nulle part.',fixed:1,sum:s=>'un trou de badge — '+s.fenetre.obs,txt:s=>cap(s.fenetre.obs),
+ pool:X=>{const f=fmtClock,r=X.rmin;return[[r-25,r+30],[r-190,r-150],[r-150,r-105],[r-105,r-60],[r-80,r-40],[r+45,r+90],[r+60,r+110],[r+100,r+140]].map(([a,b],i)=>({id:'w'+i,val:`n’a aucun badge entre ${f(a)} et ${f(b)}`,obs:`sans badge de ${f(a)} à ${f(b)}`,a,b}))},
+ mk:(X,v)=>{const n=X.suspects.filter(s=>s.fenetre===v).length;return{base:[['legiste',X.chip('m_fena',`Fenêtre critique : ${X.h1} – ${X.h2}`,'temps')]],docs:[{id:'badges',title:'Journal des badges — écarts',icon:'livre',stamp:'CONSIGNÉ',body:`<p>Le système n’enregistre que les passages de porte : tout écart est un temps sans témoin numérique.</p><table><tr><th>Présent</th><th>Écart sans badge</th></tr>${_tb(X,s=>s.fenetre.obs)}</table>`,chips:[X.chip('m_fenb',`${n} sans badge de ${fmtClock(v.a)} à ${fmtClock(v.b)}`,'temps')]}],
+  a:'m_fena',b:'m_fenb',title:'Le temps manquant',text:`La fenêtre de décès (${X.h1} – ${X.h2}) n’est couverte par aucun badge pour ${n>1?n+' personnes':'une seule personne'} : le coupable ${v.val}.`}}};
+AXD.arrivee={ic:'cle',unk:'Arrivée à établir',name:'Le code d’accès',obj:'Qui savait dépend de l’heure à laquelle on est entré.',fixed:1,sum:s=>'une arrivée '+s.arrivee.obs,txt:s=>cap(s.arrivee.obs),
+ pool:()=>[{id:'tot',val:'était déjà sur le site avant le changement du code d’accès',obs:'avant 21h15'},{id:'tard',val:'est arrivé après le changement du code d’accès',obs:'après 21h15'}],
+ mk:(X,v)=>{const n=X.suspects.filter(s=>s.arrivee===v).length;return{base:[['registre',X.chip('m_arrb',`Arrivés avant 21h15 : ${n}`,'acces')]],docs:[{id:'acces',title:'Journal du contrôle d’accès',icon:'cle',stamp:'CONSIGNÉ',body:`<p>Le code d’accès de l’aile a été changé à <b>21h15</b>. Seules les personnes déjà présentes à cette heure ont connu l’ancien. La porte de l’aile a été ouverte, cette nuit, avec l’ancien code.</p>`,chips:[X.chip('m_arra','Code d’accès changé à 21h15','acces')]}],
+  a:'m_arra',b:'m_arrb',title:'Avant ou après le code',text:`La porte de l’aile s’est ouverte avec l’ancien code, changé à 21h15 : l’auteur était déjà sur site. Parmi les présents, ${n>1?n+' seulement étaient':'un seul était'} arrivé${n>1?'s':''} avant.`}}};
+const _DEC=[['scene','Un mégot de cigarette','trace','registre','{N} a fumé dehors à 22h50','temoin','{N} fumait, oui, mais à l’autre bout du bâtiment. Rien à voir.'],['legiste','Alcool dans le sang : 0,3 g/L','bio','victime','Verre servi par {N} à 21h30','temoin','Un verre servi, un seul. Il n’explique pas le coup.'],['victime','Appel manqué de {N} à 21h12','temps','registre','{N} a quitté son poste cinq minutes','acces','Cinq minutes aux toilettes, confirmées. Sans rapport.'],['scene','Empreinte digitale partielle','trace','registre','Fiche de {N}, ancien dossier de police','profil','L’empreinte est celle d’un agent de nettoyage, passé la veille.'],['victime','Lettre de menaces datée de l’an dernier','mobile','registre','{N} a eu un différend avec la victime','mobile','Un vieux différend, classé depuis. Aucun lien avec cette nuit.'],['scene','Un cheveu roux sur le sol','bio','registre','{N} a déjà porté une perruque rousse','profil','C’est un cheveu de perruque de théâtre, resté là depuis la veille.'],['legiste','Poudre de riz sur la nuque','bio','victime','{N} s’est approché de la victime à 21h45','temoin','Un baiser sur la joue, rien de plus. Et un alibi de poids.'],['scene','Un verre ébréché sur la table','trace','registre','{N} a cassé un verre à 21h20','temoin','Le verre a été cassé bien avant. Il n’a rien à voir.'],['victime','SMS : « Je dois te parler »','temps','registre','{N} a reçu un SMS à 21h05','temoin','Le SMS venait d’un opérateur : promotion de forfait.'],['legiste','Ecchymose ancienne au poignet','bio','registre','{N} s’est disputé avec la victime hier','mobile','Une dispute vieille de vingt-quatre heures, réglée dans la soirée.'],['scene','Odeur de brûlé dans la pièce','trace','registre','{N} a allumé le poêle à 22h15','acces','Le poêle explique l’odeur, pas la mort.'],['victime','Photo de la victime avec {N}','profil','registre','{N} connaît la victime depuis dix ans','profil','Rien d’étonnant : tout le monde se connaît ici.']];
+function compose3(X){
+  const {seed,c,crime,loc,vic,cold,suspects,k,ci,nS,rdv,h1,h2,signalTime,tT,arrivals,badges,chip,motives,decoy,R}=X;
+  const R3=makeRng(seed+'|g3'),P=a=>R3.pick(a),I=n=>R3.i(n),F=()=>R3.f(),fm=fmtClock,E=ag(vic.g,'','e');
+  const rmin=rdv==='minuit'?1440:rdv==='23h30'?1410:1380,oth=suspects.map((_,j)=>j).filter(j=>j!==ci);
+  const nA=c.diff==='cauchemar'?5:c.diff==='difficile'?4:3+I(2),chosen=R3.shuffle(AXK).slice(0,nA),staged=chosen.includes('main')&&F()<.4;
+  const ctx={suspects,k,nS,loc,vic,h1,h2,tT,rmin,chip,rows:X.rows,staged};
+  ['main','marqueur','signe','vehicule'].forEach(a=>suspects.forEach(q=>{delete q[a]}));
+  const pools={};chosen.forEach(a=>{pools[a]=AXD[a].pool(ctx)});
+  let ok=false,t=0;
+  while(!ok&&t<150){t++;chosen.forEach(a=>{const pl=pools[a],cv=AXD[a].fixed?pl[0]:P(pl),sh=R3.sample(oth,1+I(Math.min(2,nS-2)));k[a]=cv;oth.forEach(j=>{suspects[j][a]=sh.includes(j)?cv:P(pl.filter(v=>v!==cv))})});ok=oth.every(j=>chosen.some(a=>suspects[j][a]!==k[a]))}
+  if(!ok){const a=chosen[0];oth.forEach(j=>{if(chosen.every(b=>suspects[j][b]===k[b]))suspects[j][a]=P(pools[a].filter(v=>v!==k[a]))})}
+  if(chosen.includes('arrivee'))suspects.forEach((q,j)=>{arrivals[j]=q.arrivee===pools.arrivee[0]?fm(1230+I(40)):fm(1300+I(70))});
+  ['main','marqueur','signe','vehicule'].forEach(a=>{c[a]=chosen.includes(a)?k[a]:undefined});
+  ctx.staged=staged;
+  /* alibis : démenti ou trou horaire */
+  const mode=F()<.6?'denied':'gap',hasLiar=mode==='denied'&&F()<.75,liarIdx=hasLiar?P(oth):-1,liar=hasLiar?suspects[liarIdx]:null;
+  suspects.forEach((q,j)=>{q.liar=false;q.autreIdx=null;q.secret=undefined});
+  if(liar){liar.liar=true;liar.secret=P(['une liaison à taire','une dette de jeu cachée à tous','un second emploi non déclaré','une visite non autorisée à la pharmacie','un rendez-vous médical tenu secret','une promesse faite à un autre suspect'])}
+  const wit={},hh={},hEnd={},falsy=j=>j===ci||j===liarIdx;
+  suspects.forEach((q,j)=>{const wp=oth.filter(x=>x!==j&&x!==liarIdx);wit[j]=P(wp.length?wp:oth.filter(x=>x!==j));
+    hh[j]=mode==='gap'?(j===ci?fm(rmin-85+I(10)):fm(rmin-10+I(35))):fm(1320+I(120));hEnd[j]=mode==='gap'?(j===ci?hh[j]:fm(rmin+25+I(30))):fm(1330+I(110));
+    q.autreIdx=wit[j];q.alibi=P(ALIBIS_ALL)({g:q.g,autre:suspects[wit[j]].prenom,salle:loc.salle,heure:hh[j]})});
+  /* base docs */
+  const MO=P([{chip:'Sédation, aucune lutte',prose:'pas de lutte, sédation préalable, geste unique et maîtrisé. L’auteur n’a pas hésité.',text:'Sédation sans lutte, mise en scène maîtrisée'},{chip:'Coup unique, par surprise',prose:'un coup unique porté par surprise, sans défense de la victime. Aucune hésitation.',text:'Un coup unique porté par surprise'},{chip:'Victime inconsciente avant l’acte',prose:'victime inconsciente avant l’acte, sans signe de lutte. Un geste préparé de longue date.',text:'Une victime inconsciente avant l’acte'},{chip:'Geste hésitant, plusieurs tentatives',prose:'trois tentatives avant le geste fatal : l’auteur a hésité, puis s’est repris.',text:'Un geste hésitant puis déterminé'}]);
+  const apH=chosen.includes('main')?(staged?(k.main==='gaucher'?'droitier':'gaucher'):k.main):null;
+  const sp=q=>q.split(/(<br><br>|(?<=[.!?])\s+)/);
+  let sceneT;if(apH)sceneT=crime.scene({...c,main:apH});else{const tg=sp(crime.scene({...c,main:'gaucher'})),td=sp(crime.scene({...c,main:'droitier'}));sceneT=tg.length===td.length?tg.map((q,i)=>q===td[i]?q:'').join('').replace(/(<br><br>\s*){2,}/g,'<br><br>').replace(/^(<br><br>\s*)+|(<br><br>\s*)+$/g,'').replace(/\s{2,}/g,' '):tg.join('')}
+  const XT={scene:[],legiste:[],victime:[],registre:[]},B={scene:[chip('c_signature',cap(cold.sig),'signature')],legiste:[],victime:[chip('c_secret','Enquêtait sur '+cold.nom,'mobile'),chip('c_appel','Appel sortant à 21h12 vers un numéro de service','temps')],registre:[chip('c_presence','Aucun départ avant l’aube','acces'),chip('c_acces','Badges : dernier passage '+badges[ci],'acces')]};
+  const base=[
+   {id:'scene',act:1,title:'Procès-verbal de scène',icon:'loupe',stamp:'POLICE JUDICIAIRE',body:`<p>${sceneT}</p><p class="doc-meta">Premier intervenant : brigadier Ferrand. Scène gelée à 05h40. Relevé photographique : 214 clichés.</p>`},
+   {id:'legiste',act:1,title:'Autopsie — première note',icon:'skull',stamp:'MÉDECINE LÉGALE',forensic:true,body:`<p>${crime.legiste(c)}</p><p class="lab"><b>Mode opératoire :</b> ${MO.prose}</p><p class="doc-meta">Dr Ambre, médecin légiste. Scellés 1 à 14. Note préliminaire, à confirmer.</p>`},
+   {id:'victime',act:1,title:'Victimologie — derniers instants',icon:'signal',stamp:'SAISI',body:`<p>${crime.note(c)}</p><p class="doc-meta">${cap(vic.court)} ${vic.role}. Téléphone sous scellé, extraction partielle. Journal d’appels : un appel sortant à 21h12, quarante secondes, vers un numéro de service du site.</p>`},
+   {id:'registre',act:1,title:'Main courante & badges',icon:'livre',stamp:'CONSIGNÉ',body:`<p>Registre ${loc.de}, nuit présente :</p><table><tr><th>Présence</th><th>Arrivée</th><th>Dernier badge</th></tr>${suspects.map((q,j)=>`<tr><td><b>${q.nom}</b><br><span style="font-size:10px">${q.metier}</span></td><td>${arrivals[j]}</td><td>${badges[j]}</td></tr>`).join('')}</table><p>Dernière entrée : <b>22h47</b>. ${cap(loc.temoin)} le confirme : <b>aucun départ avant l’aube</b>.</p>`}];
+  /* modules */
+  const TM=[
+   ()=>({name:'Le temps',obj:'Plusieurs horloges, une seule heure. Laquelle ment ?',base:[['legiste',chip('c_thermal',`Décès entre ${h1} et ${h2}`,'temps')],['victime',chip('c_signal',`Dernier signal : ${signalTime}`,'temps')]],docs:[],a:'c_thermal',b:'c_signal',title:'Chronologie réelle',text:`Le refroidissement du corps et le dernier signal concordent : ${vic.court} est mort${E} entre ${h1} et ${h2}, juste après ${signalTime}. La fenêtre est étroite.`}),
+   ()=>{const m=fm(rmin-150);return{name:'Le dîner',obj:'Ce que l’on a mangé dit l’heure de ce que l’on a vécu.',base:[['legiste',chip('m_ta','Digestion en cours : repas récent','bio')]],docs:[{id:'cuisine',title:'Cuisine & service du soir',icon:'livre',stamp:'CONSIGNÉ',body:`<p>${cap(loc.temoin)} confirme le service : repas servi à <b>${m}</b>, café à ${fm(rmin-95)}. La victime a dîné avec tout le monde, sans rien laisser.</p>`,chips:[chip('m_tb',`Dîner servi à ${m}`,'temps')]}],a:'m_ta',b:'m_tb',title:'L’heure du repas',text:`La digestion à peine entamée et un dîner servi à ${m} placent la mort entre ${h1} et ${h2}. La fenêtre est étroite.`}},
+   ()=>({name:'La montre',obj:'Un choc a figé une aiguille. Quelqu’un l’a entendu.',base:[['scene',chip('m_ta',`Montre brisée à ${tT}`,'temps')]],docs:[{id:'voisin',title:'Voisin de palier',icon:'oeil',stamp:'DÉPOSITION',body:`<p>${cap(loc.temoin)}, au sommeil léger, déclare :</p><p class="quote">« Un bruit sourd, comme un meuble qu’on renverse. J’ai regardé l’heure : <b>${tT}</b>. Puis plus rien. »</p>`,chips:[chip('m_tb',`Bruit sourd à ${tT}`,'temoin')]}],a:'m_ta',b:'m_tb',title:'La montre et le coup',text:`La montre arrêtée à ${tT} et le bruit entendu à ${tT} se répondent : la mort date de ${h1} – ${h2}.`}),
+   ()=>({name:'Les caméras',obj:'Un trou dans les images vaut mieux qu’une image.',base:[['registre',chip('m_ta',`Dernier badge de la victime : ${fm(rmin-22)}`,'acces')]],docs:[{id:'camera',title:'Vidéosurveillance — pannes',icon:'photo',stamp:'RÉQUISITION',body:`<p>Journal technique : les caméras de l’aile sont <b>coupées de ${fm(rmin-15)} à ${fm(rmin+40)}</b>. Panne annoncée comme accidentelle.</p>`,chips:[chip('m_tb',`Caméras coupées de ${fm(rmin-15)} à ${fm(rmin+40)}`,'temps')]}],a:'m_ta',b:'m_tb',title:'Le trou dans les images',text:`Le dernier badge de la victime et la coupure des caméras encadrent la mort : ${h1} – ${h2}. Quelqu’un a voulu ne pas être vu.`})];
+  const FM=[
+   ()=>({name:'Le cadre',obj:'La mise en scène parle autant que le corps.',base:[['legiste',chip('c_mo',MO.chip,'profil')]],docs:[{id:'profil',title:'Note comportementale',icon:'brain',stamp:'PROFILING',body:`<p>${crime.profil(c)}</p><p class="doc-meta">Pôle analyse comportementale. Note de synthèse, diffusion restreinte.</p>`,chips:[chip('c_profil','L’auteur connaissait la victime','profil')]}],a:'c_mo',b:'c_profil',title:'Une familiarité mortelle',text:`${MO.text} : l’auteur connaissait la victime et le lieu. Le coupable est l’un des ${nS} présents.`}),
+   ()=>({name:'Le huis clos',obj:'Une porte close est aussi un témoin.',base:[],docs:[{id:'alarmes',title:'Issues & alarmes',icon:'cle',stamp:'CONSIGNÉ',body:`<p>Contrôle des issues : toutes sous alarme, aucune ouverture consignée de la nuit. ${cap(loc.temoin)} confirme avoir fait deux rondes.</p>`,chips:[chip('m_fb','Issues sous alarme : aucune ouverture','acces')]}],a:'c_presence',b:'m_fb',title:'Personne n’est sorti',text:`Le registre et le journal des alarmes s’accordent : personne n’a quitté les lieux. Le coupable est l’un des ${nS} présents.`}),
+   ()=>({name:'Le faux cambriolage',obj:'On a voulu faire croire à un étranger. Il n’y en a pas.',base:[['scene',chip('m_fa','Rien n’a été volé','trace')]],docs:[{id:'vitre',title:'Expertise de la fenêtre',icon:'loupe',stamp:'LABORATOIRE',forensic:true,body:`<p>La vitre a été brisée <b>de l’intérieur</b> : éclats projetés vers l’extérieur, aucune trace d’escalade sur le mur.</p>`,chips:[chip('m_fb','Vitre brisée de l’intérieur','trace')]}],a:'m_fa',b:'m_fb',title:'Un cambriolage de théâtre',text:`Rien n’a été volé et la vitre a été brisée de l’intérieur : l’effraction est un décor. Le coupable est l’un des ${nS} présents.`})];
+  const PM=P([()=>({name:'Le passé',obj:'Le passé n’est pas mort. Deux signatures, un seul geste.',docs:[{id:'coldcase',title:`Dossier scellé — ${cold.annee}`,icon:'archive',stamp:'ARCHIVES',body:`<p>Dossier ${cold.de}, classé sans suite en ${cold.annee+3}. Rouvert sur ordre du parquet.</p><p class="quote">${cap(cold.fait)}.</p><p>Un détail n’a jamais été communiqué à la presse : <b>${cold.sig}</b>. Seuls l’enquêteur d’origine et l’auteur pouvaient le connaître. La liste des personnes ayant consulté le dossier scellé tient en ${nS+2} noms.</p>`,chips:[chip('c_cold',`Détail non publié : ${cold.sig}`,'signature')]}]}),
+   ()=>({name:'Le passé',obj:'Un vieil enquêteur se souvient de ce que le dossier tait.',docs:[{id:'ancien',title:'Audition de l’enquêteur d’origine',icon:'user',stamp:'DÉPOSITION',body:`<p>Retraité depuis ${cold.annee+8}, l’enquêteur du dossier ${cold.de} déclare :</p><p class="quote">« Un seul détail n’a jamais quitté mon bureau : ${cold.sig}. Celui qui le reproduit l’a lu… ou l’a fait. »</p>`,chips:[chip('c_cold',`Détail jamais publié : ${cold.sig}`,'signature')]}]})])();
+  Object.assign(PM,{base:[],a:'c_cold',b:'c_signature',title:'La signature de '+cold.annee,text:`Le détail non publié du dossier ${cold.de} est reproduit sur la scène. L’auteur a eu accès au dossier scellé — ou y a participé.`});
+  const MB=P([['comptes','Carnet & pièces à conviction',`<p>Dans le secrétaire ${vic.deCourt}, un carnet à spirale sous faux fond. Une page cornée, encre récente :</p>`],['comptes','Message vocal archivé',`<p>Dans le cloud ${vic.deCourt}, un message vocal enregistré la veille, transcrit :</p>`],['comptes','Lettre au parquet, jamais postée',`<p>Dans un tiroir fermé à clé, une lettre cachetée adressée au parquet :</p>`]]);
+  const MBm={name:'Le mobile',obj:'Un nom. Un mobile. Trois sceaux.',base:[],docs:[{id:'comptes',title:MB[1],icon:'carnet',stamp:'CONFIDENTIEL',body:`${MB[2]}<p class="quote">${c.motif.ledger}</p><p>${cap(vic.court)} tenait quelqu’un. Cette personne le savait. Et cette personne était là cette nuit.</p>`,chips:[chip('c_mobile','Mobile : '+c.motif.court,'mobile')]}],a:'c_mobile',b:'c_secret',title:'Le mobile',text:`${cap(c.motif.long)}. ${cap(vic.court)} menaçait de tout dire à ${rdv}. Le parquet peut signer.`};
+  const tM=P(TM)(),fM=P(c.occ||['noyade','chute','clinique','seance','tarot','envoutement'].includes(crime.kind)?FM.slice(0,2):FM)();
+  const axM=chosen.map(a=>{const m=AXD[a].mk(ctx,k[a]);return{...m,key:a,name:AXD[a].name,obj:AXD[a].obj,elim:a}});
+  const chain=[...R3.shuffle([tM,fM,...axM]),PM,MBm],N=chain.length;
+  chain.forEach((m,i)=>{m.id='l'+(i+1);m.unlocks=[]});
+  const fi=chain.indexOf(fM),docs=[],bonusDocs=[];
+  chain.forEach((m,i)=>{(m.base||[]).forEach(([d,ch])=>{B[d].push(ch);XT[d].push(ch.label)});m.docs.forEach(d=>{d.act=Math.max(1,i);docs.push(d);if(i>=2)chain[i-2].unlocks.push(d.id)})});
+  /* auditions + recoupements */
+  const aud=suspects.map((q,j)=>({id:'int'+j,act:Math.min(8,fi+2),title:'Audition — '+q.prenom,icon:'user',stamp:'DÉPOSITION',
+    body:`<p class="doc-meta">${cap(q.metier)}. ${q.bio}</p><p class="quote">« ${q.alibi} »</p>${chosen.includes('main')?`<p>L’enquêteur note : ${ag(q.g,'il','elle')} ${q.main==='gaucher'?'tient son stylo de la main gauche':'signe de la main droite'}. ${cap(q.main)}.</p>`:''}<p class="motive-line">Mobile possible : <b>${q.motive.court}</b>.</p>`,chips:[chip('c_alibi'+j,'Alibi : '+q.prenom,'alibi')]}));
+  chain[fi].unlocks.push(...aud.map(d=>d.id));
+  const bl=[];
+  suspects.forEach((q,j)=>{const w=suspects[wit[j]],wd=aud[wit[j]],p=ag(q.g,'il','elle'),e=ag(q.g,'','e');
+    const dn=mode==='denied'&&falsy(j),gp=mode==='gap'&&j===ci;
+    wd.body+=`<p class="lab"><b>Recoupement :</b> « ${q.prenom} ? ${dn?`Non. Je ne l’ai pas vu${e} de la nuit, quoi qu’${p} en dise.`:gp?`Oui, ${p} était avec moi jusque vers ${hh[j]}. Après, je ne sais pas : ${p} est monté${e} se coucher.`:`Oui, ${p} était avec moi jusqu’à ${hEnd[j]}, et même après. Je le confirme.`} »</p>`;
+    wd.chips.push(chip('c_corro'+j,'Déposition au sujet de '+q.prenom,'temoin'));
+    bl.push({id:'ca'+j,a:'c_alibi'+j,b:'c_corro'+j,main:false,order:80+j,bonus:true,cred:dn||gp?6:4,clear:dn||gp?undefined:j,
+     title:dn?'Alibi démenti — '+q.prenom:gp?'Un alibi à trous — '+q.prenom:'Alibi recoupé — '+q.prenom,
+     text:dn?`${w.prenom} dément formellement la version de ${q.nom} : personne ne l’a vu${e} là où ${p} le prétend.`:gp?`La déposition de ${w.prenom} s’arrête à ${hh[j]}, bien avant la fenêtre ${h1} – ${h2}. L’alibi de ${q.nom} a un trou exactement là où il faut.`:`${w.prenom} confirme la version de ${q.nom} jusqu’à ${hEnd[j]}, au-delà de la fenêtre ${h1} – ${h2}. ${cap(p)} est disculpé${e}.`,unlocks:j===liarIdx?['reaud_l']:[]})});
+  if(liar){const le=ag(liar.g,'','e');bonusDocs.push({id:'reaud_l',act:3,title:'Audition complémentaire — '+liar.prenom,icon:'user',stamp:'RÉAUDITION',bonus:true,body:`<p class="doc-meta">Reconvoqué${le} après le démenti de son témoin.</p><p class="quote">« Oui, j’ai menti sur mon emploi du temps. C’était ${liar.secret}, et je ne voulais pas que cela se sache. Je n’ai rien à voir avec cette affaire. »</p><p>L’enquêteur note : ${ag(liar.g,'il','elle')} parle vite, sans se reprendre. Cohérent avec les horaires.</p>`,chips:[chip('c_aveuL','Aveu : '+liar.secret,'alibi')]});
+    bl.push({id:'lm2',a:'c_aveuL',b:'c_alibi'+liarIdx,main:false,order:88,bonus:true,cred:6,clear:liarIdx,title:'Le secret d’un innocent',text:`${liar.nom} a menti pour ${liar.secret}. Rien ne ${ag(liar.g,'le','la')} relie à la scène : ${ag(liar.g,'il','elle')} est disculpé${ag(liar.g,'','e')}.`,unlocks:[]})}
+  const ke=ag(k.g,'','e'),kp=ag(k.g,'il','elle');
+  bonusDocs.push({id:'geoloc',act:6,title:'Géolocalisation & bornage',icon:'signal',stamp:'RÉQUISITION',bonus:true,forensic:true,body:`<p>Extraction opérateur, nuit complète. Un terminal s’est borné sur l’antenne du site à l’heure du rendez-vous.</p><p class="lab">Terminal concerné : <b>${k.nom}</b>. Bornage à <b>${badges[ci]}</b>, puis à <b>${tT}</b>. Aucune sortie du site détectée.</p><p class="doc-meta">Requête judiciaire n° ${1000+xmur3(seed+'g')()%9000}.</p>`,chips:[chip('c_geoloc',`Bornage de ${k.prenom} sur site`,'acces')]},
+   {id:'reaud_k',act:6,title:'Audition complémentaire — '+k.prenom,icon:'user',stamp:'RÉAUDITION',bonus:true,body:`<p class="doc-meta">Convoqué${ke} de nouveau, après le recoupement du numéro de service.</p><p class="quote">« D’accord. Je n’étais pas où je l’ai dit. Je suis resté${ke} dans le bâtiment. J’ai tenté de sortir par l’issue de service, l’alarme m’a fait renoncer. »</p><p>L’enquêteur note : version modifiée sous la pression. ${cap(kp)} ne dit toujours rien ${vic.deCourt}.</p>`,chips:[chip('c_reaudit','Version révisée : resté sur site','temoin')]});
+  chain[Math.max(0,N-4)].unlocks.push('geoloc');
+  bl.push({id:'lv1',a:'c_appel',b:'c_geoloc',main:false,order:93,bonus:true,cred:8,req:chain[N-2].id,title:'Le numéro de service',text:`Le numéro appelé à 21h12 est le poste interne de ${k.nom}. Le rendez-vous a été fixé depuis l’intérieur du site : le coupable était déjà là. Une nouvelle audition s’ouvre.`,unlocks:['reaud_k']},
+   {id:'lv2',a:'c_reaudit',b:'c_acces',main:false,order:94,bonus:true,cred:8,title:'Le badge contredit la version',text:`${k.nom} reconnaît être resté sur site : le badge de ${badges[ci]} le confirme. L’emploi du temps annoncé s’effondre par la bouche même de ${k.prenom}.`,unlocks:[]});
+  /* fausses pistes */
+  const decoyMap={},innoc=R3.shuffle(oth);
+  R3.shuffle(_DEC).slice(0,3).forEach(([d1,l1,c1,d2,l2,c2,msg],i)=>{const q=suspects[innoc[i%innoc.length]],N_=q.prenom,a1='d'+i+'a',b1='d'+i+'b',L1=l1.replace(/\{N\}/g,N_),L2=l2.replace(/\{N\}/g,N_);
+    B[d1].push(chip(a1,L1,c1));B[d2].push(chip(b1,L2,c2));XT[d1].push(L1);XT[d2].push(L2);decoyMap[[a1,b1].sort().join('|')]=msg.replace(/\{N\}/g,N_)});
+  base.forEach(d=>{d.chips=B[d.id];if(XT[d.id].length)d.body+=`<p class="lab"><b>Relevé complémentaire :</b> ${XT[d.id].join(' ; ')}.</p>`});
+  const all=[...base,...docs,...aud,...bonusDocs];all.forEach(d=>{d.chips=R3.shuffle(d.chips)});
+  const links=[...chain.map((m,i)=>({id:m.id,a:m.a,b:m.b,main:true,order:i+1,title:m.title,text:m.text,unlocks:m.unlocks,elim:m.elim,mandat:i===N-1})),...bl];
+  const chipIndex={};let evn=0;all.forEach(d=>d.chips.forEach(ch=>{evn++;ch.no='E-'+pad2(evn);chipIndex[ch.id]={chip:ch,docId:d.id}}));
+  const pairMap={},linkMap={},docMap={};links.forEach(l=>{pairMap[[l.a,l.b].sort().join('|')]=l.id;linkMap[l.id]=l});all.forEach(d=>docMap[d.id]=d);
+  const methode=crime.methode(c),w0=suspects[wit[ci]];
+  const art=(S,win)=>{const al=mode==='gap'?`Son alibi laissait un trou autour de la mort : la déposition de ${w0.prenom} s’arrêtait bien avant.`:`Son alibi ne résistait pas : ${w0.prenom} l’a démenti sans hésiter.`,
+    st=staged?'La scène avait été maquillée : la main désignée par les stries n’était pas la sienne.':'',ax=chosen.map(a=>AXD[a].sum(k)).join(' ; ');
+    return win?[`Minuit sonnait ${loc.de} lorsque ${k.nom}, ${k.metier}, ${methode}.`,`Le mobile : ${c.motif.long}. ${cap(vic.court)} avait fixé un rendez-vous à ${rdv} pour tout révéler. Quelqu’un s’est chargé de faire taire cette vérité.`,`${chosen.length} fils ont mené jusqu’à ${k.prenom} : ${ax}. Autant d’échos, un seul nom parmi les ${nS}.`,`Le dossier ${cold.de}, classé en ${cold.annee+3}, portait la même signature : ${cold.sig}. Un détail jamais publié. L’auteur y avait accès.`,crime.preuve(c),al+(st?' '+st:'')]
+    :[`L’aube s’est levée sur une cellule vide. ${k.nom}, ${k.metier}, ${methode}.`,`Le mobile : ${c.motif.long}. Le rendez-vous de ${rdv} n’était pas un piège pour le coupable — c’en était un pour la victime.`,`Il fallait suivre ${chosen.length} fils : ${ax}. Autant d’échos qui ne désignaient que ${k.prenom}.`,`Le dossier ${cold.de} portait la même signature : ${cold.sig}. Jamais publié.`,crime.preuve(c),(st?st+' ':'')+'Le dossier reste ouvert sur le bureau. Le coupable, lui, a pris le premier train.']};
+  return {...c,docs:all,links,chipIndex,pairMap,linkMap,docMap,decoyMap,liar,motiveOptions:R.shuffle(motives.concat(decoy?[decoy]:[])),methode,preuve:crime.preuve(c),headline:crime.headline(c),status:crime.status(c),
+    axisInfo:chosen.map(a=>({ax:a,link:axM.find(m=>m.key===a).id,txt:AXD[a].txt,ic:AXD[a].ic,unk:AXD[a].unk,sum:AXD[a].sum})),steps:chain.map(m=>({id:m.id,name:m.name,obj:m.obj})),nMain:N,nAct:8,staged,alibiMode:mode,art};
+}
 function generateCase(seed,diff,gen){
-  const G=(gen||1)>=2;
+  const G=(gen||1)>=2,G3=(gen||1)>=3;
   const R=makeRng(seed+'|'+diff),D=DIFFS[diff]||DIFFS.normal;
   const occ=makeRng(seed+'|th').f()<.4,MP=G?(occ?MOT_OCC_G:MOT_G):(occ?MOTIVES_OCC.concat(MOTIVES.slice(0,4)):MOTIVES);
   const crime=R.pick(occ?(G?CRIMES_OCC_ALL:CRIMES_OCC):(G?CRIMES_ALL:CRIMES)),loc=R.pick(occ?(G?LOC_OCC_ALL:LOC_OCC):(G?LOC_ALL:LOCATIONS)),vic=R.pick(occ?(G?VIC_OCC_ALL:VIC_OCC):(G?VIC_ALL:VICTIMS)),cold=R.pick(occ?(G?COLD_OCC_ALL:COLD_OCC):(G?COLD_ALL:COLDCASES));
@@ -1148,6 +1297,7 @@ function generateCase(seed,diff,gen){
   c.title=crime.titre(c);c.resume=crime.resume(c);
   const rows=fn=>suspects.map(s=>`<tr><td><b>${s.nom}</b></td><td>${fn(s)}</td></tr>`).join('');
   const chip=(id,label,cat)=>({id,label,cat});
+  if(G3)return compose3({seed,c,crime,loc,vic,cold,suspects,k,ci,nS,rdv,h1,h2,signalTime,tT,arrivals,badges,chip,motives,decoy,R,rows});
   const docs=[];
   docs.push({id:'scene',act:1,title:'Procès-verbal de scène',icon:'loupe',stamp:'POLICE JUDICIAIRE',
     body:`<p>${crime.scene(c)}</p><p class="doc-meta">Premier intervenant : brigadier Ferrand. Scène gelée à 05h40. Relevé photographique : 214 clichés.</p>`,
@@ -1250,7 +1400,7 @@ let prog=store.get('minuit_ach',null);if(!prog||typeof prog!=='object')prog={};i
 let state=null,C=null;
 let ui={view:'briefing',reading:false,docId:null,tab:'docs',accused:null,motive:null,modal:null,freshDed:null,dedLink:null,archFilter:'all',archSort:'recent',archQuery:'',archId:null,catFilter:null,achF:'all'};
 const dailySeed=()=>'MINUIT-'+todayStr();
-function freshState(seed,mode,diff){return{seed,mode,diff,started:false,read:[],solved:[],selection:[],cred:100,hints:DIFFS[diff].hints,seals:3,fails:0,failStreak:0,wrong:[],cleared:[],finished:null,score:0,elapsed:0,newDocs:[],journal:[],notes:'',created:todayStr(),recordId:null,gen:2}}
+function freshState(seed,mode,diff){return{seed,mode,diff,started:false,read:[],solved:[],selection:[],cred:100,hints:DIFFS[diff].hints,seals:3,fails:0,failStreak:0,wrong:[],cleared:[],finished:null,score:0,elapsed:0,newDocs:[],journal:[],notes:'',created:todayStr(),recordId:null,gen:3}}
 const slotKey=st=>st.mode==='daily'?'minuit_daily_'+st.created:'minuit_free';
 function save(){if(state)store.set(slotKey(state),state);store.set('minuit_settings',settings);store.set('minuit_meta',meta);store.set('minuit_archive',archive.slice(0,220));store.set('minuit_ach',prog)}
 function loadSlot(mode){
@@ -1268,7 +1418,7 @@ function adopt(st){
 }
 function unlockedDocs(){const s=new Set(C.docs.filter(d=>d.act===1&&!d.bonus).map(d=>d.id));state.solved.forEach(id=>(C.linkMap[id].unlocks||[]).forEach(d=>s.add(d)));return s}
 const mainCount=()=>state.solved.filter(id=>C.linkMap[id].main).length;
-const mandatReady=()=>state.solved.includes('l8');
+const mandatReady=()=>C.nMain?mainCount()>=C.nMain:state.solved.includes('l8');
 function eliminatedIds(){const o=new Set();state.solved.forEach(id=>{const l=C.linkMap[id];if(l.elim)C.suspects.forEach((s,j)=>{if(!s.isCulprit&&s[l.elim]!==C.culprit[l.elim])o.add(j)})});return o}
 function chipUsed(id){return state.solved.some(lid=>{const l=C.linkMap[lid];return l.a===id||l.b===id})}
 function rankOf(s){return s>=125?'Maître Limier':s>=105?'Profiler':s>=85?'Inspecteur de première classe':s>=62?'Limier confirmé':s>=40?'Enquêteur tenace':'Recrue prometteuse'}
@@ -1310,7 +1460,7 @@ FAM('vh',n=>'Confondre '+n+' coupables aux véhicules différents',[[10,'Œil de
 FAM('bestScore',n=>'Obtenir un score de '+n+' sur un dossier classé',[[40,'Enquêteur tenace','🔦','common'],[62,'Limier confirmé','🐾','common'],[85,'Inspecteur de première classe','🎗️','rare'],[105,'Profileur','🧠','epic'],[125,'Maître limier','👑','legend'],[140,'Score maximal','💠','legend']]);
 FAM('bestWinStreak',n=>'Enchaîner '+n+' victoires consécutives',[[3,'Sur ma lancée','🔥','rare'],[5,'Série noire… pour eux','💪','epic'],[10,'Rouleau compresseur','🚜','legend'],[25,'Invaincu','🛡️','legend']]);
 FAM('bestRun',n=>'Établir '+n+' liens d’affilée sans erreur',[[3,'Fil continu','🧵','common'],[6,'Enchaînement','⛓️','rare'],[10,'Déduction en cascade','🌊','epic'],[15,'Sans une fausse note','🎼','legend']]);
-FAM('nA',n=>'Débloquer '+n+' succès',[[10,'Collectionneur','📦','common'],[25,'Chasseur de trophées','🗃️','rare'],[50,'Archiviste des exploits','🏺','epic'],[75,'Maître du jeu','🏆','epic'],[100,'Légende de MINUIT','🔱','legend'],[150,'Grand maître','🥇','legend'],[200,'Collection quasi complète','💠','legend']]);
+FAM('nA',n=>'Débloquer '+n+' succès',[[10,'Collectionneur','📦','common'],[25,'Chasseur de trophées','🗃️','rare'],[50,'Archiviste des exploits','🏺','epic'],[75,'Maître du jeu','🏆','epic'],[100,'Légende de MINUIT','🔱','legend'],[150,'Grand maître','🥇','legend'],[200,'Collection quasi complète','💠','legend'],[225,'Presque tout','🏅','legend']]);
 ADD('sans_faute','Sans-faute','Résoudre un dossier sans rater un seul lien','🎯','rare',x=>x.w&&!x.fl);
 ADD('sans_intuition','À l’instinct','Résoudre un dossier sans utiliser d’intuition','🧠','common',x=>x.w&&!x.h);
 ADD('sceaux_intacts','Parquet satisfait','Résoudre un dossier sans briser un sceau','📜','common',x=>x.w&&!x.sb);
@@ -1322,7 +1472,7 @@ ADD('cred_miettes','Crédibilité en miettes','Perdre un dossier faute de crédi
 ADD('trois_sceaux','Trois sceaux brisés','Perdre un dossier après trois mandats rejetés','🔨','common',x=>x.lost&&x.S.seals<=0);
 ADD('revanche','Revanche','Gagner juste après une défaite','🔁','rare',x=>x.w&&x.P.prevRes==='lose');
 ADD('fiasco','Fiasco','Perdre un dossier sans avoir établi une seule déduction','🫠','rare',x=>x.lost&&x.mc===0);
-ADD('si_pres','Si près du but','Perdre un dossier alors que le mandat était déverrouillé','😖','common',x=>x.lost&&x.sv('l8'));
+ADD('si_pres','Si près du but','Perdre un dossier alors que le mandat était déverrouillé','😖','common',x=>x.lost&&mandatReady());
 ADD('intuition_epuisee','Plus une idée','Épuiser toutes ses intuitions dans un dossier','💤','common',x=>x.started&&x.S.hints===0);
 ADD('vite_fait','Pas de temps à perdre','Gagner en moins de 15 minutes','⏱️','common',x=>x.w&&x.el<900);
 ADD('dix_min','Dix minutes chrono','Gagner en moins de 10 minutes','⌚','rare',x=>x.w&&x.el<600);
@@ -1357,7 +1507,7 @@ ADD('esprit_clair','Esprit clair','Gagner sans tomber dans un seul leurre','🧊
 ADD('porte_close','Porte close','Tenter un lien verrouillé trop tôt','🔒','common',x=>x.S.lockTry>0);
 ADD('verrou_force','Verrou forcé','Établir le lien du numéro de service','🔓','rare',x=>x.sv('lv1'));
 ADD('trois_verrous','Les trois verrous','Établir les trois liens issus des auditions complémentaires','🗝️','epic',x=>x.sv('lv1')&&x.sv('lv2')&&x.sv('lm2'));
-ADD('menteur','Menteur démasqué','Démasquer le suspect qui ment sur son départ','🤥','common',x=>x.sv('lm'));
+ADD('menteur','Menteur démasqué','Démasquer le suspect qui ment sur son emploi du temps','🤥','common',x=>!!x.C.liar&&(x.sv('lm')||x.sv('ca'+x.C.suspects.indexOf(x.C.liar))));
 ADD('alibis_blindes','Alibis blindés','Recouper tous les alibis recoupables d’un dossier','🔗','rare',x=>{const l=x.C.links.filter(q=>/^ca\d/.test(q.id));return l.length>0&&l.every(q=>x.sv(q.id))});
 ADD('reaudition','Seconde audition','Lire une audition complémentaire','🎤','common',x=>x.S.read.includes('reaud_k')||x.S.read.includes('reaud_l'));
 ADD('carnet','Carnet ouvert','Écrire dans le carnet de l’enquêteur','✍️','common',x=>x.v.maxNotes>0);
@@ -1389,12 +1539,21 @@ ADD('silence','Silence radio','Résoudre un dossier avec le son coupé','🔇','
 ADD('trois_jour','Trois dans la journée','Terminer 3 dossiers le même jour','📚','rare',x=>x.P.dayN>=3);
 ADD('cinq_jour','Insomniaque','Terminer 5 dossiers le même jour','🦉','epic',x=>x.P.dayN>=5);
 ADD('dix_jour','Nuit blanche','Terminer 10 dossiers le même jour','🌃','legend',x=>x.P.dayN>=10);
+FAM('axs',n=>'Résoudre des enquêtes reposant sur '+n+' types de preuves différents',[[4,'Touche-à-tout du labo','🧪','rare'],[7,'Expert multidisciplinaire','🔬','epic'],[10,'Toutes les disciplines','🧬','legend']]);
+ADD('scene_maquillee','Scène de théâtre','Confondre un coupable qui avait maquillé la scène pour désigner l’autre main','🎭','epic',x=>!!(x.w&&x.C.staged));
+ADD('alibi_trou','Le temps qui manque','Établir un alibi à trous autour de la fenêtre de décès','⏳','rare',x=>x.C.alibiMode==='gap'&&x.sv('ca'+x.C.ci));
+ADD('sans_menteur','Tous honnêtes','Résoudre une affaire où aucun innocent ne ment','😇','rare',x=>x.w&&x.C.nMain&&!x.C.liar);
+ADD('chrono','Chronométreur','Résoudre une affaire reposant sur un trou de badge','⏱️','rare',x=>x.w&&(x.C.axisInfo||[]).some(a=>a.ax==='fenetre'));
+ADD('cinq_fils','Cinq fils','Résoudre une affaire reposant sur cinq types de preuves','🧵','epic',x=>x.w&&(x.C.axisInfo||[]).length>=5);
+ADD('dossier_fleuve','Dossier fleuve','Résoudre une affaire de neuf étapes principales ou plus','🌊','legend',x=>x.w&&(x.C.nMain||8)>=9);
+ADD('trois_pistes','Trois fausses pistes','Tomber dans trois leurres différents d’un même dossier','🪤','epic',x=>x.S.dec>=3);
+ADD('court_dossier','Dossier express','Résoudre une affaire de six étapes principales','🏃','rare',x=>x.w&&x.C.nMain===6);
 ADD('ach_all','Maître de MINUIT','Débloquer tous les autres succès','👑','ultimate',x=>ACH.every(a=>a.id==='ach_all'||prog.u[a.id]));
 function inc(k,n=1){prog.s[k]=(prog.s[k]||0)+n}
 function addSet(k,v){const o=prog.s[k]&&typeof prog.s[k]==='object'?prog.s[k]:(prog.s[k]={});o[v]=1}
 function perfect(S){return S.finished==='win'&&S.solved.length===C.links.length&&!S.fails&&S.hints===DIFFS[S.diff].hints&&S.seals===3&&C.docs.every(d=>S.read.includes(d.id))}
 function achVals(){const P=prog.s,cn=k=>Object.keys(P[k]||{}).length;
-  return Object.assign({},P,{arch:archive.length,streak:Math.max(P.bestStreak||0,meta.streak||0),kinds:cn('kS'),locs:cn('lS'),colds:cn('cS'),vics:cn('vjS'),mots:cn('mS'),culp:cn('cuS'),mq:cn('mqS'),sg:cn('sgS'),vh:cn('vhS'),nA:Object.keys(prog.u).length,
+  return Object.assign({},P,{arch:archive.length,streak:Math.max(P.bestStreak||0,meta.streak||0),kinds:cn('kS'),locs:cn('lS'),colds:cn('cS'),vics:cn('vjS'),mots:cn('mS'),culp:cn('cuS'),axs:cn('axS'),mq:cn('mqS'),sg:cn('sgS'),vh:cn('vhS'),nA:Object.keys(prog.u).length,
     bestRun:Math.max(P.bestRun||0,(state&&state.bestRun)||0),maxNotes:Math.max(P.maxNotes||0,(state&&(state.notes||'').length)||0)})}
 function endStats(res){
   const S=state,P=prog.s,win=res==='win',d=todayStr();
@@ -1404,7 +1563,7 @@ function endStats(res){
   P.prevRes=P.lastRes||'';P.lastRes=res;
   if(win){P.winStreak=(P.winStreak||0)+1;P.bestWinStreak=Math.max(P.bestWinStreak||0,P.winStreak);
     if(S.mode==='daily')inc('dailyWins');if(C.occ)inc('occWins');
-    addSet('kS',C.crime.kind);addSet('lS',C.loc.nom);addSet('cS',C.cold.id);addSet('vjS',C.vic.court);addSet('mS',C.motif.id);addSet('dS',S.diff);addSet('cuS',C.culprit.id);addSet('mqS',C.marqueur.id);addSet('sgS',C.signe.id);addSet('vhS',C.vehicule.id);
+    addSet('kS',C.crime.kind);addSet('lS',C.loc.nom);addSet('cS',C.cold.id);addSet('vjS',C.vic.court);addSet('mS',C.motif.id);addSet('dS',S.diff);addSet('cuS',C.culprit.id);(C.axisInfo||LEGACY_AX).forEach(a=>addSet('axS',a.ax));if(C.marqueur)addSet('mqS',C.marqueur.id);if(C.signe)addSet('sgS',C.signe.id);if(C.vehicule)addSet('vhS',C.vehicule.id);
     P.bestScore=Math.max(P.bestScore||0,S.score);if(perfect(S))inc('perfects')}
   else P.winStreak=0;
 }
@@ -1543,15 +1702,15 @@ function renderHeader(){
   renderSound();
 }
 function renderActbar(){
-  const n=mainCount();let p='';
-  for(let i=0;i<9;i++){const done=state.finished==='win'?true:i<n,now=!state.finished&&i===n;
-    p+=`<span class="pip ${done?'done':''} ${now?'now':''}">${i<8?['I','II','III','IV','V','VI','VII','VIII'][i]:'✦'}</span>`;
-    if(i<8)p+=`<span class="pip-link ${i<n?'done':''}"></span>`}
+  const n=mainCount(),NM=C.nMain||8;let p='';
+  for(let i=0;i<=NM;i++){const done=state.finished==='win'?true:i<n,now=!state.finished&&i===n;
+    p+=`<span class="pip ${done?'done':''} ${now?'now':''}">${i<NM?['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]:'✦'}</span>`;
+    if(i<NM)p+=`<span class="pip-link ${i<n?'done':''}"></span>`}
   $('#pips').innerHTML=p;
   const banner=state.finished?`<span id="finished-banner">${state.finished==='win'?'Dossier classé · '+state.score+' pts':'Dossier perdu · '+state.score+' pts'} <button data-action="open-verdict">Verdict</button> <button data-action="open-archive">Archives</button></span>`:null;
-  $('#act-name').textContent=state.finished?(state.finished==='win'?'Dossier classé':'Dossier perdu'):ACT_NAMES[Math.min(n,8)];
-  $('#objective').innerHTML=banner||OBJECTIVES[Math.min(n,8)];
-  $('#objective-mobile').innerHTML=banner||('<b style="color:var(--ambre-pale)">Objectif :</b> '+OBJECTIVES[Math.min(n,8)]);
+  $('#act-name').textContent=state.finished?(state.finished==='win'?'Dossier classé':'Dossier perdu'):curStep().act;
+  $('#objective').innerHTML=banner||curStep().obj;
+  $('#objective-mobile').innerHTML=banner||('<b style="color:var(--ambre-pale)">Objectif :</b> '+curStep().obj);
   $('#chrono').innerHTML=ic('clock',13)+`<span id="chrono-txt">${fmtElapsed(state.elapsed)}</span>`;
   $('#hint-txt').textContent='×'+state.hints;
   $('#btn-hint').disabled=state.hints<=0||!!state.finished||!state.started;
@@ -1567,7 +1726,7 @@ function renderDocs(){
   <button class="nav-row ${ui.view==='succes'?'active':''}" data-action="open-succes">${ic('star',17)}<span>Succès</span><span class="sub">${Object.keys(prog.u).length}/${ACH.length}</span></button>`;
   const roman=['I','II','III','IV','V','VI','VII','VIII'];
   for(let a=1;a<=8;a++){
-    const ds=C.docs.filter(d=>d.act===a&&!d.bonus),open=ds.filter(d=>un.has(d.id));
+    const ds=C.docs.filter(d=>d.act===a&&!d.bonus),open=ds.filter(d=>un.has(d.id));if(!ds.length)continue;
     h+=`<div class="act-group"><div class="act-label ${open.length?'':'locked'}">${ic(open.length?'unlock':'lock',11)}Acte ${roman[a-1]}</div>`;
     if(!open.length){h+=`<button class="doc-row sealed" data-action="sealed-doc">${ic('lock',15)}<span class="ttl">${ds.length} pièce${ds.length>1?'s':''} scellée${ds.length>1?'s':''}</span></button>`}
     else open.forEach(d=>{const act=ui.view==='doc'&&ui.docId===d.id,start=d.id==='scene'&&!rd.has('scene')&&!state.finished;
@@ -1644,8 +1803,8 @@ function renderReader(){
         return `<button class="sus-card ${out?'eliminated':''} ${cl?'cleared':''}" data-action="open-suspect" data-id="${j}"><div class="s-portrait">${portraitSVG(s,'c'+j)}</div>
         ${out?'<span class="card-stamp">Écarté</span>':cl?'<span class="card-stamp">Disculpé</span>':''}
         <div class="s-body"><div class="s-name">${esc(s.nom)}</div><div class="s-job">${esc(s.metier)}</div>
-        <div>${badge(n>=3,cap(s.main),'hand')}${badge(n>=4,cap(s.marqueur.obs),'adn')}${badge(n>=5,cap(s.signe.obs),'star')}${badge(n>=6,cap(s.vehicule.obs),'car')}</div>
-        ${n>=2?`<div class="s-motive">Mobile possible : ${esc(s.motive.court)}</div>`:''}</div></button>`}).join('')}</div></div>`;
+        <div>${axInfo().map(a=>badge(state.solved.includes(a.link),a.txt(s),a.ic)).join('')}</div>
+        ${unlockedDocs().has('int0')?`<div class="s-motive">Mobile possible : ${esc(s.motive.court)}</div>`:''}</div></button>`}).join('')}</div></div>`;
     return;
   }
   if(ui.view==='mandat'){
@@ -1722,11 +1881,11 @@ function renderArchive(){
 }
 function renderFil(){
   const holder=$('#fil-cards'),solved=state.solved.map(id=>C.linkMap[id]).sort((a,b)=>a.order-b.order);
-  $('#fil-count').textContent=mainCount()+'/8'+(state.solved.filter(id=>C.linkMap[id].bonus).length?' +'+state.solved.filter(id=>C.linkMap[id].bonus).length:'');
+  $('#fil-count').textContent=mainCount()+'/'+(C.nMain||8)+(state.solved.filter(id=>C.linkMap[id].bonus).length?' +'+state.solved.filter(id=>C.linkMap[id].bonus).length:'');
   if(!solved.length)holder.innerHTML=`<div class="fil-empty">${ic('thread',32)}<br>Le liège est vierge.<br>Reliez deux indices qui se répondent<br>pour épingler votre première déduction.</div>`;
   else holder.innerHTML=solved.map(l=>{
     let e='';if(l.elim){const n=C.suspects.filter((s,j)=>!s.isCulprit&&s[l.elim]!==C.culprit[l.elim]).map(s=>s.prenom);e=`<div class="ded-elim">Écartés : ${esc(n.join(', '))}</div>`}
-    return `<div class="ded-card ${ui.freshDed===l.id?'fresh':''}"><div class="ded-kicker">${l.bonus?'Fil secondaire':'Déduction '+l.order}</div><div class="ded-title">${esc(l.title)}</div><div class="ded-text">${l.text}</div>${e}${l.bonus?'<span class="ded-bonus">+${l.cred||10} crédibilité</span>':''}</div>`}).join('');
+    return `<div class="ded-card ${ui.freshDed===l.id?'fresh':''}"><div class="ded-kicker">${l.bonus?'Fil secondaire':'Déduction '+l.order}</div><div class="ded-title">${esc(l.title)}</div><div class="ded-text">${l.text}</div>${e}${l.bonus?'<span class="ded-bonus">+'+(l.cred||10)+' crédibilité</span>':''}</div>`}).join('');
   const jl=$('#journal-list');
   if(!state.journal.length)jl.innerHTML='<div class="jr-empty">Aucune tentative consignée.</div>';
   else jl.innerHTML=state.journal.slice(-9).reverse().map(j=>{
@@ -1736,7 +1895,7 @@ function renderFil(){
   const b=$('#btn-mandat-open'),sub=$('#mandat-sub');
   if(state.finished){b.className='ready';b.innerHTML=ic('star',17)+'Revoir le verdict';sub.textContent='Dossier scellé et archivé. Lecture seule.'}
   else if(mandatReady()){b.className='ready';b.innerHTML=ic('scales',18)+'Lancer le mandat d’arrêt';sub.textContent='Un nom. Un mobile. Trois sceaux.'}
-  else{b.className='locked';b.innerHTML=ic('lock',16)+'Mandat d’arrêt';sub.textContent='Le parquet exige un mobile établi ('+mainCount()+'/8 déductions).'}
+  else{b.className='locked';b.innerHTML=ic('lock',16)+'Mandat d’arrêt';sub.textContent='Le parquet exige un mobile établi ('+mainCount()+'/'+(C.nMain||8)+' déductions).'}
   requestAnimationFrame(drawThread);
 }
 function drawThread(){
@@ -1815,13 +1974,13 @@ function showDeduction(l){
   let e='';if(l.elim){const n=C.suspects.filter((s,j)=>!s.isCulprit&&s[l.elim]!==C.culprit[l.elim]).map(s=>s.nom);e=`<div class="dm-elim">Suspects écartés : <b>${esc(n.join(' · '))}</b></div>`}
   const u=l.mandat?`<div class="dm-unlock">${ic('scales',15)}Le mandat d’arrêt est déverrouillé — onglet « Le fil ».</div>`:l.unlocks.length?`<div class="dm-unlock">${ic('unlock',15)}${l.unlocks.length} pièce${l.unlocks.length>1?'s':''} descellée${l.unlocks.length>1?'s':''} : ${esc(l.unlocks.map(id=>C.docMap[id].title).join(' · '))}</div>`:'';
   openModal(`<div class="ded-big-stamp"><span class="stamp">${l.bonus?'Fil secondaire confirmé':'Déduction établie'}</span></div>
-    <h3>${esc(l.title)}</h3><div class="dm-text">${l.text}</div>${e}${u}${l.bonus?'<div class="dm-unlock" style="color:var(--toxic-fonce)">+${l.cred||10} crédibilité</div>':''}
+    <h3>${esc(l.title)}</h3><div class="dm-text">${l.text}</div>${e}${u}${l.bonus?'<div class="dm-unlock" style="color:var(--toxic-fonce)">+'+(l.cred||10)+' crédibilité</div>':''}
     <button class="btn-paper" data-action="close-modal">${ic('arrowR',15)}Poursuivre</button>`,'deduction');
   setTimeout(()=>Audio2.stamp(),260);
 }
 function closeDeduction(){
   const l=ui.dedLink;ui.dedLink=null;closeModal();if(!l)return;
-  if(l.mandat){toast('Le parquet peut signer. Le mandat vous attend dans le fil.','success','scales');if(isMobile()){ui.tab='fil';renderTabs();requestAnimationFrame(drawThread)}}
+  if(l.mandat&&mandatReady()){toast('Le parquet peut signer. Le mandat vous attend dans le fil.','success','scales');if(isMobile()){ui.tab='fil';renderTabs();requestAnimationFrame(drawThread)}}
   else if(l.unlocks.length){if(isMobile()){ui.tab='docs';ui.reading=false;renderTabs()}toast(`${l.unlocks.length} nouvelle${l.unlocks.length>1?'s':''} pièce${l.unlocks.length>1?'s':''} au dossier.`,'success','unlock')}
 }
 function showSuspect(j){
@@ -1830,17 +1989,14 @@ function showSuspect(j){
     <div><div class="sd-name">${esc(s.nom)} ${el?'<span class="stamp" style="font-size:9px;margin-left:6px">Écarté</span>':cl?'<span class="stamp" style="font-size:9px;margin-left:6px">Disculpé</span>':''}</div><div class="sd-job">${esc(s.metier)} — ${esc(s.bio)}</div></div></div>
     <div class="sd-quote">« ${esc(s.alibi)} »</div>
     <div class="sd-facts">
-      <span class="s-badge">${ic('hand',12)}${n>=3?esc(cap(s.main)):'Latéralité à établir'}</span>
-      <span class="s-badge">${ic('adn',12)}${n>=4?esc(cap(s.marqueur.obs)):'Marqueur à établir'}</span>
-      <span class="s-badge">${ic('star',12)}${n>=5?esc(cap(s.signe.obs)):'Signe à établir'}</span>
-      <span class="s-badge">${ic('car',12)}${n>=6?esc(cap(s.vehicule.obs)):'Transport à établir'}</span></div>
-    <p style="font-size:12px;color:var(--creme-doux)">${n>=2?`Mobile possible : <b style="color:var(--acier)">${esc(s.motive.court)}</b>.`:'Le mobile apparaîtra avec les auditions.'}</p>
+      ${axInfo().map(a=>`<span class="s-badge">${ic(a.ic,12)}${state.solved.includes(a.link)?esc(a.txt(s)):a.unk}</span>`).join('')}</div>
+    <p style="font-size:12px;color:var(--creme-doux)">${un.has('int0')?`Mobile possible : <b style="color:var(--acier)">${esc(s.motive.court)}</b>.`:'Le mobile apparaîtra avec les auditions.'}</p>
     <div class="modal-actions">${un.has('int'+j)?`<button class="btn-amber" data-action="open-doc" data-id="int${j}">${ic('user',14)}Lire l’audition</button>`:''}<button class="btn-ghost" data-action="close-modal">Fermer</button></div>`,'suspect');
 }
 function buildRecord(){
   const k=C.culprit,win=state.finished==='win';
   const solved=state.solved.map(id=>C.linkMap[id]).sort((a,b)=>a.order-b.order);
-  const art=win?[
+  const art=C.art?C.art(state,win):win?[
     `Minuit sonnait ${C.loc.de} lorsque ${k.nom}, ${k.metier}, ${C.methode}.`,
     `Le mobile : ${C.motif.long}. ${cap(C.vic.court)} avait fixé un rendez-vous à ${C.rdv} pour tout révéler. Quelqu’un s’est chargé de faire taire cette vérité.`,
     `Quatre fils ont mené jusqu’à ${k.prenom} : une main ${C.main==='gaucher'?'gauche':'droite'}, un marqueur — ${k.marqueur.obs} —, un signe — ${k.signe.obs} —, un transport — ${k.vehicule.obs}. Quatre échos, un seul nom parmi les ${C.nS}.`,
@@ -1861,7 +2017,7 @@ function buildRecord(){
     culprit:k.nom,culpritJob:k.metier,motive:C.motif.court,motiveLong:C.motif.long,
     result:state.finished,score:state.score,rank:win?rankOf(state.score):'Dossier non classé',
     elapsed:state.elapsed,cred:state.cred,fails:state.fails,hintsUsed:DIFFS[state.diff].hints-state.hints,
-    sealsBroken:3-state.seals,bonuses:state.solved.filter(id=>C.linkMap[id].bonus).length,mainCount:mainCount(),
+    sealsBroken:3-state.seals,bonuses:state.solved.filter(id=>C.linkMap[id].bonus).length,mainCount:mainCount(),nMain:C.nMain||8,
     headline:win?C.headline:'L’AFFAIRE S’ÉVANOUIT DANS LA NUIT',
     deductions:solved.map(l=>({title:l.title,text:l.text,bonus:!!l.bonus})),article:art,
     journal:state.journal.slice(-60),notes:state.notes||'',player:settings.name||''};
@@ -1877,7 +2033,7 @@ function newspaperHTML(rec,live){
       ${rec.notes?`<div class="news-notes"><b>Carnet de l’enquêteur</b>${esc(rec.notes)}</div>`:''}</div>
     <div class="news-aside"><h4>Palmarès</h4>
       <div class="score-big">${rec.score}<small> pts</small></div><div class="rank-line">${esc(rec.rank)}</div>
-      <div class="stat-row"><span>Déductions</span><b>${rec.mainCount}/8${rec.bonuses?' +'+rec.bonuses:''}</b></div>
+      <div class="stat-row"><span>Déductions</span><b>${rec.mainCount}/${rec.nMain||8}${rec.bonuses?' +'+rec.bonuses:''}</b></div>
       <div class="stat-row"><span>Durée</span><b>${fmtElapsed(rec.elapsed)}</b></div>
       <div class="stat-row"><span>Liens manqués</span><b>${rec.fails}</b></div>
       <div class="stat-row"><span>Intuitions</span><b>${rec.hintsUsed}</b></div>
@@ -1967,7 +2123,7 @@ function attemptLink(){
 }
 function useHint(){
   if(state.hints<=0||state.finished||!state.started)return;
-  const next=C.links.filter(l=>l.main&&!state.solved.includes(l.id)).sort((a,b)=>a.order-b.order)[0];
+  const un_=unlockedDocs(),pend=C.links.filter(l=>l.main&&!state.solved.includes(l.id)).sort((a,b)=>a.order-b.order),next=pend.find(l=>un_.has(C.chipIndex[l.a].docId)&&un_.has(C.chipIndex[l.b].docId)&&(!l.req||state.solved.includes(l.req)))||pend[0];
   if(!next){toast('Le fil est complet. Le mandat vous attend : un nom, un mobile.','info-blue','scales');if(isMobile()){ui.tab='fil';renderTabs()}return}
   const A=C.chipIndex[next.a].chip,B=C.chipIndex[next.b].chip,nat='nature « '+CATLABEL[A.cat]+' » / « '+CATLABEL[B.cat]+' »';
   state.hints--;inc('hints');credDelta(-8);Audio2.hint();logJournal('hint','','',false,nat);
@@ -2017,7 +2173,7 @@ function askName(edit){
 function cleanRec(r){
   if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^\d{4}-\d\d-\d\d$/.test(r.date||'')||!['win','lose'].includes(r.result))return null;
   const S=(v,n=200)=>String(v==null?'':v).slice(0,n),N=v=>Number(v)||0,H=t=>esc(S(t,900)).replace(/&lt;(\/?(?:b|i)|br)&gt;/gi,'<$1>');
-  return {id:S(r.id,120),seed:S(r.seed),mode:r.mode==='free'?'free':'daily',diff:S(r.diff,20),date:r.date,finishedAt:N(r.finishedAt),no:S(r.no,20),title:S(r.title),crimeLabel:S(r.crimeLabel),location:S(r.location),victim:S(r.victim),suspects:Array.isArray(r.suspects)?r.suspects.slice(0,8).map(x=>S(x,60)):[],culprit:S(r.culprit,80),culpritJob:S(r.culpritJob,80),motive:S(r.motive),motiveLong:S(r.motiveLong,300),result:r.result,score:N(r.score),rank:S(r.rank,60),elapsed:N(r.elapsed),cred:N(r.cred),fails:N(r.fails),hintsUsed:N(r.hintsUsed),sealsBroken:N(r.sealsBroken),bonuses:N(r.bonuses),mainCount:N(r.mainCount),headline:S(r.headline,120),deductions:(Array.isArray(r.deductions)?r.deductions:[]).slice(0,30).map(d=>({title:S(d&&d.title,120),text:H(d&&d.text),bonus:!!(d&&d.bonus)})),article:(Array.isArray(r.article)?r.article:[]).slice(0,10).map(H),journal:[],notes:S(r.notes,2000),player:S(r.player,24)};
+  return {id:S(r.id,120),seed:S(r.seed),mode:r.mode==='free'?'free':'daily',diff:S(r.diff,20),date:r.date,finishedAt:N(r.finishedAt),no:S(r.no,20),title:S(r.title),crimeLabel:S(r.crimeLabel),location:S(r.location),victim:S(r.victim),suspects:Array.isArray(r.suspects)?r.suspects.slice(0,8).map(x=>S(x,60)):[],culprit:S(r.culprit,80),culpritJob:S(r.culpritJob,80),motive:S(r.motive),motiveLong:S(r.motiveLong,300),result:r.result,score:N(r.score),rank:S(r.rank,60),elapsed:N(r.elapsed),cred:N(r.cred),fails:N(r.fails),hintsUsed:N(r.hintsUsed),sealsBroken:N(r.sealsBroken),bonuses:N(r.bonuses),mainCount:N(r.mainCount),nMain:N(r.nMain)||8,headline:S(r.headline,120),deductions:(Array.isArray(r.deductions)?r.deductions:[]).slice(0,30).map(d=>({title:S(d&&d.title,120),text:H(d&&d.text),bonus:!!(d&&d.bonus)})),article:(Array.isArray(r.article)?r.article:[]).slice(0,10).map(H),journal:[],notes:S(r.notes,2000),player:S(r.player,24)};
 }
 function importArchive(file){
   const rd=new FileReader();rd.onerror=()=>toast('Lecture du fichier impossible.','error');
@@ -2098,7 +2254,7 @@ document.addEventListener('click',e=>{
       case 'hint':useHint();break;
       case 'open-mandat':
         if(state.finished){showVerdict(false);break}
-        if(!mandatReady()){toast('Le parquet exige un mobile établi ('+mainCount()+'/8 déductions).','error','lock');Audio2.fail();break}
+        if(!mandatReady()){toast('Le parquet exige un mobile établi ('+mainCount()+'/'+(C.nMain||8)+' déductions).','error','lock');Audio2.fail();break}
         ui.accused=null;ui.motive=null;setView('mandat');Audio2.paper();break;
       case 'pick-accused':ui.accused=Number(el.dataset.id);Audio2.select();renderReader();break;
       case 'submit-mandat':submitMandat();break;
