@@ -625,20 +625,23 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 .ach-bar{height:7px;margin:0 0 12px}.ach-p i,.ach-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--uv-fonce),var(--uv))}
 .ach-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 12px;border-radius:8px;border:1px solid rgba(246,189,96,.45);background:linear-gradient(165deg,var(--slate2),var(--slate));cursor:pointer;color:inherit;font:inherit}.ach-card>div{flex:1;min-width:0}.ach-card b{display:block;font-family:var(--font-titre);font-size:13px}.ach-go{font-size:24px;color:#f6bd60}
 /* ══════════ v4 : mini-jeux, roulement, informateur, objectifs ══════════ */
+/* bouton de lancement d'analyse : sur le papier clair de la pièce → encre sombre
+   (l'ancienne version plaçait des textes cyan pâle sur papier : 1.0 de contraste) */
 .btn-game{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 4px;padding:13px 15px;border-radius:6px;
-  background:linear-gradient(120deg,rgba(79,208,216,.16),rgba(79,208,216,.05));border:1.5px dashed rgba(79,208,216,.6);
-  color:var(--uv-pale);font-family:var(--font-doc);font-size:13px;transition:.15s;text-align:left}
-.btn-game:hover{background:rgba(79,208,216,.22);border-style:solid}
+  background:linear-gradient(120deg,rgba(18,52,66,.92),rgba(18,52,66,.72));border:1.5px solid rgba(79,208,216,.85);
+  color:#eafcff;font-family:var(--font-doc);font-size:13px;transition:.15s;text-align:left}
+.btn-game:hover{background:rgba(18,52,66,.96);border-color:var(--uv);transform:translateY(-1px)}
 .btn-game .ic{color:var(--uv)}
-.btn-game span{display:block;font-size:10.5px;color:var(--creme-faible);margin-top:2px}
+.btn-game span{display:block;font-size:10.5px;color:#c9d4da;margin-top:2px}
 .game-done{display:flex;gap:8px;align-items:center;margin:12px 0 2px;font-size:11.5px;color:var(--toxic-fonce)}
-.g-intro{font-size:12.5px;color:var(--creme-doux);margin:6px 0 14px}
+.g-intro{font-size:12.5px;color:#c9d4da;margin:6px 0 14px}
 .g-hint{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--ambre-pale);margin:14px 0 0;padding:10px 12px;
   background:rgba(232,163,61,.08);border-radius:5px;border:1px solid rgba(232,163,61,.25)}
 .game-zone{padding:4px 0;min-height:90px}
 .game-zone.error{animation:shake .4s}
 .uv-doc{position:relative;min-height:120px;border:1px solid var(--slate3);border-radius:5px;background:#101820;overflow:hidden;padding:16px}
 .uv-reveal{opacity:0;transition:opacity .6s;font-family:var(--font-doc);font-size:12px;color:var(--uv-pale);line-height:1.7;max-width:92%}
+.uv-reveal.readable{color:#e6f7e9;text-shadow:0 0 10px rgba(79,208,216,.5)}
 .uv-btn{margin-top:10px}
 .uv-progress{height:5px;background:var(--slate3);border-radius:3px;margin-top:10px;overflow:hidden}
 .uv-progress i{display:block;height:100%;background:var(--uv);transition:width .3s}
@@ -648,6 +651,14 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
   background:var(--slate2);border:1px solid var(--slate3);border-radius:50%;color:var(--creme-doux)}
 .cw-ctl{display:flex;gap:12px;align-items:center;font-family:var(--font-doc);font-size:13px;color:var(--ambre-pale)}
 .cw-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--slate3);background:var(--slate2);color:var(--uv);font-size:16px}
+/* v4.1 — cipher : ligne codée + décodage en direct */
+.cw-line{margin:10px 0;padding:8px 10px;background:var(--slate2);border:1px solid var(--slate3);border-radius:4px}
+.cw-line b{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#c3ced6;margin-bottom:4px}
+.cw-coded{font-family:var(--font-doc);font-size:15px;color:#ffd79a;letter-spacing:.12em;word-break:break-all}
+.cw-plain{font-family:var(--font-doc);font-size:15px;color:#e6e4dc;letter-spacing:.12em;word-break:break-all}
+.cw-plain.near{color:#dff0cf;text-shadow:0 0 8px rgba(143,201,79,.6)}
+/* v4.1 — listen : note du transcript */
+.lis-note{font-size:11.5px;color:#c3ced6;text-align:center;margin-top:8px}
 .lock-dials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .ld-dial{display:flex;flex-direction:column;align-items:center;gap:4px}
 .ld-dial button{width:40px;height:32px;background:var(--slate2);border:1px solid var(--slate3);border-radius:4px;color:var(--uv);font-weight:700;font-size:15px}
@@ -659,10 +670,19 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 .order-line{margin-top:12px;font-family:var(--font-doc);font-size:12px;color:var(--ambre-pale);text-align:center;min-height:18px}
 .seq-bands{display:flex;flex-direction:column;gap:8px}
 .seq-band{display:flex;gap:3px;flex-wrap:wrap;padding:8px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
-.seq-band b{width:100%;font-size:10px;color:var(--creme-faible);margin-bottom:4px;letter-spacing:.06em}
-.seq-band span{width:20px;height:20px;display:grid;place-items:center;font-family:var(--font-doc);font-size:10px;color:var(--uv-pale);background:#0d141b;border-radius:3px}
+.seq-band b{width:100%;font-size:10px;color:#c3ced6;margin-bottom:4px;letter-spacing:.06em}
+.seq-band span{width:20px;height:20px;display:grid;place-items:center;font-family:var(--font-doc);font-size:10px;color:#e6e4dc;background:#0d141b;border-radius:3px}
+.seq-row{display:flex;gap:3px;flex-wrap:wrap}
+.seq-ctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:4px}
+.seq-count{font-family:var(--font-doc);font-size:12px;color:var(--ambre-vif)}
+.seq-ctl .btn-ghost{min-height:40px;padding:0 16px;font-size:15px}
+.seq-note{font-size:11.5px;color:#c3ced6;text-align:center;margin:6px 0 0}
+.seq-frag .fc{color:#ffd79a}
+.seq-frag .fc.hit{background:var(--toxic-fonce);color:#dff0cf;border-color:var(--toxic);box-shadow:0 0 6px rgba(143,201,79,.5)}
+.seq-ref .rc.hit{background:rgba(143,201,79,.25);color:#dff0cf;border-color:var(--toxic)}
+.seq-ref .rc.pad{opacity:.25}
 .sig-stack svg{width:100%;max-height:120px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
-.sig-note,.bal-note{margin-top:8px;font-family:var(--font-doc);font-size:11.5px;color:var(--creme-faible);text-align:center}
+.sig-note,.bal-note{margin-top:8px;font-family:var(--font-doc);font-size:11.5px;color:#b9c5cd;text-align:center}
 .bal-scene svg{width:100%;max-height:110px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
 .listen-box{display:flex;flex-direction:column;gap:12px}
 .listen-wave{display:flex;gap:2px;align-items:center;justify-content:center;height:40px;padding:8px;background:#0d141b;border-radius:4px;border:1px solid var(--slate3)}
@@ -680,14 +700,14 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 .grid-table td{padding:3px}
 .gc{width:34px;height:34px;border-radius:4px;background:var(--slate2);border:1.5px solid var(--slate3);transition:.15s}
 .gc.on{background:var(--toxic-fonce);border-color:var(--toxic);box-shadow:0 0 8px rgba(143,201,79,.4)}
-.rota-box{display:flex;gap:10px;align-items:flex-start;background:rgba(79,208,216,.07);border:1px solid rgba(79,208,216,.3);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8}
-.rota-box .ic{color:var(--uv);flex:none;margin-top:3px}
-.rota-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:rgba(79,208,216,.14);border:1px solid rgba(79,208,216,.35);color:var(--uv-pale);font-size:11px}
-.informer-box{display:flex;gap:10px;align-items:center;background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.4);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;flex-wrap:wrap}
-.informer-box .ic{color:var(--ambre);flex:none}
-.obj-box{display:flex;gap:10px;align-items:flex-start;background:rgba(194,50,58,.08);border:1px solid rgba(194,50,58,.35);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8}
-.obj-box .ic{color:var(--sang);flex:none;margin-top:3px}
-.obj-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:rgba(194,50,58,.12);border:1px solid rgba(194,50,58,.4);color:#e8b7bb;font-size:11px}
+.rota-box{display:flex;gap:10px;align-items:flex-start;background:#f4f0e4;border:1px solid #8a97a2;border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8;color:#2c3642;box-shadow:0 1px 0 #d8d3c4}
+.rota-box .ic{color:#186c74;flex:none;margin-top:3px}
+.rota-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:#dfe6ea;border:1px solid #5f7d88;color:#1f3a42;font-size:11px;font-family:var(--font-doc)}
+.informer-box{display:flex;gap:10px;align-items:center;background:#f6efdb;border:1px solid #b98a2d;border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;flex-wrap:wrap;color:#4a3c1a}
+.informer-box .ic{color:#8a6a14;flex:none}
+.obj-box{display:flex;gap:10px;align-items:flex-start;background:#f3e4e5;border:1px solid #a54b51;border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8;color:#5d1f24}
+.obj-box .ic{color:#8c2730;flex:none;margin-top:3px}
+.obj-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:#ecd0d2;border:1px solid #a54b51;color:#5d1f24;font-size:11px;font-family:var(--font-doc)}
 /* ══════════ v4 : vue comparaison, mandat enrichi, fil enrichi ══════════ */
 .tray-btn{display:grid;place-items:center;width:38px;min-height:46px;border-radius:9px;border:1px dashed rgba(79,208,216,.5);color:var(--uv);background:rgba(79,208,216,.08)}
 .tray-btn:hover{background:rgba(79,208,216,.16)}
@@ -702,9 +722,9 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 .mandat-steps{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px 12px;background:var(--slate2);border-radius:5px;border:1px solid var(--slate3)}
 .ms-step{font-size:11.5px;color:var(--creme-doux)}
 .mandat-note{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--ambre-pale);margin-top:6px}
-.news-debrief{margin:14px 0 4px;padding:11px 13px;background:rgba(232,163,61,.07);border:1px solid rgba(232,163,61,.3);border-radius:5px}
-.news-debrief b{font-family:var(--font-doc);letter-spacing:.05em;color:var(--ambre-pale);display:block;margin-bottom:6px}
-.news-debrief p{font-size:11.5px;color:var(--creme-doux);margin:4px 0}
+.news-debrief{margin:14px 0 4px;padding:11px 13px;background:#f6efdb;border:1px solid #b98a2d;border-radius:5px}
+.news-debrief b{font-family:var(--font-doc);letter-spacing:.05em;color:#7d5c0f;display:block;margin-bottom:6px}
+.news-debrief p{font-size:11.5px;color:#3d3a30;margin:4px 0}
 /* badges variantes du fil */
 .hint-deep{display:inline-flex;align-items:center;gap:5px;padding:0 10px;min-height:32px;border-radius:16px;background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.45);color:var(--ambre-pale);font-size:11px}
 .hint-deep:hover{background:rgba(232,163,61,.2)}
@@ -1222,7 +1242,7 @@ AXD.marqueur={ic:'adn',unk:'Marqueur à établir',name:'Le marqueur',obj:'Ce qu�
   {id:'temoin',title:'Témoignage nocturne',icon:'oeil',stamp:'DÉPOSITION',body:`<p>${cap(X.loc.temoin)}, qui ne dort jamais avant l’aube, déclare :</p><p class="quote">« Vers <b>${X.tT}</b>, j’ai perçu ${v.temoin}. Je n’ai pas vu le visage. Mais c’était l’un des vôtres — l’un des ${X.nS}. »</p><p class="doc-meta">Déposition sous serment. Cohérence évaluée : élevée.</p>`,chips:[X.chip('c_temoinB',v.chipTemoin,'temoin')]}],
   a:'c_traceB',b:'c_temoinB',title:'Le marqueur biologique',text:`Le relevé du laboratoire et le témoignage nocturne se répondent : le coupable ${v.val}.`})};
 AXD.signe={ic:'star',unk:'Signe à établir',name:'Le signe distinctif',obj:'Les fiches disent ce que la fouille suggère.',pool:()=>SIGN_ALL,txt:s=>cap(s.signe.obs),sum:s=>'un signe — '+s.signe.obs,
- mk:(X,v)=>{const n=X.suspects.filter(s=>s.signe===v).length;return{base:[],docs:[{id:'fouille',title:'Fouille des effets',icon:'cle',stamp:'PERQUISITION',body:`<p>Fouille des vestiaires, sacs et effets personnels, sur réquisition :</p><p class="lab">${cap(v.trace)}.</p><p>La piste est mince. Elle existe.</p>`,chips:[X.chip('c_traceC',v.chip,'trace')]},
+ mk:(X,v)=>{const n=X.suspects.filter(s=>s.signe===v).length;return{base:[],docs:[{id:'fouille',title:'Fouille des effets',icon:'cle',stamp:'PERQUISITION',body:`<p>Fouille des vestiaires, sacs et effets personnels, sur réquisition :</p><p class="lab">${cap(v.trace)}.</p><p>La fouille ne dit pas quel signe produit cet indice — les fiches signalétiques, elles, listent les signes de chacun. Le rapprochement est à faire.</p>`,chips:[X.chip('c_traceC',v.chip,'trace')]},
   {id:'fiches',title:'Fiches signalétiques',icon:'photo',stamp:'FICHIER',body:`<p>Fiches des ${X.nS} présents, mises à jour cette nuit :</p><table><tr><th>Individu</th><th>Signe distinctif</th></tr>${_tb(X,s=>s.signe.obs)}</table><p><b>${n}</b> d’entre eux portent le signe relevé par la fouille.</p>`,chips:[X.chip('c_signes',n+' porteur'+(n>1?'s':'')+' du signe','signature')]}],
   a:'c_traceC',b:'c_signes',title:'Le signe distinctif',text:`La fouille et les fiches signalétiques concordent : le coupable ${v.val}.`}}};
 AXD.vehicule={ic:'car',unk:'Transport à établir',name:'Le transport',obj:'Les fibres ont voyagé. Quel habitacle les a portées ?',pool:()=>VEH_ALL,txt:s=>cap(s.vehicule.obs),sum:s=>'un transport — '+s.vehicule.obs,
@@ -1232,26 +1252,26 @@ AXD.vehicule={ic:'car',unk:'Transport à établir',name:'Le transport',obj:'Les 
 const TS=o=>({ic:o.ic,unk:o.unk,name:o.name,obj:o.obj,pool:o.pool,txt:s=>cap(s[o.k].obs),sum:s=>o.sum(s[o.k]),
  mk:(X,v)=>{const n=X.suspects.filter(s=>s[o.k]===v).length;return{base:[],docs:[
   {id:o.k+'A',title:o.tA,icon:o.iA,stamp:o.sA,forensic:!!o.fA,body:`<p>${o.bA(X,v)}</p>`,chips:[X.chip('m_'+o.k+'a',o.cA(v),o.catA||'trace')]},
-  {id:o.k+'B',title:o.tB,icon:o.iB,stamp:o.sB,body:`<p>${o.intro}</p><table><tr><th>Présent</th><th>${o.th}</th></tr>${_tb(X,s=>s[o.k].obs)}</table><p><b>${n}</b> ${n>1?'concordent':'concorde'} avec la pièce relevée.</p>`,chips:[X.chip('m_'+o.k+'b',o.cB(v,n),'signature')]}],
+  {id:o.k+'B',title:o.tB,icon:o.iB,stamp:o.sB,body:`<p>${o.intro}</p><table><tr><th>Présent</th><th>${o.th}</th></tr>${_tb(X,s=>s[o.k].obs)}</table><p class="doc-meta">Registre complet, aucune omission. Le recoupement est à faire.</p>`,chips:[X.chip('m_'+o.k+'b',o.cB(v,n),'signature')]}],
   a:'m_'+o.k+'a',b:'m_'+o.k+'b',title:o.title,text:o.text(v,n)}}});
 const _SZ=[];[38,39,40,41,42,43,44,45,46,47].forEach(n=>['crantée','lisse','à chevrons','à damier'].forEach(t=>_SZ.push({id:'pt'+n+t.length,val:`chausse du ${n}, semelle ${t}`,obs:`du ${n}, semelle ${t}`,n,t})));
 AXD.pointure=TS({k:'pointure',ic:'photo',unk:'Chaussure à établir',name:'La semelle',obj:'Une semelle ne ment pas, sauf si on la compte mal.',pool:()=>_SZ,sum:v=>'une paire '+v.obs,
- tA:'Relevé d’empreintes de semelle',iA:'photo',sA:'IDENTITÉ JUDICIAIRE',bA:(X,v)=>`Une empreinte de semelle, nette, relevée ${X.loc.salle} : pointure ${v.n}, semelle ${v.t}.`,cA:v=>`Empreinte du ${v.n} (semelle ${v.t})`,
+ tA:'Relevé d’empreintes de semelle',iA:'photo',sA:'IDENTITÉ JUDICIAIRE',bA:(X,v)=>`Une empreinte de semelle, nette, relevée ${X.loc.salle} : semelle ${v.t}. La pointure, elle, est à demi effacée — l’expert ne garantit que la parité : <b>${v.n%2===0?'paire':'impaire'}</b>. Recoupez avec l’inventaire du site.`,cA:v=>`Empreinte : semelle ${v.t}, pointure ${v.n%2===0?'paire':'impaire'} (chiffre effacé)`,
  tB:'Inventaire des chaussures du site',iB:'livre',sB:'FICHIER',intro:'Relevé des chaussures des présents, ce matin :',th:'Chaussure',cB:(v,n)=>`${n} paire${n>1?'s':''} du ${v.n}, ${v.t}`,
  title:'La semelle',text:(v,n)=>`L’empreinte du ${v.n} à semelle ${v.t} ne correspond qu’à ${n>1?n+' paires':'une paire'} : le coupable ${v.val}.`});
 const _KL=['de la cave','du local technique','de la bibliothèque','du bureau de direction','du coffre à archives','de la réserve','de l’atelier','du grenier','de la salle des machines','du vestiaire','de la chambre froide','de l’armurerie','du secrétariat','de la cabine de projection'].map((p,i)=>({id:'kl'+i,val:'détient la clé '+p,obs:'clé '+p,p}));
 AXD.cle=TS({k:'cle',ic:'cle',unk:'Clé à établir',name:'La clé',obj:'Une porte ouverte sans effraction a forcément une clé.',pool:()=>_KL,sum:v=>'un trousseau — '+v.obs,
- tA:'Expertise de serrurerie',iA:'cle',sA:'LABORATOIRE',fA:1,bA:(X,v)=>`La serrure ${v.p} a été ouverte à la clé, sans la moindre effraction. Les rayures sont celles d’un trousseau d’habitué.`,cA:v=>`Serrure ${v.p} ouverte sans effraction`,
+ tA:'Expertise de serrurerie',iA:'cle',sA:'LABORATOIRE',fA:1,bA:(X,v)=>`Une porte interne a été ouverte à la clé, sans la moindre effraction. L’étiquette de la serrure a décollé pendant le transport : restent les rayures d’un trousseau d’habitué et, au dos de l’étiquette, la mention <b>« accès en sous-sol »</b>. Le registre des clés dira laquelle.`,cA:v=>`Serrure « sous-sol » ouverte sans effraction (étiquette perdue)`,
  tB:'Registre des clés',iB:'livre',sB:'CONSIGNÉ',intro:'Registre des détenteurs de clés, mis à jour ce matin :',th:'Clé détenue',cB:(v,n)=>`${n} détenteur${n>1?'s':''} de la clé ${v.p}`,
  title:'Le trousseau',text:(v,n)=>`La serrure ouverte à la clé ${v.p} ne s’ouvre qu’avec ${n>1?n+' trousseaux':'un trousseau'} : le coupable ${v.val}.`});
 const _EC=[['barre ses 7','barre des 7'],['écrit en majuscules penchées','majuscules penchées'],['termine ses signatures par un paraphe en boucle','paraphe en boucle'],['laisse un blanc avant chaque virgule','blancs avant virgule'],['écrit ses « e » comme des « c » ouverts','« e » ouverts'],['appuie très fort sur le papier','écriture appuyée'],['écrit tout en minuscules, sans accents','sans accents'],['relie toutes ses lettres sans lever le stylo','écriture liée'],['souligne deux fois chaque mot important','double soulignement'],['fait ses « t » sans barre','« t » sans barre'],['utilise des guillemets anglais','guillemets anglais'],['abrège « Madame » en « Mme »','abréviations']].map(([val,short],i)=>({id:'ec'+i,val,obs:val,short}));
 AXD.ecriture=TS({k:'ecriture',ic:'carnet',unk:'Écriture à établir',name:'L’écriture',obj:'Une main qui écrit se trahit par ses tics.',pool:()=>_EC,sum:v=>'une écriture qui '+v.obs,
- tA:'Message manuscrit retrouvé',iA:'carnet',sA:'SAISI',bA:(X,v)=>`Un mot griffonné, retrouvé ${X.loc.salle}. L’expert relève que l’auteur ${v.val}.`,cA:v=>`Mot manuscrit : ${v.short}`,
+ tA:'Message manuscrit retrouvé',iA:'carnet',sA:'SAISI',bA:(X,v)=>`Un mot griffonné, retrouvé ${X.loc.salle}. L’encre a coulé : la moitié des lettres a disparu. Ce qui reste suffit à l’expert : « le tracé révèle un tic d’écriture — relevez lequel dans les spécimens. » Comparez : ${v.hint||'le tic n’est pas nommé, il se voit.'}`,cA:v=>`Mot manuscrit partiel — tic à identifier`,
  tB:'Spécimens d’écriture',iB:'carnet',sB:'EXPERTISE',intro:'Spécimens recueillis auprès des présents :',th:'Écriture',cB:(v,n)=>`${n} écriture${n>1?'s':''} concordante${n>1?'s':''}`,
  title:'Le mot manuscrit',text:(v,n)=>`Le mot retrouvé et les spécimens se recoupent : l’auteur ${v.val}. ${n>1?n+' présents partagent ce tic.':'Un seul présent a ce tic.'}`});
 const _TN=[['porte un long manteau beige','des fibres de laine beige et un fil de doublure rouge','manteau beige'],['porte une parka kaki','un fil de coton kaki et un fragment de fourrure synthétique','parka kaki'],['porte un blouson de cuir noir','un éclat de cuir noir craquelé','blouson de cuir'],['porte un ciré jaune','un lambeau de plastique jaune','ciré jaune'],['porte une veste de tweed','des fils de tweed chiné, gris et roux','veste de tweed'],['porte un trench bleu nuit','un bouton de trench bleu nuit','trench bleu nuit'],['porte un manteau de loden vert','des fibres de loden vert','loden vert'],['porte une doudoune grise','une plume grise échappée d’une doudoune','doudoune grise'],['porte un caban marine','un bouton d’ancre doré','caban marine'],['porte une veste de chasse','un fil orange fluo de veste de chasse','veste de chasse'],['porte un poncho de laine','des franges de laine rouge','poncho rouge'],['porte un blazer à boutons dorés','un bouton doré armorié','blazer à boutons dorés']].map(([val,trace,short],i)=>({id:'tn'+i,val,obs:val.replace(/^porte /,''),trace,short}));
 AXD.tenue=TS({k:'tenue',ic:'oeil',unk:'Tenue à établir',name:'La silhouette',obj:'Une silhouette dans un hall, un fil sur une porte.',pool:()=>_TN,sum:v=>'une tenue — '+v.obs,
- tA:'Vidéosurveillance du hall',iA:'oeil',sA:'RÉQUISITION',catA:'temoin',bA:(X,v)=>`Une silhouette traverse le hall à ${X.tT}, filmée de dos. Sur la porte du hall, ${v.trace}.`,cA:v=>`Silhouette : ${v.short}`,
+ tA:'Vidéosurveillance du hall',iA:'oeil',sA:'RÉQUISITION',catA:'temoin',bA:(X,v)=>`Une silhouette traverse le hall à ${X.tT}, filmée de dos, visage hors champ. Sur la porte du hall, accroché au vantail, ${v.trace}. Aucune tenue n’est visible sur la vidéo : ce fil, c’est tout ce qui en reste. Le vestiaire déclarera le reste.`,cA:v=>`Fil retrouvé sur la porte (${v.short}) — tenue à déduire`,
  tB:'Vestiaire & tenues déclarées',iB:'photo',sB:'FICHIER',intro:'Tenues déclarées par les présents, ce soir :',th:'Tenue',cB:(v,n)=>`${n} porteur${n>1?'s':''} : ${v.short}`,
  title:'La silhouette',text:(v,n)=>`La silhouette filmée et le vestiaire concordent : le coupable ${v.val}.`});
 AXD.fenetre={ic:'clock',unk:'Écart à établir',name:'Le temps manquant',obj:'Le temps manque à un seul d’entre eux. Cherchez qui n’est nulle part.',fixed:1,sum:s=>'un trou de badge — '+s.fenetre.obs,txt:s=>cap(s.fenetre.obs),
@@ -1316,7 +1336,14 @@ function compose3(X){
   const chain=[...R3.shuffle([tM,fM,...axM]),PM,MBm],N=chain.length;
   chain.forEach((m,i)=>{m.id='l'+(i+1);m.unlocks=[]});
   const fi=chain.indexOf(fM),docs=[],bonusDocs=[];
-  chain.forEach((m,i)=>{(m.base||[]).forEach(([d,ch])=>{B[d].push(ch);XT[d].push(ch.label)});m.docs.forEach(d=>{d.act=Math.max(1,i);docs.push(d);if(i>=2)chain[i-2].unlocks.push(d.id)})});
+  chain.forEach((m,i)=>{(m.base||[]).forEach(([d,ch])=>{B[d].push(ch);XT[d].push(ch.label)});
+    m.docs.forEach(d=>{d.act=Math.max(1,i);docs.push(d);
+      /* pièce B (registre/fiches) des axes TS : débloquée un cran PLUS TARD
+         que la pièce A — la lecture de A précède, le recoupement demande un pas.
+         Garde-fou : si la place manque (axe en tête de chaîne), retomber sur 2. */
+      const isB=!!(m.key&&AXD[m.key]&&d.id===m.key+'B');
+      const back=(isB&&i>=3)?3:2;
+      if(i>=back)chain[i-back].unlocks.push(d.id)})});
   /* auditions + recoupements */
   const aud=suspects.map((q,j)=>({id:'int'+j,act:Math.min(8,fi+2),title:'Audition — '+q.prenom,icon:'user',stamp:'DÉPOSITION',
     body:`<p class="doc-meta">${cap(q.metier)}. ${q.bio}</p><p class="quote">« ${q.alibi} »</p>${chosen.includes('main')?`<p>L’enquêteur note : ${ag(q.g,'il','elle')} ${q.main==='gaucher'?'tient son stylo de la main gauche':'signe de la main droite'}. ${cap(q.main)}.</p>`:''}<p class="motive-line">Mobile possible : <b>${q.motive.court}</b>.</p>`,chips:[chip('c_alibi'+j,'Alibi : '+q.prenom,'alibi')]}));
@@ -1359,15 +1386,21 @@ function compose3(X){
   const games={},newLinks=[];
   const chip2=(id,label,cat)=>({id,label,cat});
   const RD=makeRng(seed+'|v4');
-  /* — A. Mini-jeux (axe A) : attachés à une pièce, produisent un indice normal — */
+  /* partenaires des liens gx : déclarée en tête car utilisée par tous les blocs
+     ci-dessous (les modules « temps », « marqueur », etc. sont aléatoires).
+     On ne crée un gx que si l'écho existe réellement dans une pièce. */
+  const hasChip=id=>all.some(d=>(d.chips||[]).some(ch=>ch.id===id));
+  /* — A. Mini-jeux (axe A) : attachés à une pièce, produisent un indice normal.
+     Libellés volontairement FACTUELS (un objet, une mesure) : la conclusion
+     n'apparaît qu'en croisant l'indice avec son écho dans une autre pièce. — */
   if(hasm('uv')){
     const doc0=base[0]||docs[0];
     doc0.body+=`<p class="lab"><b>Lampe UV :</b> un passage du procès-verbal semble délavé. Repassez la lampe sur la pièce.</p>`;
     games.uv={act:1,kind:'uv',docId:doc0.id,title:'Lampe UV — encre effacée',intro:'Passez le faisceau : la phrase délavée revient.',
-      reveal:`Le PV mentionne, effacé : « deuxième passage constaté à ${fmtClock(rmin+15)} — quelqu’un est revenu ».`,
-      chip:chip2('v_uv_'+doc0.id,'Retour sur scène à '+fmtClock(rmin+15),'temps')};
-    newLinks.push({id:'gx_uv',a:'v_uv_'+doc0.id,b:'c_presence',main:false,order:60,bonus:true,cred:5,
-      title:'Le second passage',text:`Le PV effacé le confirme : quelqu’un est revenu à ${fmtClock(rmin+15)}. La main courante, elle, ne dit rien : le retour s’est fait sans badge visible.`,
+      reveal:`Passage raturé puis effacé : « second relevé effectué, nuit en cours, heure illisible — trace de pas vers la remise ».`,
+      chip:chip2('v_uv_'+doc0.id,'Phrase effacée du PV (UV)','temps')};
+    newLinks.push({id:'gx_uv',a:'v_uv_'+doc0.id,b:hasChip('c_presence')?'c_presence':'c_acces',main:false,order:60,bonus:true,cred:5,
+      title:'Le second passage',text:`Sous la rature du PV, la lampe rend un relevé nocturne que la main courante des badges ne montre pas : quelqu’un est repassé par la scène sans rebadger. Une lecture à recouper avec le registre de la nuit.`,
       unlocks:[]});
   }
   if(hasm('cipher')){
@@ -1375,20 +1408,27 @@ function compose3(X){
     if(target){
       const shift=1+RD.i(12);
       const enc=s=>s.replace(/[a-z]/g,ch=>String.fromCharCode((ch.charCodeAt(0)-97+shift)%26+97)).replace(/[éèê]/g,'e').replace(/[àâ]/g,'a');
-      target.body+=`<p class="lab"><b>Note chiffrée :</b> une ligne du carnet est codée — « ${enc('le rendezvous a eu lieu')} ». Déchiffrez-la (roue à décalage).</p>`;
+      const coded=enc('le rendezvous a eu lieu');
+      target.body+=`<p class="lab"><b>Note chiffrée :</b> une ligne du carnet est codée — « ${coded} ». Déchiffrez-la (roue à décalage).</p>`;
       games.cipher={act:8,kind:'cipher',docId:target.id,title:'Roue à décalage',intro:'Faites tourner l’anneau : la ligne codée parle.',
-        shift,plain:'le rendezvous a eu lieu',chip:chip2('v_cip','Message décodé : le rendez-vous a eu lieu','mobile')};
+        shift,plain:'le rendezvous a eu lieu',coded,chip:chip2('v_cip','Ligne chiffrée du carnet (décodée)','mobile')};
+      newLinks.push({id:'gx_cip',a:'v_cip',b:hasChip('c_signal')?'c_signal':'c_secret',main:false,order:61,bonus:true,cred:5,
+        title:'La ligne qui parle',text:`Déchiffrée, la ligne du carnet convient d’un rendez-vous. Le dernier signal de la victime, relevé par l’opérateur, tombe juste avant : les deux se répondent.`,
+        unlocks:[]});
     }
   }
   if(hasm('lock')){
-    const code=String(1000+RD.i(9000));
+    /* le code n'est plus écrit en clair dans le PV : il se déduit du numéro
+       de dossier (4 premiers chiffres lus de droite à gauche). */
+    const dossierNo=(c.no.replace(/\D/g,'')+'0000').slice(0,4);
+    const code=dossierNo.split('').reverse().join('');
     all.push({id:'v_lockdoc',act:3,title:'Chemise scellée — section documents',icon:'archive',stamp:'SCELLÉ',bonus:true,
-      body:`<p>Une chemise fermée par trois rouleaux à combinaison. Le règlement du bureau note : « les combinaisons internes reprennent un numéro du dossier, à quatre chiffres. »</p><p class="doc-meta">Numéro du dossier : <b>${c.no.replace(/\D/g,'')}</b>. Date de consigne inscrite au dos : <b>${code}</b>.</p>`,
+      body:`<p>Une chemise fermée par trois rouleaux à combinaison. Le règlement du bureau note : « les combinaisons internes reprennent le numéro du dossier, à quatre chiffres, tel qu’inscrit au registre — mais lu de droite à gauche, comme le vieux service les note. »</p><p class="doc-meta">Numéro du dossier (registre) : <b>${dossierNo}</b>. Le greffier confirme la méthode du vieux service.</p>`,
       chips:[]});
     chain[Math.max(0,N-3)].unlocks.push('v_lockdoc');
     games.lock={act:3,kind:'lock',docId:'v_lockdoc',title:'Cadenas à combinaison',intro:'Composez le numéro à quatre chiffres.',
-      code,chip:chip2('v_lock','Chemise ouverte : contrats sous scellés','acces')};
-    newLinks.push({id:'gx_lock',a:'v_lock',b:'c_acces',main:false,order:62,bonus:true,cred:5,
+      code,chip:chip2('v_lock','Chemise scellée (contenu inventorié)','acces')};
+    newLinks.push({id:'gx_lock',a:'v_lock',b:hasChip('c_acces')?'c_acces':'c_presence',main:false,order:62,bonus:true,cred:5,
       title:'Le contenu des scellés',text:`Les contrats sous scellés portent la même écriture que le carnet des comptes : le mobile est documenté.`,
       unlocks:[]});
   }
@@ -1397,41 +1437,81 @@ function compose3(X){
       {t:'Fenêtre de décès',m:rmin},{t:'Découverte du corps',m:rmin+120},{t:'Périmètre posé',m:rmin+170}];
     games.order={act:4,kind:'order',docId:'registre',title:'Frise de la nuit',
       intro:'Reconstituez la nuit dans l’ordre : six instants à remettre en place.',items,
-      chip:chip2('v_ord','Chronologie de la nuit établie','temps')};
+      chip:chip2('v_ord','Feuille de quart (horodatages)','temps')};
     const rg=docMap2(all,'registre');if(rg)rg.body+=`<p class="lab"><b>Chronologie :</b> six instants de la nuit à remettre en ordre (frise).</p>`;
+  }
+  if(games.order){
+    newLinks.push({id:'gx_ord',a:'v_ord',b:hasChip('c_thermal')?'c_thermal':(hasChip('c_presence')?'c_presence':'c_acces'),main:false,order:63,bonus:true,cred:5,
+      title:'L’ordre de la nuit',text:`Repliée en ordre, la feuille de quart gagne un sens : l’écart entre le silence du standard et la fenêtre du légiste est plus court que ce que le registre laissait croire — et personne n’a rebadgé après. La victime a croisé quelqu’un dans ce raccourci.`,
+      unlocks:[]});
   }
   if(hasm('seq')){
     const lb=docMap2(all,'labo')||docMap2(all,'biomeca')||all.find(d=>d.forensic);
     if(lb){
+      /* vrai jeu de données : profil de référence + bande incomplète décalée
+         (RD.i(4) positions). Le joueur décale la bande jusqu'à l'aligner :
+         les marqueurs concordants s'allument en direct. */
+      const bases=['A','G','T','C'];
+      const ref=Array.from({length:16},()=>bases[RD.i(4)]).join('');
+      const cut=1+RD.i(4);/* décalage initial 1..4 : jamais déjà aligné */
+      const frag=ref.slice(8);/* bande incomplète : moitié droite (chaîne) */
       games.seq={act:lb.act,kind:'seq',docId:lb.id,title:'Alignement de séquences',
-        intro:'Alignez deux profils STR : la bande concordante désigne le tiers.',
-        chip:chip2('v_seq','Profil STR concordant isolé','bio')};
-      lb.body+=`<p class="lab"><b>Séquences :</b> deux profils STR à aligner sur huit marqueurs.</p>`;
+        intro:'La bande du bas est incomplète et décalée. Décalez-la : les marqueurs concordants s’allument.',
+        ref,frag,answer:cut,
+        chip:chip2('v_seq','Bande STR incomplète (alignée)','bio')};
+      lb.body+=`<p class="lab"><b>Séquences :</b> profil de référence et bande incomplète à aligner — huit marqueurs.</p>`;
+      newLinks.push({id:'gx_seq',a:'v_seq',b:hasChip('c_traceB')?'c_traceB':'c_secret',main:false,order:66,bonus:true,cred:5,
+        title:'La bande partielle',text:`Alignée, la bande incomplète ne couvre que la moitié des marqueurs : elle suffit pourtant à écarter les profils qui n’ont rien en commun. Le relevé biologique du labo donne l’autre moitié.`,
+        unlocks:[]});
     }
   }
   if(hasm('sig')){
     const cd=docMap2(all,'coldcase');
     if(cd){
+      /* vrai jeu : les deux calques partent décalés ; le joueur ajuste le
+         décalage horizontal jusqu'à superposer les courbes. */
+      const sigOff=2+RD.i(4);/* écart initial 2..5 */
       games.sig={act:cd.act,kind:'sig',docId:cd.id,title:'Calque de signatures',
         intro:'Superposez les deux signatures : une divergence les sépare.',
-        chip:chip2('v_sig','Divergence de boucle relevée','signature')};
+        sigOff,chip:chip2('v_sig','Calque comparatif (2 signatures)','signature')};
       cd.body+=`<p class="lab"><b>Calque :</b> superposez la signature du dossier ancien et celle de la scène.</p>`;
+      newLinks.push({id:'gx_sig',a:'v_sig',b:hasChip('c_signature')?'c_signature':'c_presence',main:false,order:67,bonus:true,cred:5,
+        title:'Le calque tranchant',text:`Superposées, les deux écritures se suivent presque partout — sauf une boucle, différente sur le calque comme sur la scène. Deux mains, ou une main qui imite l’autre : le rapprochement ne s’invente pas, il se mesure.`,
+        unlocks:[]});
     }
   }
   if(hasm('bal')){
     const sc=docMap2(all,'scene');
     if(sc){
+      /* vrai jeu : la règle part d'un angle erroné ; le joueur l'ajuste jusqu'à
+         couvrir les deux impacts. Angle cible 10..25 (pas de 5), départ TOUJOURS
+         différent de la cible. */
+      const balTarget=10+5*RD.i(4);
+      const pool=[10,15,20,25,30,35].filter(a=>a!==balTarget);
+      const balStart=pool[RD.i(pool.length)];
       games.bal={act:sc.act,kind:'bal',docId:sc.id,title:'Trajectoire',
         intro:'Tendez la trajectoire entre les deux impacts : l’angle exclut un profil.',
-        chip:chip2('v_bal','Angle incompatible avec le plus grand suspect','profil')};
+        balStart,balTarget,chip:chip2('v_bal','Relevé d’impacts (2 points)','profil')};
+      newLinks.push({id:'gx_bal',a:'v_bal',b:hasChip('c_traceA')?'c_traceA':'c_signature',main:false,order:68,bonus:true,cred:5,
+        title:'L’angle du geste',text:`La droite entre les deux impacts ne passe pas par là où l’on croyait : l’angle mesuré désigne un geste plus court, plus bas. Les stries relevées sur la scène racontaient une autre histoire — l’une des deux lectures est un maquillage.`,
+        unlocks:[]});
     }
   }
   if(hasm('listen')){
     const au=docMap2(all,'int0');
     if(au){
+      /* vrai jeu : paires de mots tirées du vocabulaire de l'affaire —
+         le joueur distingue les mots effectivement dits sur la bande. */
+      const PAIRES=[['appel','appât'],['sceau','saut'],['témoin','thym'],['marche','marché'],
+        ['verre','verre d’ami'],['couloir','couloir d’usine'],['nuit','nudité'],['portail','portail est'],
+        ['badge','bâillement'],['clé','clé de voûte'],['bande','bande sonore'],['relevé','relève']];
+      const pick=R_sample(RD,PAIRES,2);
       games.listen={act:au.act,kind:'listen',docId:au.id,title:'Écoute',
         intro:'Le message défile — choisissez les mots exacts du transcript.',
-        chip:chip2('v_lis','Transcription exacte consignée','temoin')};
+        words:pick,chip:chip2('v_lis','Bande sonore (transcript à trous)','temoin')};
+      newLinks.push({id:'gx_lis',a:'v_lis',b:hasChip('c_reaudit')?'c_reaudit':'c_secret',main:false,order:69,bonus:true,cred:5,
+        title:'Le mot qui manque',text:`Le transcript à trous restitue des mots choisis, pas d’autres. Comparé à la version révisée de l’audition, ce que la bande dit et ce que la déposition raconte s’écartent d’un détail — le genre qui retient un mensonge.`,
+        unlocks:[]});
     }
   }
   if(hasm('photo')){
@@ -1439,15 +1519,30 @@ function compose3(X){
     if(gl){
       games.photo={act:gl.act,kind:'photo',docId:gl.id,title:'Mise au point',
         intro:'Réglez la mise au point : un détail apparaît dans le flou.',
-        chip:chip2('v_pho','Badge au revers d’une veste (photo)','acces')};
+        chip:chip2('v_pho','Cliché de surveillance (zone floue)','acces')};
+      newLinks.push({id:'gx_pho',a:'v_pho',b:hasChip('c_acces')?'c_acces':'c_presence',main:false,order:71,bonus:true,cred:5,
+        title:'Le cliché descellé',text:`Développée, la zone floue du cliché montre un revers de veste et ce qui y est accroché. Mis à côté des badges de la nuit, le rapprochement se fait seul : le portail, l’heure, la même silhouette.`,
+        unlocks:[]});
     }
   }
   if(hasm('grid')){
     const gl2=docMap2(all,'geoloc');
     if(gl2){
+      /* vrai jeu : permutation secrète (une case par ligne ET par colonne,
+         style mini-Sudoku 3×3). La solution est dictée par les indices de la
+         pièce : qui, depuis où, à quelle plage — chaque opérateur a une
+         seule antenne, chaque antenne un seul créneau. */
+      const cols=[0,1,2],perm=cols.slice();
+      while(perm[0]===0&&perm[1]===1&&perm[2]===2){/* éviter l'identité */
+        for(let p=cols.length-1;p>0;p--){const q=RD.i(p+1);[perm[p],perm[q]]=[perm[q],perm[p]]}
+      }
       games.grid={act:gl2.act,kind:'grid',docId:gl2.id,title:'Grille de recoupement',
         intro:'Trois inconnues : qui, depuis où, à quelle plage. Cochez pour tout faire concorder.',
-        chip:chip2('v_grd','Recoupement opérateur complet','acces')};
+        perm,chip:chip2('v_grd','Grille d’opérateur (3 inconnues)','acces')};
+      gl2.body+=`<p class="lab"><b>Grille d’opérateur :</b> trois antennes, trois créneaux. Chaque terminal n’a utilisé qu’une antenne ; chaque antenne n’a servi qu’à un créneau. Croisez le carnet de bornage ci-dessous avec les badges de la nuit.</p><table><tr><th>Terminal</th><th>Créneau</th><th>Antenne</th></tr><tr><td>A1</td><td>21h–23h</td><td>?</td></tr><tr><td>B2</td><td>23h–01h</td><td>?</td></tr><tr><td>C3</td><td>01h–03h</td><td>?</td></tr></table>`;
+      newLinks.push({id:'gx_grd',a:'v_grd',b:hasChip('c_acces')?'c_acces':'c_presence',main:false,order:72,bonus:true,cred:5,
+        title:'La grille fermée',text:`Une fois les trois inconnues recoupées, la grille ne laisse qu’une combinaison possible. Les badges de la nuit confirment : même antenne, même plage horaire, même profil que celui qui est repassé sans rebadger.`,
+        unlocks:[]});
     }
   }
   /* — B. Variantes de liens (axe B) — */
@@ -1693,13 +1788,17 @@ const ROTA={/* mécaniques v4 disponibles; w = poids, cool = nombre d'affaires d
 const ROTA_KEYS=Object.keys(ROTA).filter(k=>ROTA[k].w>0);
 let rotaMem=store.get('minuit_rota',{});/* {last:{mech:true}, ago:{mech:n}} */
 function rotaPick(seed,diff){
+  /* Lecture PURE de rotaMem : aucun effet de bord ici — la mémoire n'évolue
+     que via rotaCommit, appelé par adopt() quand un dossier démarre réellement.
+     (Un bug précédent décrémentait ago/last ici, figeant le roulement quand
+     plusieurs affaires étaient générées sans être jouées.) */
   const ORDER=['facile','normal','difficile','cauchemar'],di=ORDER.indexOf(diff);
-  rotaMem.last=rotaMem.last||{};rotaMem.ago=rotaMem.ago||{};
+  const mem=rotaMem||{},last=mem.last||{},ago=mem.ago||{};
   const R=makeRng(seed+'|rota'),pool=[];
   ROTA_KEYS.forEach(k=>{const m=ROTA[k];
     if(m.minDiff&&di<ORDER.indexOf(m.minDiff))return;
-    if(rotaMem.last[k])return;                     /* pas deux fois de suite */
-    if(rotaMem.ago[k]>0){rotaMem.ago[k]--;}        /* repos en cours : exclu ce coup */
+    if(last[k])return;        /* pas deux fois de suite */
+    if((ago[k]||0)>0)return; /* repos en cours : exclu ce coup */
     for(let i=0;i<m.w;i++)pool.push(k);
   });
   const want=2+R.i(3);/* 2 à 4 mécaniques majeures par affaire */
@@ -1871,19 +1970,63 @@ ADD('cinq_fils','Cinq fils','Résoudre une affaire reposant sur cinq types de pr
 ADD('dossier_fleuve','Dossier fleuve','Résoudre une affaire de neuf étapes principales ou plus','🌊','legend',x=>x.w&&(x.C.nMain||8)>=9);
 ADD('trois_pistes','Trois fausses pistes','Tomber dans trois leurres différents d’un même dossier','🪤','epic',x=>x.S.dec>=3);
 ADD('court_dossier','Dossier express','Résoudre une affaire de six étapes principales','🏃','rare',x=>x.w&&x.C.nMain===6);
+
+/* ══════════ SUCCÈS v4 — les mécaniques du roulement ══════════ */
+/* Compteurs persistants :
+   gAnalyses: analyses d'instrument résolues ; gKinds (set): instruments différents maîtrisés ;
+   rotaSeen (set): mécaniques rencontrées ; gxTer: liens ternaires établis ;
+   deepHints: intuitions profondes ; informer: coups de l'informateur ;
+   fragDone: fragments recollés ; contraDone: contradictions confondues ; revDone: contre-épreuves ;
+   cmpUse: comparaisons ouvertes ; bigNights: nuits à ≥3 mécaniques ; gPerfect: analyses sans échec d'un dossier. */
+FAM('gAnalyses',n=>'Réussir '+pl(n,'analyse','analyses')+' d’instrument',[[1,'Premier instrument','🔬','common'],[10,'Manipule prudent','🧫','common'],[30,'Technicien de nuit','⚗️','common'],[75,'Expert des scellés','🧰','rare'],[150,'Main de laboratoire','🥇','epic']]);
+FAM('gxTer',n=>'Établir '+pl(n,'lien ternaire','liens ternaires')+' (trois preuves)',[[1,'Le trio du parquet','⚖️','common'],[10,'Juge aux exigences','👨‍⚖️','rare'],[25,'Triple preuve','🔱','epic']]);
+FAM('deepHints',n=>'Acheter '+pl(n,'intuition profonde','intuitions profondes')+' (indice désigné)',[[1,'Œil de lynx','👁️','common'],[10,'Deuxième vue','🔮','rare'],[25,'L’indice avant la pièce','✨','epic']]);
+FAM('fragDone',n=>'Recoller '+pl(n,'indice fragmenté','indices fragmentés'),[[1,'Raccords','🩹','common'],[10,'Restaurateur','📜','rare'],[25,'Rien ne se perd','🧩','epic']]);
+FAM('contraDone',n=>'Confondre '+pl(n,'contradiction','contradictions')+' en audition',[[1,'Contredire','🗯️','common'],[10,'Presser le témoin','🗯️','rare'],[25,'Machine à mensonges','🎛️','epic']]);
+FAM('informerHits',n=>'Consulter l’informateur '+pl(n,'fois','fois'),[[1,'Un mot à l’oreille','🤫','common'],[10,'Réseau du quartier','🕸️','rare'],[25,'Le quarantième voleur','🪙','epic']]);
+ADD('instr_all','L’atelier complet','Réussir une analyse avec chacun des dix instruments (au fil des enquêtes)','🧠','legend',
+  x=>['uv','cipher','lock','order','seq','sig','bal','listen','photo','grid'].every(k=>(x.P.gKinds||{})[k]));
+ADD('instr_un_jour','Deux instruments, une nuit','Réussir deux analyses d’instrument dans le même dossier','🧪','common',x=>(x.S.gWins||0)>=2);
+ADD('instr_trois_jour','Trois instruments, une nuit','Réussir trois analyses d’instrument dans le même dossier','🛠️','rare',x=>(x.S.gWins||0)>=3);
+ADD('rota_20','Météo du bureau','Rencontrer vingt mécaniques différentes du roulement (au fil des enquêtes)','🎴','epic',x=>Object.keys(x.P.rotaSeen||{}).length>=20);
+ADD('nuit_chargee','Nuit chargée','Jouer un dossier où le roulement a tiré quatre mécaniques','🎡','common',x=>(x.C.rota||[]).length>=4);
+ADD('nuit_chargee_win','Circulation dense','Résoudre un dossier à quatre mécaniques tirées au roulement','🚦','rare',x=>x.w&&(x.C.rota||[]).length>=4);
+ADD('ter_sans_err','Le tiercé gagnant','Établir un lien ternaire dès la première tentative','🥈','rare',x=>x.S.terFirst);
+ADD('caviar_lu','Sous la censure','Trouver un dossier contenant un passage caviardé','⬛','common',x=>!!(x.C.docs||[]).some(d=>d.caviar));
+ADD('rota_new','Jamais la même nuit','Rencontrer dix mécaniques jamais vues avant (au fil des enquêtes)','🌒','rare',
+  x=>Object.keys(x.P.rotaSeen||{}).length>=10);
+ADD('cmp_open','Tableau de chasse','Ouvrir la vue de comparaison des indices','🀄','common',x=>x.S.cmpUse>0);
+ADD('cmp_win','Œil comparatif','Résoudre un dossier après avoir comparé les indices au moins trois fois','🧿','rare',x=>x.w&&(x.S.cmpUse||0)>=3);
+ADD('rev_done','Démonstration par l’absurde','Réussir une contre-épreuve (relier à nouveau un lien déjà établi)','♻️','common',x=>(x.P.revDone||0)>=1);
+ADD('rev_five','Rien ne se démontre deux fois','Réussir cinq contre-épreuves (au fil des enquêtes)','🔁','epic',x=>(x.P.revDone||0)>=5);
+ADD('evt_vu','Le standard a sonné','Vivre un événement de nuit en cours d’enquête','☎️','common',x=>x.S.evtShown>0);
+ADD('evt_win','Garder le fil malgré tout','Résoudre un dossier interrompu par un événement de nuit','📶','rare',x=>x.w&&x.S.evtShown>0);
+ADD('analyste_blanc','Analyste sans faute','Réussir toutes les analyses d’un dossier sans aucun échec d’instrument',' ✅','common',
+  x=>x.w&&(x.S.gWins||0)>=2&&!(x.S.gFails));
+ADD('reussite_first_try','Sans reprise','Réussir quatre analyses de suite sans échec (au fil des enquêtes)','🎯','rare',x=>(x.P.gStreak||0)>=4);
+ADD('informer_win','Gagner un mot','Résoudre un dossier après avoir consulté l’informateur','🗣️','common',x=>x.w&&x.S.informerUsed);
+ADD('cache_cache','Dossier à combinaison','Ouvrir une chemise scellée à combinaison','🔓','common',x=>(x.P.gKinds||{}).lock);
+ADD('uv_reveal','Lumière noire','Faire revenir une phrase effacée du procès-verbal','🕯','common',x=>(x.P.gKinds||{}).uv);
+ADD('roue_decode','La roue tourne','Déchiffrer une note codée du carnet','🔤','common',x=>(x.P.gKinds||{}).cipher);
+ADD('fil_du_temps','Maître du temps','Reconstituer une frise de la nuit sans erreur','⏰','rare',x=>(x.P.gKinds||{}).order&&x.P.orderFirst);
 ADD('ach_all','Maître de MINUIT','Débloquer tous les autres succès','👑','ultimate',x=>ACH.every(a=>a.id==='ach_all'||prog.u[a.id]));
 function inc(k,n=1){prog.s[k]=(prog.s[k]||0)+n}
 function addSet(k,v){const o=prog.s[k]&&typeof prog.s[k]==='object'?prog.s[k]:(prog.s[k]={});o[v]=1}
 function perfect(S){return S.finished==='win'&&S.solved.length===C.links.length&&!S.fails&&S.hints===DIFFS[S.diff].hints&&S.seals===3&&C.docs.every(d=>S.read.includes(d.id))}
 function achVals(){const P=prog.s,cn=k=>Object.keys(P[k]||{}).length;
   return Object.assign({},P,{arch:archive.length,streak:Math.max(P.bestStreak||0,meta.streak||0),kinds:cn('kS'),locs:cn('lS'),colds:cn('cS'),vics:cn('vjS'),mots:cn('mS'),culp:cn('cuS'),axs:cn('axS'),mq:cn('mqS'),sg:cn('sgS'),vh:cn('vhS'),nA:Object.keys(prog.u).length,
-    bestRun:Math.max(P.bestRun||0,(state&&state.bestRun)||0),maxNotes:Math.max(P.maxNotes||0,(state&&(state.notes||'').length)||0)})}
+    bestRun:Math.max(P.bestRun||0,(state&&state.bestRun)||0),maxNotes:Math.max(P.maxNotes||0,(state&&(state.notes||'').length)||0),
+    /* v4 : ensembles des mécaniques (P reste brut : gKinds/rotaSeen lisibles directement) */
+    gKinds:P.gKinds||{},rotaSeen:P.rotaSeen||{}})}
 function endStats(res){
   const S=state,P=prog.s,win=res==='win',d=todayStr();
   inc('plays');inc(win?'wins':'losses');P.sec=(P.sec||0)+S.elapsed;
   if(P.dayK!==d){P.dayK=d;P.dayN=0;P.dayD=0;P.dayF=0}
   P.dayN++;S.mode==='daily'?P.dayD++:P.dayF++;
   P.prevRes=P.lastRes||'';P.lastRes=res;
+  /* v4 — mémoires du roulement : mécaniques rencontrées, événements vécus */
+  (C.rota||[]).forEach(m=>addSet('rotaSeen',m));
+  if(S.evtShown)P.evtShown=(P.evtShown||0)+1;
   if(win){P.winStreak=(P.winStreak||0)+1;P.bestWinStreak=Math.max(P.bestWinStreak||0,P.winStreak);
     if(S.mode==='daily')inc('dailyWins');if(C.occ)inc('occWins');
     addSet('kS',C.crime.kind);addSet('lS',C.loc.nom);addSet('cS',C.cold.id);addSet('vjS',C.vic.court);addSet('mS',C.motif.id);addSet('dS',S.diff);addSet('cuS',C.culprit.id);(C.axisInfo||LEGACY_AX).forEach(a=>addSet('axS',a.ax));if(C.marqueur)addSet('mqS',C.marqueur.id);if(C.signe)addSet('sgS',C.signe.id);if(C.vehicule)addSet('vhS',C.vehicule.id);
@@ -2302,15 +2445,15 @@ const gameInput={shift:0,digits:[0,0,0,0],order:[],grid:{},words:[],focus:0,swep
    délégué document (data-action) — rien à binder à la main. */
 const GAME_META={
   uv:     {btn:'Passer la lampe UV',icon:'uv',verb:'Balayer la pièce',hint:'Passez le faisceau sur la zone délavée (4 gestes).'},
-  cipher: {btn:'Déchiffrer la note',icon:'carnet',verb:'Valider le décalage',hint:'Cherchez le décalage qui rend la ligne lisible. La lettre la plus fréquente du français est E.'},
-  lock:   {btn:'Composer la combinaison',icon:'lock',verb:'Ouvrir la chemise',hint:'Le numéro de dossier et la date de consigne sont dans la pièce.'},
+  cipher: {btn:'Déchiffrer la note',icon:'carnet',verb:'Valider le décalage',hint:'Tournez la roue : la ligne décodée s’affiche en direct. Trouvez le décalage qui la rend lisible.'},
+  lock:   {btn:'Composer la combinaison',icon:'lock',verb:'Ouvrir la chemise',hint:'Le numéro de dossier est dans la pièce — et le règlement dit comment le lire.'},
   order:  {btn:'Reconstituer la frise',icon:'clock',verb:'Valider l’ordre',hint:'Du plus tôt au plus tard : six instants de la nuit.'},
-  seq:    {btn:'Aligner les séquences',icon:'adn',verb:'Valider l’alignement',hint:'Faites glisser les bandes : les marqueurs concordants s\'allument.'},
-  sig:    {btn:'Superposer les calques',icon:'archive',verb:'Valider la divergence',hint:'Réglez l\'opacité : la boucle divergente apparaît.'},
-  bal:    {btn:'Tendre la trajectoire',icon:'loupe',verb:'Valider l’angle',hint:'Pivotez la règle jusqu\'à passer par les deux impacts.'},
-  listen:{btn:'Réécouter le message',icon:'signal',verb:'Valider la transcription',hint:'Choisissez les mots exacts du transcript.'},
+  seq:    {btn:'Aligner les séquences',icon:'adn',verb:'Valider l’alignement',hint:'Faites glisser la bande du bas : les marqueurs concordants s’allument en vert.'},
+  sig:    {btn:'Superposer les calques',icon:'archive',verb:'Valider la divergence',hint:'Décalez la signature du bas (◀ ▶) jusqu’à superposer les deux courbes.'},
+  bal:    {btn:'Tendre la trajectoire',icon:'loupe',verb:'Valider l’angle',hint:'Ajustez l’angle (±5°) jusqu’à ce que la règle couvre les deux impacts.'},
+  listen:{btn:'Réécouter le message',icon:'signal',verb:'Valider la transcription',hint:'Choisissez les deux mots exactement entendus sur la bande.'},
   photo: {btn:'Régler la mise au point',icon:'photo',verb:'Développer',hint:'Nettoyez la zone floue : le détail se révèle.'},
-  grid:   {btn:'Recouper la grille',icon:'livre',verb:'Valider la grille',hint:'Une case par ligne et par colonne : tout doit concorder.'}
+  grid:   {btn:'Recouper la grille',icon:'livre',verb:'Valider la grille',hint:'Une seule case par ligne ET par colonne : les doublons s’affichent en direct.'}
 };
 function openGame(k){
   const g=C.games&&C.games[k];if(!g)return;
@@ -2332,21 +2475,126 @@ function gameBodyHTML(k,g){
     case 'uv':return `<div class="uv-doc"><div class="uv-reveal" id="uv-reveal">${esc(g.reveal)}</div>
       <button class="uv-btn" data-action="uv-sweep">${ic('uv',15)}Passer le faisceau</button>
       <div class="uv-progress"><i id="uv-bar" style="width:${gameInput.swept||0}%"></i></div></div>`;
-    case 'cipher':return `<div class="cipher-wheel"><div class="cw-ring" id="cw-ring">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<span>${l}</span>`).join('')}</div>
-      <div class="cw-ctl"><button data-action="cw-step" data-dir="-1">↺</button><span id="cw-text">décalage : 0</span><button data-action="cw-step" data-dir="1">↻</button></div></div>`;
+    case 'cipher':return cipherBodyHTML(g);
     case 'lock':return `<div class="lock-dials">${[0,1,2,3].map(i=>`<div class="ld-dial"><button data-action="ld-up" data-idx="${i}">+</button><span class="ld-digit" id="ld-${i}">0</span><button data-action="ld-down" data-idx="${i}">−</button></div>`).join('')}</div>`;
     case 'order':return `<div class="order-strip">${g.items.map((it,i)=>`<button class="ord-chip" data-action="ord-pick" data-idx="${i}">${esc(it.t)}</button>`).join('')}</div><div class="order-line" id="order-line">— instants à placer dans l’ordre —</div>`;
-    case 'seq':return `<div class="seq-bands">${[0,1,2].map(i=>`<div class="seq-band"><b>Bande ${i+1}</b>${'AGTCAGTCAGTC'.split('').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div><button class="btn-ghost" data-action="seq-align" style="margin-top:8px">Aligner les bandes</button>`;
-    case 'sig':return `<div class="sig-stack"><svg viewBox="0 0 200 60" role="img" aria-label="deux signatures superposées"><path d="M10 40 C 30 10, 50 55, 70 35 S 110 15, 130 40 S 170 55, 190 30" fill="none" stroke="var(--uv)" stroke-width="2"/><path d="M10 42 C 32 14, 52 55, 72 36 S 112 12, 132 42 S 168 58, 190 32" fill="none" stroke="var(--sang)" stroke-width="2" opacity="0.55"/></svg><button class="btn-ghost" data-action="sig-align" style="margin-top:8px">Régler l’opacité</button><div class="sig-note" id="sig-note">— superposez —</div></div>`;
-    case 'bal':return `<div class="bal-scene"><svg viewBox="0 0 200 80" role="img" aria-label="trajectoire"><circle cx="30" cy="55" r="4" fill="var(--sang-vif)"/><circle cx="170" cy="25" r="4" fill="var(--sang-vif)"/><line x1="30" y1="55" x2="170" y2="25" stroke="var(--ambre)" stroke-width="1.5" stroke-dasharray="4 3"/></svg><button class="btn-ghost" data-action="bal-aim" style="margin-top:8px">Tendre la règle</button><div class="bal-note" id="bal-note">— visez —</div></div>`;
-    case 'listen':return `<div class="listen-box"><div class="listen-wave">${Array.from({length:24},(_,i)=>`<i style="height:${8+(i*7)%22}px"></i>`).join('')}</div>
-      <div class="listen-words"><span class="lw" data-ok="1" data-action="lw-pick">appel</span><span class="lw" data-ok="0" data-action="lw-pick">appât</span><span class="lw" data-ok="1" data-action="lw-pick">sceau</span><span class="lw" data-ok="0" data-action="lw-pick">saut</span></div></div>`;
+    case 'seq':return seqBodyHTML(g);
+    case 'sig':return sigBodyHTML(g);
+    case 'bal':return balBodyHTML(g);
+    case 'listen':return listenBodyHTML(g);
     case 'photo':return `<div class="photo-blur"><div class="ph-img" id="ph-img">badge au revers d’une veste</div><div class="ph-focus" id="ph-focus"></div><button class="btn-ghost" data-action="ph-focus">Régler la mise au point</button></div>`;
-    case 'grid':return `<div class="grid-table"><table><tr><th></th>${[0,1,2].map(i=>`<th>A${i+1}</th>`).join('')}</tr>${[0,1,2].map(r=>`<tr><th>B${r+1}</th>${[0,1,2].map(c=>`<td><button class="gc" data-action="gc-toggle" data-r="${r}" data-c="${c}"></button></td>`).join('')}</tr>`).join('')}</table></div>`;
+    case 'grid':return gridBodyHTML(g);
     default:return '';
   }
 }
 /* validation : solveGame(k) compare l'entrée accumulée à la vérité générée */
+/* rendu de la grille de recoupement : une case par ligne et par colonne.
+   Le compteur en direct indique les conflits — un mini-Sudoku 3×3. */
+function gridBodyHTML(g){
+  const on=gameInput.grid||{};
+  const cells=(r)=>[0,1,2].map(c=>{
+    const key=r+'-'+c;
+    return `<td><button class="gc ${on[key]?'on':''}" data-action="gc-toggle" data-r="${r}" data-c="${c}" aria-label="case ${r+1}-${c+1}"></button></td>`;
+  }).join('');
+  const rowsOn=Object.entries(on).filter(([k,v])=>v);
+  const perRow=[0,1,2].map(r=>[0,1,2].filter(c=>on[r+'-'+c]).length);
+  const perCol=[0,1,2].map(c=>[0,1,2].filter(r=>on[r+'-'+c]).length);
+  const conflits=[0,1,2].filter(r=>perRow[r]>1).concat([0,1,2].filter(c=>perCol[c]>1).map(c=>'col'+(c+1)));
+  return `<div class="grid-table"><table><tr><th></th>${[0,1,2].map(i=>`<th>A${i+1}</th>`).join('')}</tr>${[0,1,2].map(r=>`<tr><th>B${r+1}</th>${cells(r)}</tr>`).join('')}</table>
+    <div class="seq-count">${rowsOn.length}/3 cases — ${conflits.length?('doublons : '+conflits.join(', ')):'aucun conflit'}</div>
+    <div class="seq-note">une seule case par ligne ET par colonne</div></div>`;
+}
+/* rendu du calque : signature de référence (haut) fixe, signature de la
+   scène en bas, décalée — le joueur ajuste le décalage horizontal. */
+function sigBodyHTML(g){
+  const off=gameInput.sigOff===undefined?g.sigOff:gameInput.sigOff;
+  const aligned=off===0;
+  return `<div class="sig-stack">
+    <svg viewBox="0 0 200 80" role="img" aria-label="deux signatures à superposer">
+      <text x="6" y="14" font-size="8" fill="#c3ced6">dossier ancien</text>
+      <path d="M10 24 C 30 2, 50 42, 70 22 S 110 4, 130 24 S 170 40, 190 18" fill="none" stroke="var(--uv)" stroke-width="2"/>
+      <text x="6" y="66" font-size="8" fill="#c3ced6">scène</text>
+      <path d="M${10+off*8} 26 C ${30+off*8} 4, ${50+off*8} 44, ${70+off*8} 24 S ${110+off*8} 6, ${130+off*8} 26 S ${170+off*8} 42, ${190+off*8} 20" fill="none" stroke="var(--sang)" stroke-width="2" opacity="0.75"/>
+    </svg>
+    <div class="seq-ctl">
+      <button class="btn-ghost" data-action="sig-align" data-dir="-1">◀</button>
+      <span class="seq-count">${aligned?'calques superposés ✔':'écart : '+off}</span>
+      <button class="btn-ghost" data-action="sig-align" data-dir="1">▶</button>
+    </div>
+    <div class="sig-note" id="sig-note">${aligned?'boucle divergente entourée — deux mains différentes':'rapprochez les deux courbes'}</div>
+  </div>`;
+}
+/* rendu de la trajectoire : deux impacts, une règle dont l'angle se règle —
+   la ligne doit passer par les deux points. */
+function balBodyHTML(g){
+  const ang=gameInput.balAng===undefined?g.balStart:gameInput.balAng;
+  const ok=ang===g.balTarget;
+  const rad=ang*Math.PI/180;
+  const x2=30+170*Math.cos(rad),y2=55-170*Math.sin(rad);/* depuis l'impact 1 */
+  return `<div class="bal-scene">
+    <svg viewBox="0 0 200 80" role="img" aria-label="trajectoire entre deux impacts">
+      <circle cx="30" cy="55" r="4" fill="var(--sang-vif)"/>
+      <circle cx="170" cy="25" r="4" fill="var(--sang-vif)"/>
+      <line x1="30" y1="55" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${ok?'var(--toxic)':'var(--ambre)'}" stroke-width="2" stroke-dasharray="4 3"/>
+    </svg>
+    <div class="seq-ctl">
+      <button class="btn-ghost" data-action="bal-aim" data-dir="-1">−5°</button>
+      <span class="seq-count">angle : ${ang}°${ok?' — impacts couverts ✔':''}</span>
+      <button class="btn-ghost" data-action="bal-aim" data-dir="1">+5°</button>
+    </div>
+    <div class="bal-note" id="bal-note">${ok?'les deux impacts sur une même ligne — l’angle est établi':'ajustez jusqu’à couvrir les deux impacts'}</div>
+  </div>`;
+}
+/* rendu du jeu d'écoute : mots propres au dossier, mélangés — le joueur
+   retient ceux qui ont été dits (premier de chaque paire). */
+function listenBodyHTML(g){
+  const words=(g.words||[]).flatMap(([bon,faux])=>[{w:bon,ok:1},{w:faux,ok:0}]);
+  /* le re-rendu reflète l'état : un mot déjà retenu reste marqué */
+  const kept=gameInput.words.length;
+  let seenOk=0;
+  return `<div class="listen-box"><div class="listen-wave">${Array.from({length:24},(_,i)=>`<i style="height:${8+(i*7)%22}px"></i>`).join('')}</div>
+    <div class="listen-words">${words.map(w=>{
+      const picked=w.ok===1&&seenOk++<kept;
+      return `<span class="lw ${picked?'picked-ok':''}" data-ok="${w.ok}" data-action="lw-pick">${esc(w.w)}</span>`}).join('')}</div>
+    <div class="seq-note" id="lis-note">Sélectionnez les deux mots entendus — une erreur remet le transcript à zéro.</div></div>`;
+}
+/* rendu du jeu de déchiffrement : la ligne codée est affichée, et chaque
+   rotation de la roue décode la ligne en direct — la solution se LIT. */
+function cipherBodyHTML(g){
+  const off=gameInput.shift||0;
+  const dec=s=>s.replace(/[a-z]/g,ch=>String.fromCharCode((ch.charCodeAt(0)-97-off+26)%26+97));
+  return `<div class="cipher-wheel">
+    <div class="cw-line"><b>Ligne codée (carnet)</b><div class="cw-coded">${esc(g.coded)}</div></div>
+    <div class="cw-ctl"><button data-action="cw-step" data-dir="-1" aria-label="reculer">↺</button>
+      <span id="cw-text">décalage : ${off}</span>
+      <button data-action="cw-step" data-dir="1" aria-label="avancer">↻</button></div>
+    <div class="cw-line"><b>Décodage en cours</b><div class="cw-plain" id="cw-plain">${esc(dec(g.coded))}</div></div>
+  </div>`;
+}
+/* rendu du jeu d'alignement : référence fixe en haut, bande incomplète
+   décalable en bas. Chaque décalage réévalue les concordances visuellement. */
+function seqBodyHTML(g){
+  const off=gameInput.seqOff||0;
+  const cells=(str,cls,i)=>str.split('').map((c,j)=>`<span class="${cls}" data-i="${i}" data-j="${j}">${c}</span>`).join('');
+  return `<div class="seq-bands">
+    <div class="seq-band seq-ref"><b>Profil de référence (16 marqueurs)</b><div class="seq-row">${cells(g.ref,'rc',0)}</div></div>
+    <div class="seq-band seq-frag"><b>Bande incomplète — décalez-la (◀ ▶)</b>
+      <div class="seq-row">${'<span class="rc pad">·</span>'.repeat(off)}${cells(g.frag.slice(0,16-off*0),'fc',1)}</div></div>
+    <div class="seq-ctl"><button class="btn-ghost" data-action="seq-step" data-dir="-1">◀</button>
+      <span id="seq-count" class="seq-count">${seqMatches(g,off).length} marqueur(s) concordant(s)</span>
+      <button class="btn-ghost" data-action="seq-step" data-dir="1">▶</button></div>
+    <p class="seq-note" id="seq-note">${off===0?'La bande part de la position 0 — elle est probablement décalée.':`Position actuelle : ${off}. Huit concordances d'affilée = alignement.`}</p>
+  </div>`;
+}
+function seqMatches(g,off){
+  /* renvoie les indices j de la bande réf où le fragment décalé coincide */
+  const out=[];
+  for(let j=0;j<g.frag.length;j++){
+    const rj=off+j;
+    if(rj<g.ref.length&&g.ref[rj]===g.frag[j])out.push(j);
+  }
+  return out;
+}
 function solveGame(k){
   const g=C.games&&C.games[k];if(!g){toast('Cet instrument n’est pas sur le bureau cette nuit.','info-blue','clock');return false}
   let ok=false;
@@ -2354,12 +2602,13 @@ function solveGame(k){
   else if(k==='cipher')ok=gameInput.shift===g.shift;
   else if(k==='lock')ok=gameInput.digits.join('')===String(g.code);
   else if(k==='order')ok=gameInput.order.length===g.items.length&&g.items.slice().sort((a,b)=>a.m-b.m).every((it,i)=>gameInput.order[i]===it.m);
-  else if(k==='seq')ok=!!gameInput.seqAligned;
-  else if(k==='sig')ok=!!gameInput.sigSeen;
-  else if(k==='bal')ok=!!gameInput.balAimed;
+  else if(k==='seq')ok=(gameInput.seqOff||0)===g.answer;
+  else if(k==='sig')ok=(gameInput.sigOff===0);/* calques superposés */
+  else if(k==='bal')ok=(gameInput.balAng===g.balTarget);/* règle sur les deux impacts */
   else if(k==='listen')ok=gameInput.words.length===2;
   else if(k==='photo')ok=(gameInput.focus||0)>=100;
-  else if(k==='grid'){const vals=Object.values(gameInput.grid);ok=vals.length===3&&vals.every(v=>v)}
+  else if(k==='grid'){/* permutation exacte : (r,c) coché ssi c===perm[r] */
+    const on=gameInput.grid||{};ok=[0,1,2].every(r=>[0,1,2].every(c=>!!on[r+'-'+c]===(c===g.perm[r])))}
   if(ok){winGame(k,g)}else{failGame(k)}
   return ok;
 }
@@ -2367,16 +2616,22 @@ function winGame(k,g){
   const chip=g.chip;
   if(!state.selection.includes(chip.id))state.selection.push(chip.id);
   state.gamesDone=state.gamesDone||[];if(!state.gamesDone.includes(k))state.gamesDone.push(k);
+  /* v4 — compteurs des succès : analyses, instruments distincts, séries sans échec */
+  inc('gAnalyses');addSet('gKinds',k);
+  if(k==='order'&&!gameInput._orderRetry)inc('orderFirst');/* frise sans erreur à la validation */
+  prog.s.gStreak=(prog.s.gStreak||0)+1;
+  state.gWins=(state.gWins||0)+1;
   closeModal();ui.game=null;
-  toast(`Analyse concluante : <b>${esc(chip.label)}</b> épinglé dans le plateau. Reliez-le à son écho.`,'success','check');
+  toast(`Analyse conclusive : <b>${esc(chip.label)}</b> rejoint le plateau des indices.`,'success','check');
   Audio2.success();buzz([20,40,20]);
-  save();renderTray();updateChips();refresh();
+  save();renderTray();updateChips();refresh();checkAch();
 }
 function failGame(){
   state.fails=(state.fails||0)+1;inc('badLinks');credDelta(-3);
+  prog.s.gStreak=0;state.gFails=(state.gFails||0)+1;gameInput._orderRetry=true;
   Audio2.fail();buzz(45);
   toast('L’analyse ne conclut pas. Reprenez l’instrument — ou laissez de côté. (−3)','error');
-  save();
+  save();checkAch();
 }
 function abandonGame(){
   closeModal();ui.game=null;credDelta(-3);
@@ -2392,6 +2647,7 @@ function showCompare(){
   if(state.finished){toast('Dossier scellé. Les indices se reposent.','info','check');return}
   const un=unlockedDocs(),all=Object.keys(C.chipIndex).filter(id=>un.has(C.chipIndex[id].docId));
   if(all.length<2){toast('Pas encore de quoi comparer : épinglez d’abord des indices.','info-blue','pin');return}
+  inc('cmpUse');checkAch();/* v4 — succès : usages de la comparaison */
   openModal(`<h3>${ic('pin',18)}Vue de comparaison</h3>
     <p class="g-intro">Les indices épinglés côte à côte. Touchez-en deux : le plateau se remplit, le lien se tente.</p>
     <div class="cmp-grid">${all.map(id=>{const info=C.chipIndex[id],ch=info.chip;
@@ -2400,7 +2656,7 @@ function showCompare(){
         <span class="ev-label">${esc(ch.label)}</span><span class="ev-src">${esc(C.docMap[info.docId].title)}</span></button>`}).join('')}</div>
     <div class="modal-actions"><button class="btn-cyan" data-action="close-modal">Fermer</button></div>`,'compare');
 }
-function resetGameInput(){gameInput.shift=0;gameInput.digits=[0,0,0,0];gameInput.order=[];gameInput.grid={};gameInput.words=[];gameInput.focus=0;gameInput.swept=0;delete gameInput.seqAligned;delete gameInput.sigSeen;delete gameInput.balAimed}
+function resetGameInput(){gameInput.shift=0;gameInput.digits=[0,0,0,0];gameInput.order=[];gameInput.grid={};gameInput.words=[];gameInput.focus=0;gameInput.swept=0;gameInput.seqOff=0;delete gameInput.sigOff;delete gameInput.balAng;delete gameInput._orderRetry}
 
 /* ══════════ TOASTS / MODALES ══════════ */
 function toast(msg,type='info',icon){
@@ -2596,6 +2852,11 @@ function attemptLink(){
     }
     if(l.req&&!state.solved.includes(l.req)){state.lockTry=(state.lockTry||0)+1;toast('Lien verrouillé : une autre déduction doit d’abord l’éclairer.','info-blue','lock');state.selection=[];save();renderTray();updateChips();checkAch();return}
     state.solved.push(lid);state.selection=[];state.failStreak=0;state.run=(state.run||0)+1;state.bestRun=Math.max(state.bestRun||0,state.run);inc('links');if(l.bonus)inc('bonusLinks');if(l.clear!==undefined&&!state.cleared.includes(l.clear)){state.cleared.push(l.clear);inc('cleared')}
+    /* v4 — compteurs des succès : ternaires, fragments, contradictions, contre-épreuves */
+    if(l.ternary){inc('gxTer');state.terFirst=state.terFirst===undefined}
+    if(l.frag)inc('fragDone');
+    if(l.contra)inc('contraDone');
+    if(l.reverseOf){inc('revDone');inc('revTotal')}
     logJournal('link',la,lb,true);
     if(l.bonus)credDelta(l.cred||10);
     state.newDocs.push(...l.unlocks.filter(id=>!state.read.includes(id)));
@@ -2622,10 +2883,10 @@ function useHint(deep){
   if(deep){
     if(state.hints<2){toast('Le second niveau exige deux intuitions en réserve.','error','bulb');return}
     state.hints--;const cost=16;
-    state.hints--;inc('hints');credDelta(-cost);Audio2.hint();
+    state.hints--;inc('hints');inc('deepHints');credDelta(-cost);Audio2.hint();/* v4 — succès : intuitions profondes */
     logJournal('hint','','',false,'indice : '+A.label);
     toast(`Intuition profonde : relevez « <b>${esc(A.label)}</b> » — pièce « ${esc(C.docMap[C.chipIndex[next.a].docId].title)} ». (−${cost})`,'info-blue','bulb');
-    save();refresh();return;
+    save();refresh();checkAch();return;
   }
   state.hints--;inc('hints');credDelta(-8);Audio2.hint();logJournal('hint','','',false,nat);
   toast(`Intuition : un indice de ${nat} attend son écho. À vous de le trouver. (−8)`,'info-blue','bulb');
@@ -2808,8 +3069,9 @@ document.addEventListener('click',e=>{
         if(!C.informer||state.informerUsed)break;
         if(state.cred<C.informer.price){toast('Il veut être payé d’abord. Crédibilité insuffisante.','error','warn');break}
         credDelta(-C.informer.price);state.informerUsed=true;
+        inc('informerHits');/* v4 — succès : consultations de l'informateur */
         toast(`« ${esc(C.informer.hint)} » — il disparaît dans la pluie. (−${C.informer.price})`,'info-blue','user');
-        save();renderReader();break;
+        save();renderReader();checkAch();break;
       }
       /* interactions des instruments */
       case 'ld-up':case 'ld-down':{const i=Number(el.dataset.idx),d=gameInput.digits;
@@ -2818,22 +3080,81 @@ document.addEventListener('click',e=>{
         const m=g.items[Number(el.dataset.idx)].m;if(gameInput.order.includes(m))break;
         gameInput.order.push(m);el.classList.add('picked');Audio2.select();
         const line=$('#order-line');if(line)line.textContent=gameInput.order.map(x=>fmtClock(x)).join(' → ');break}
-      case 'gc-toggle':{const key=el.dataset.r+'-'+el.dataset.c;
-        gameInput.grid[key]=!gameInput.grid[key];el.classList.toggle('on');Audio2.click();break}
+      case 'gc-toggle':{const g=C.games&&C.games[ui.game];const key=el.dataset.r+'-'+el.dataset.c;
+        gameInput.grid[key]=!gameInput.grid[key];Audio2.click();
+        /* re-rendre : le compteur de conflits se met à jour en direct */
+        if(g&&g.kind==='grid'){const z=$('#game-zone');if(z)z.innerHTML=gridBodyHTML(g)}
+        break}
       case 'cw-step':{const dir=Number(el.dataset.dir)||1;gameInput.shift=((gameInput.shift+dir)%26+26)%26;
         const t=$('#cw-text');if(t)t.textContent='décalage : '+gameInput.shift;
+        /* décodage en direct : la ligne se lit au fur et à mesure */
+        const pl=$('#cw-plain');
+        if(pl&&C.games&&C.games.cipher){const g=C.games.cipher;
+          const dec=s=>s.replace(/[a-z]/g,ch=>String.fromCharCode((ch.charCodeAt(0)-97-gameInput.shift+26)%26+97));
+          pl.textContent=dec(g.coded);
+          pl.classList.toggle('near',dec(g.coded)===g.plain);
+        }
         const ring=$('#cw-ring');if(ring)ring.style.transform=`rotate(${gameInput.shift*(360/26)}deg)`;Audio2.click();break}
       case 'uv-sweep':{gameInput.swept=Math.min(100,(gameInput.swept||0)+25);
-        const rev=$('#uv-reveal');if(rev)rev.style.opacity=String(gameInput.swept/100);break}
+        const rev=$('#uv-reveal');if(rev){rev.style.opacity=String(gameInput.swept/100);
+          rev.classList.toggle('readable',gameInput.swept>=75)}
+        const bar=$('#uv-bar');if(bar)bar.style.width=gameInput.swept+'%';
+        Audio2.click();break}
       case 'ph-focus':{gameInput.focus=Math.min(100,(gameInput.focus||0)+25);
         const f=$('#ph-focus');if(f)f.style.opacity=String(gameInput.focus/100);
-        const img=$('#ph-img');if(img&&gameInput.focus>=100)img.classList.add('sharp');break}
-      case 'sig-align':{gameInput.sigSeen=true;const n=$('#sig-note');if(n)n.textContent='boucle divergente entourée';break}
-      case 'bal-aim':{gameInput.balAimed=true;const n=$('#bal-note');if(n)n.textContent='angle 41° — incompatible';break}
-      case 'seq-align':{gameInput.seqAligned=true;break}
-      case 'lw-pick':{const okv=el.dataset.ok==='1';el.classList.add(okv?'picked-ok':'picked-ko');
-        if(okv&&!gameInput.words.includes('1'))gameInput.words.push('1');
-        else if(!okv){gameInput.words.push('0');gameInput.words.length=0}/* une erreur vide : à reprendre */break}
+        const img=$('#ph-img');if(img){img.classList.toggle('sharp',gameInput.focus>=100);
+          img.classList.toggle('half',gameInput.focus>=50&&gameInput.focus<100)}
+        Audio2.click();break}
+      /* calque : décaler la signature du bas jusqu'à la superposition */
+      case 'sig-align':{const g=C.games&&C.games.sig;if(!g)break;
+        gameInput.sigOff=(gameInput.sigOff===undefined?g.sigOff:gameInput.sigOff);
+        gameInput.sigOff+=Number(el.dataset.dir)||0;
+        gameInput.sigOff=Math.max(0,Math.min(6,gameInput.sigOff));
+        const z=$('#game-zone');if(z)z.innerHTML=sigBodyHTML(g);
+        Audio2.click();break}
+      /* trajectoire : ajuster l'angle de la règle pour couvrir les 2 impacts */
+      case 'bal-aim':{const g=C.games&&C.games.bal;if(!g)break;
+        if(gameInput.balAng===undefined)gameInput.balAng=g.balStart;
+        gameInput.balAng+=(Number(el.dataset.dir)||0)*5;
+        gameInput.balAng=Math.max(10,Math.min(45,gameInput.balAng));
+        const z=$('#game-zone');if(z)z.innerHTML=balBodyHTML(g);
+        Audio2.click();break}
+      case 'seq-step':{
+        if(!C.games||!C.games.seq)break;
+        const g=C.games.seq;
+        gameInput.seqOff=Math.max(0,Math.min(6,(gameInput.seqOff||0)+Number(el.dataset.dir)));
+        /* re-rendre la zone du jeu avec la nouvelle position */
+        const z=$('#game-zone');
+        if(z){z.innerHTML=seqBodyHTML(g);
+          /* allumer les concordances : côté référence et côté bande */
+          const mset=new Set(seqMatches(g,gameInput.seqOff));
+          z.querySelectorAll('.seq-frag .fc').forEach(sp=>{
+            const j=Number(sp.dataset.j);
+            if(mset.has(j))sp.classList.add('hit');
+          });
+          z.querySelectorAll('.seq-ref .rc').forEach(sp=>{
+            const j=Number(sp.dataset.j)-gameInput.seqOff;
+            if(j>=0&&j<g.frag.length&&mset.has(j))sp.classList.add('hit');
+          });
+        }
+        Audio2.click();break;
+      }
+      case 'lw-pick':{const g=C.games&&C.games.listen;
+        const okv=el.dataset.ok==='1';
+        const wtxt=el.textContent;
+        if(okv&&!gameInput.words.includes(wtxt))gameInput.words.push(wtxt);/* compter les mots DISTINCTS */
+        else if(!okv){gameInput.words.length=0;/* une erreur vide le transcript : à reprendre */
+          Audio2.fail();
+          const note=$('#lis-note');
+          if(note)note.textContent='« …ce mot-là n’est pas sur la bande. » Transcript remis à zéro — réécoutez.';
+          if(g){/* re-rendre : les mots redeviennent non choisis */
+            const z=$('#game-zone');if(z)z.innerHTML=listenBodyHTML(g)}
+          break}
+        /* re-rendre : la sélection visuelle suit l'état */
+        if(g){const z=$('#game-zone');if(z)z.innerHTML=listenBodyHTML(g);
+          const note3=$('#lis-note');
+          if(note3)note3.textContent=gameInput.words.length===2?'les deux mots retenus ✔ — validez la transcription':(gameInput.words.length+' mot retenu — continuez')}
+        Audio2.select();break}
     }
   }catch(err){console.error(err);toast('Un grain de sable dans le mécanisme… action annulée.','error')}
 });
