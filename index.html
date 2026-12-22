@@ -102,6 +102,11 @@ input,select,textarea{font-family:inherit}
 .top-btn .mini-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--uv-fonce);color:#04191c;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 #btn-new{background:linear-gradient(180deg,var(--ambre-vif),#c9821f);color:#1c1206;font-weight:700;border:1px solid #8a5c14;box-shadow:0 2px 0 #6d4a10}
 #btn-new:disabled{opacity:.42;filter:grayscale(.7);cursor:not-allowed}
+#btn-day{color:var(--ambre-pale);border-color:rgba(232,163,61,.45)}
+#btn-day:hover{color:var(--ambre-vif);border-color:var(--ambre)}
+#btn-day[hidden]{display:none}
+/* Petit écran : en mode libre, le badge (redondant avec le bouton calendrier) cède la place */
+@media (max-width:479px){#topbar.free-mode #case-badge{display:none}}
 #streak-pill{display:none;align-items:center;gap:5px;font-size:12px;color:var(--ambre-pale);font-family:var(--font-doc)}
 #streak-pill .ic{color:var(--alerte)}
 
@@ -639,6 +644,7 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
   <button class="top-btn" data-action="open-archive" aria-label="Archives"><span data-ic="archive"></span><span class="tb-txt">Archives</span><span class="mini-badge" id="arch-badge">0</span></button>
   <button class="top-btn" id="btn-sound" data-action="toggle-sound" aria-label="Son"></button>
   <button class="top-btn" data-action="open-help" aria-label="Aide"><span data-ic="question"></span><span class="tb-txt">Aide</span></button>
+  <button class="top-btn" id="btn-day" data-action="resume-daily" hidden aria-label="Revenir au dossier du jour" title="Revenir au dossier du jour"><span data-ic="calendar"></span><span class="tb-txt">Dossier du jour</span></button>
   <button class="top-btn" id="btn-new" data-action="new-case"><span data-ic="dice"></span><span class="tb-txt">Nouvelle enquête</span></button>
 </header>
 
@@ -1392,7 +1398,7 @@ function generateCase(seed,diff,gen){
 
 /* ══════════ ÉTAT ══════════ */
 const store={ok:true,get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){this.ok=false;return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){this.ok=false}}};
-let settings=store.get('minuit_settings',{sound:true,lastMode:'daily'});
+let settings=store.get('minuit_settings',{sound:true,lastMode:'daily',lastDay:''});
 let meta=store.get('minuit_meta',{streak:0,lastDailyWin:'',best:0});
 let archive=store.get('minuit_archive',[]);
 if(!Array.isArray(archive))archive=[];
@@ -1422,7 +1428,7 @@ const mandatReady=()=>C.nMain?mainCount()>=C.nMain:state.solved.includes('l8');
 function eliminatedIds(){const o=new Set();state.solved.forEach(id=>{const l=C.linkMap[id];if(l.elim)C.suspects.forEach((s,j)=>{if(!s.isCulprit&&s[l.elim]!==C.culprit[l.elim])o.add(j)})});return o}
 function chipUsed(id){return state.solved.some(lid=>{const l=C.linkMap[lid];return l.a===id||l.b===id})}
 function rankOf(s){return s>=125?'Maître Limier':s>=105?'Profiler':s>=85?'Inspecteur de première classe':s>=62?'Limier confirmé':s>=40?'Enquêteur tenace':'Recrue prometteuse'}
-function canNewCase(){const f=loadSlot('free');if(f&&f.started&&!f.finished)return{ok:false,reason:'Le dossier libre en cours doit être mené à son terme. On n’abandonne pas une enquête.'};return{ok:true}}
+const freeInProgress=()=>{const f=loadSlot('free');return !!(f&&f.started&&!f.finished)};
 function logJournal(kind,a,b,ok,note){state.journal.push({t:state.elapsed,kind,a:a||'',b:b||'',ok:!!ok,note:note||''});if(state.journal.length>80)state.journal=state.journal.slice(-80)}
 
 /* ══════════ SUCCÈS ══════════ */
@@ -1698,7 +1704,12 @@ function renderHeader(){
   $('#cred-wrap').classList.toggle('low',state.cred<30&&!state.finished&&state.started);
   $('#streak-pill').innerHTML=meta.streak>0?ic('flame',15)+`<span>${meta.streak} j</span>`:'';
   $('#arch-badge').textContent=archive.length;
-  const cn=canNewCase();$('#btn-new').disabled=!cn.ok;$('#btn-new').title=cn.ok?'Nouvelle enquête libre':cn.reason;
+  const fip=freeInProgress(),onFree=state.mode==='free';
+  $('#topbar').classList.toggle('free-mode',onFree);
+  $('#btn-day').hidden=!onFree;
+  $('#btn-new').disabled=onFree&&fip;
+  $('#btn-new').title=fip?(onFree?'Le dossier libre en cours doit être mené à son terme. On n’abandonne pas une enquête.':'Reprendre le dossier libre en cours'):'Nouvelle enquête libre';
+  $('#btn-new .tb-txt').textContent=fip&&!onFree?'Reprendre l’enquête libre':'Nouvelle enquête';
   renderSound();
 }
 function renderActbar(){
@@ -1747,7 +1758,6 @@ function renderReader(){
   const rb=$('#reader-body');
   if(ui.view==='succes'){renderSucces();return}
   if(ui.view==='briefing'){
-    const daily=state.mode==='free'&&store.get('minuit_daily_'+todayStr(),null);
     rb.innerHTML=`<div class="reader-back mobile-only"><button data-action="back-docs">${ic('arrowL',14)}Toutes les pièces</button><span>Note de service</span></div>
     <div class="paper enter-doc paper-scroll"><div class="stain" ${stainStyle('b'+C.seed)}></div><div class="tape-strip"></div>
       <div class="doc-stamp-row"><span class="stamp">Strictement confidentiel</span></div>
@@ -1763,7 +1773,7 @@ function renderReader(){
       <div class="brief-sus">${C.suspects.map((s,j)=>`<button data-action="open-suspect" data-id="${j}"><span class="bs-p">${portraitSVG(s,'b'+j)}</span>${esc(s.prenom)}</button>`).join('')}</div>
       <div class="objective-box">${ic('thread',20)}<span><b>Huit déductions, huit actes.</b> Lisez les pièces, épinglez les indices qui se répondent, reliez-les. Chaque lien descelle la suite. Le mobile établi, le parquet signera votre mandat : un nom, un mobile, trois sceaux.<br><br><b>Aucun retour en arrière.</b> Les erreurs restent. Le dossier, une fois clos, est archivé définitivement.</span></div>
       <button class="btn-paper" data-action="open-doc" data-id="scene">${ic('loupe',16)}Ouvrir la première pièce${ic('arrowR',15)}</button>
-      ${daily?`<br><button class="resume-pill" data-action="resume-daily">${ic('calendar',14)}Reprendre le dossier du jour</button>`:''}
+      ${state.mode==='free'?`<br><button class="resume-pill" data-action="resume-daily">${ic('calendar',14)}Reprendre le dossier du jour</button>`:''}
       </div></div>`;return;
   }
   if(ui.view==='doc'){
@@ -2191,10 +2201,12 @@ function importArchive(file){
   rd.readAsText(file);
 }
 function newCase(){
-  const cn=canNewCase();if(!cn.ok){toast(cn.reason,'error','lock');Audio2.fail();return}
+  // Un dossier libre est déjà en cours : on le reprend, on n'en ouvre pas un autre.
+  if(freeInProgress()){resumeFree();return}
   const seed='LIBRE-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
   adopt(freshState(seed,'free','normal'));FX.setMode(C.loc.climat);Audio2.climate();renderAll();showCover();
 }
+function resumeFree(){const f=loadSlot('free');if(!f){newCase();return}adopt(f);FX.setMode(C.loc.climat);Audio2.climate();renderAll();if(!state.started)showCover();else toast('Dossier libre repris.','info-blue','dice')}
 function resumeDaily(){adopt(loadSlot('daily'));FX.setMode(C.loc.climat);Audio2.climate();renderAll();if(!state.started)showCover();else toast('Dossier du jour repris.','info-blue','calendar')}
 function shareRecord(id){
   const r=id?archive.find(x=>x.id===id):archive.find(x=>x.id===state.recordId);if(!r)return;
@@ -2314,7 +2326,21 @@ if(matchMedia('(max-width:1023px)').addEventListener)matchMedia('(max-width:1023
 
 /* ══════════ HORLOGES ══════════ */
 let beatTick=0;
+/* Minuit est passé : on sauvegarde le dossier en cours et on ouvre le nouveau dossier du jour. */
+function checkDayRollover(){
+  if(!state||settings.lastDay===todayStr())return false;
+  const freeKept=state.mode==='free'&&state.started&&!state.finished;
+  save();if(ui.modal)closeModal();
+  settings.lastDay=todayStr();
+  adopt(loadSlot('daily'));FX.setMode(C.loc.climat);Audio2.climate();renderAll();
+  if(!state.started)showCover();
+  toast('Minuit vient de sonner : le nouveau dossier du jour est ouvert.'+(freeKept?' Votre dossier libre en cours est conservé — le dé vous y ramène.':''),'info-blue','calendar');
+  return true;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDayRollover()});
+addEventListener('pageshow',e=>{if(e.persisted)checkDayRollover()});
 setInterval(()=>{
+  if(checkDayRollover())return;
   if(!state)return;
   if(state.started&&!state.finished&&!document.hidden){
     state.elapsed++;const t=$('#chrono-txt');if(t)t.textContent=fmtElapsed(state.elapsed);
@@ -2334,7 +2360,10 @@ function showFatal(err){
   document.body.appendChild(d);
 }
 try{
-  const mode=settings.lastMode==='free'&&loadSlot('free')?'free':'daily';
+  // Jour nouveau : on ouvre le dossier du jour. Même jour : on reprend le dernier mode utilisé.
+  const newDay=settings.lastDay!==todayStr();
+  const mode=!newDay&&settings.lastMode==='free'&&loadSlot('free')?'free':'daily';
+  settings.lastDay=todayStr();
   adopt(loadSlot(mode));FX.init();FX.setMode(C.loc.climat);renderAll();
   if(!settings.name)askName(false);
   else if(!state.started)showCover();
