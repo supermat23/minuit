@@ -624,6 +624,97 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
 .ach-p,.ach-bar{display:block;height:5px;border-radius:3px;background:#05090c;overflow:hidden;margin:6px 0 3px}
 .ach-bar{height:7px;margin:0 0 12px}.ach-p i,.ach-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--uv-fonce),var(--uv))}
 .ach-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 12px;border-radius:8px;border:1px solid rgba(246,189,96,.45);background:linear-gradient(165deg,var(--slate2),var(--slate));cursor:pointer;color:inherit;font:inherit}.ach-card>div{flex:1;min-width:0}.ach-card b{display:block;font-family:var(--font-titre);font-size:13px}.ach-go{font-size:24px;color:#f6bd60}
+/* ══════════ v4 : mini-jeux, roulement, informateur, objectifs ══════════ */
+.btn-game{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 4px;padding:13px 15px;border-radius:6px;
+  background:linear-gradient(120deg,rgba(79,208,216,.16),rgba(79,208,216,.05));border:1.5px dashed rgba(79,208,216,.6);
+  color:var(--uv-pale);font-family:var(--font-doc);font-size:13px;transition:.15s;text-align:left}
+.btn-game:hover{background:rgba(79,208,216,.22);border-style:solid}
+.btn-game .ic{color:var(--uv)}
+.btn-game span{display:block;font-size:10.5px;color:var(--creme-faible);margin-top:2px}
+.game-done{display:flex;gap:8px;align-items:center;margin:12px 0 2px;font-size:11.5px;color:var(--toxic-fonce)}
+.g-intro{font-size:12.5px;color:var(--creme-doux);margin:6px 0 14px}
+.g-hint{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--ambre-pale);margin:14px 0 0;padding:10px 12px;
+  background:rgba(232,163,61,.08);border-radius:5px;border:1px solid rgba(232,163,61,.25)}
+.game-zone{padding:4px 0;min-height:90px}
+.game-zone.error{animation:shake .4s}
+.uv-doc{position:relative;min-height:120px;border:1px solid var(--slate3);border-radius:5px;background:#101820;overflow:hidden;padding:16px}
+.uv-reveal{opacity:0;transition:opacity .6s;font-family:var(--font-doc);font-size:12px;color:var(--uv-pale);line-height:1.7;max-width:92%}
+.uv-btn{margin-top:10px}
+.uv-progress{height:5px;background:var(--slate3);border-radius:3px;margin-top:10px;overflow:hidden}
+.uv-progress i{display:block;height:100%;background:var(--uv);transition:width .3s}
+.cipher-wheel{display:flex;flex-direction:column;gap:12px;align-items:center}
+.cw-ring{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:320px;transition:transform .3s}
+.cw-ring span{width:26px;height:26px;display:grid;place-items:center;font-family:var(--font-doc);font-size:11px;
+  background:var(--slate2);border:1px solid var(--slate3);border-radius:50%;color:var(--creme-doux)}
+.cw-ctl{display:flex;gap:12px;align-items:center;font-family:var(--font-doc);font-size:13px;color:var(--ambre-pale)}
+.cw-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--slate3);background:var(--slate2);color:var(--uv);font-size:16px}
+.lock-dials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ld-dial{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ld-dial button{width:40px;height:32px;background:var(--slate2);border:1px solid var(--slate3);border-radius:4px;color:var(--uv);font-weight:700;font-size:15px}
+.ld-digit{width:40px;height:52px;display:grid;place-items:center;font-family:var(--font-doc);font-size:22px;color:var(--ambre-pale);
+  background:linear-gradient(180deg,var(--slate3),var(--slate2));border-radius:4px;border:1px solid #000}
+.order-strip{display:flex;flex-wrap:wrap;gap:6px}
+.ord-chip{padding:8px 10px;border-radius:4px;background:var(--slate2);border:1px solid var(--slate3);color:var(--creme-doux);font-size:11.5px;font-family:var(--font-doc)}
+.ord-chip.picked{border-color:var(--toxic);color:var(--toxic);order:99}
+.order-line{margin-top:12px;font-family:var(--font-doc);font-size:12px;color:var(--ambre-pale);text-align:center;min-height:18px}
+.seq-bands{display:flex;flex-direction:column;gap:8px}
+.seq-band{display:flex;gap:3px;flex-wrap:wrap;padding:8px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
+.seq-band b{width:100%;font-size:10px;color:var(--creme-faible);margin-bottom:4px;letter-spacing:.06em}
+.seq-band span{width:20px;height:20px;display:grid;place-items:center;font-family:var(--font-doc);font-size:10px;color:var(--uv-pale);background:#0d141b;border-radius:3px}
+.sig-stack svg{width:100%;max-height:120px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
+.sig-note,.bal-note{margin-top:8px;font-family:var(--font-doc);font-size:11.5px;color:var(--creme-faible);text-align:center}
+.bal-scene svg{width:100%;max-height:110px;background:var(--slate2);border-radius:4px;border:1px solid var(--slate3)}
+.listen-box{display:flex;flex-direction:column;gap:12px}
+.listen-wave{display:flex;gap:2px;align-items:center;justify-content:center;height:40px;padding:8px;background:#0d141b;border-radius:4px;border:1px solid var(--slate3)}
+.listen-wave i{width:3px;background:var(--uv);opacity:.7;border-radius:2px}
+.listen-words{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lw{padding:7px 12px;border-radius:4px;background:var(--slate2);border:1px solid var(--slate3);color:var(--creme-doux);font-family:var(--font-doc);font-size:12.5px}
+.lw.picked-ok{border-color:var(--toxic);color:var(--toxic)}
+.lw.picked-ko{border-color:var(--sang);color:var(--sang-vif)}
+.photo-blur{position:relative;min-height:90px;border-radius:4px;overflow:hidden;border:1px solid var(--slate3);display:flex;flex-direction:column;gap:8px;padding:10px}
+.ph-img{font-family:var(--font-doc);font-size:12px;color:var(--creme-doux);filter:blur(4px);transition:filter .5s;padding:12px;background:var(--slate2)}
+.ph-img.sharp{filter:blur(0)}
+.ph-focus{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;border:2px solid var(--uv);opacity:.4;pointer-events:none}
+.grid-table table{border-collapse:collapse;margin:0 auto}
+.grid-table th{font-family:var(--font-doc);font-size:10.5px;color:var(--creme-faible);padding:6px}
+.grid-table td{padding:3px}
+.gc{width:34px;height:34px;border-radius:4px;background:var(--slate2);border:1.5px solid var(--slate3);transition:.15s}
+.gc.on{background:var(--toxic-fonce);border-color:var(--toxic);box-shadow:0 0 8px rgba(143,201,79,.4)}
+.rota-box{display:flex;gap:10px;align-items:flex-start;background:rgba(79,208,216,.07);border:1px solid rgba(79,208,216,.3);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8}
+.rota-box .ic{color:var(--uv);flex:none;margin-top:3px}
+.rota-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:rgba(79,208,216,.14);border:1px solid rgba(79,208,216,.35);color:var(--uv-pale);font-size:11px}
+.informer-box{display:flex;gap:10px;align-items:center;background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.4);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;flex-wrap:wrap}
+.informer-box .ic{color:var(--ambre);flex:none}
+.obj-box{display:flex;gap:10px;align-items:flex-start;background:rgba(194,50,58,.08);border:1px solid rgba(194,50,58,.35);border-radius:5px;padding:11px 13px;margin:12px 0;font-size:12px;line-height:1.8}
+.obj-box .ic{color:var(--sang);flex:none;margin-top:3px}
+.obj-pill{display:inline-block;padding:2px 9px;margin:2px 3px 0 0;border-radius:10px;background:rgba(194,50,58,.12);border:1px solid rgba(194,50,58,.4);color:#e8b7bb;font-size:11px}
+/* ══════════ v4 : vue comparaison, mandat enrichi, fil enrichi ══════════ */
+.tray-btn{display:grid;place-items:center;width:38px;min-height:46px;border-radius:9px;border:1px dashed rgba(79,208,216,.5);color:var(--uv);background:rgba(79,208,216,.08)}
+.tray-btn:hover{background:rgba(79,208,216,.16)}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:46vh;overflow:auto;padding-right:4px}
+.cmp-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:9px 10px;border-radius:5px;background:var(--slate2);border:1px solid var(--slate3);text-align:left;transition:.12s}
+.cmp-card:hover{border-color:var(--uv)}
+.cmp-card.sel{border-color:var(--toxic);background:rgba(143,201,79,.12)}
+.cmp-card.used{opacity:.55}
+.cmp-card .ev-no{font-family:var(--font-doc);font-size:9.5px;color:var(--creme-faible)}
+.cmp-card .ev-label{font-size:11.5px;color:var(--creme)}
+.cmp-card .ev-src{font-size:9.5px;color:var(--creme-faible)}
+.mandat-steps{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px 12px;background:var(--slate2);border-radius:5px;border:1px solid var(--slate3)}
+.ms-step{font-size:11.5px;color:var(--creme-doux)}
+.mandat-note{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--ambre-pale);margin-top:6px}
+.news-debrief{margin:14px 0 4px;padding:11px 13px;background:rgba(232,163,61,.07);border:1px solid rgba(232,163,61,.3);border-radius:5px}
+.news-debrief b{font-family:var(--font-doc);letter-spacing:.05em;color:var(--ambre-pale);display:block;margin-bottom:6px}
+.news-debrief p{font-size:11.5px;color:var(--creme-doux);margin:4px 0}
+/* badges variantes du fil */
+.hint-deep{display:inline-flex;align-items:center;gap:5px;padding:0 10px;min-height:32px;border-radius:16px;background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.45);color:var(--ambre-pale);font-size:11px}
+.hint-deep:hover{background:rgba(232,163,61,.2)}
+.hint-deep .ic{color:var(--ambre)}
+#btn-hint-deep[hidden]{display:none}
+.lb{display:inline-block;padding:1px 7px;margin-left:6px;border-radius:8px;font-size:9.5px;letter-spacing:.03em;font-family:var(--font-doc);vertical-align:middle}
+.v-ternary{background:rgba(79,208,216,.14);border:1px solid rgba(79,208,216,.4);color:var(--uv-pale)}
+.v-frag{background:rgba(143,201,79,.12);border:1px solid rgba(143,201,79,.4);color:#b7d98f}
+.v-chain{background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.4);color:var(--ambre-pale)}
+.v-rev{background:rgba(194,50,58,.12);border:1px solid rgba(194,50,58,.4);color:#e8b7bb}
 </style>
 </head>
 <body>
@@ -654,6 +745,7 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
   <span id="objective"></span>
   <span id="chrono"></span>
   <button id="btn-hint" data-action="hint"><span data-ic="bulb"></span><span class="hint-word">Intuition&nbsp;</span><span id="hint-txt">×3</span></button>
+  <button id="btn-hint-deep" class="hint-deep" data-action="hint-deep" hidden title="Intuition profonde : désigne l’indice précis (−16)"><span data-ic="pin"></span><span class="hint-word">Précise&nbsp;</span><span class="hb-txt">×1</span></button>
 </div>
 
 <main id="app" data-tab="docs" data-reading="0">
@@ -686,6 +778,8 @@ kbd{font-family:var(--font-doc);background:rgba(0,0,0,.45);border:1px solid rgba
   <button class="tray-slot" id="slot-0" data-action="tray-slot" data-idx="0"></button>
   <div id="tray-mid"><div id="tray-thread"></div><span id="tray-plus" data-ic="plus"></span></div>
   <button class="tray-slot" id="slot-1" data-action="tray-slot" data-idx="1"></button>
+  <button class="tray-slot" id="slot-2" data-action="tray-slot" data-idx="2" hidden></button>
+  <button id="btn-compare" class="tray-btn" data-action="show-compare" title="Vue de comparaison" aria-label="Vue de comparaison" hidden></button>
   <button id="btn-link" data-action="attempt-link" disabled><span data-ic="thread"></span><span class="bl-long">Établir le lien</span><span class="bl-short">Lier</span></button>
   <button id="btn-tray-clear" data-action="tray-clear" aria-label="Vider la sélection"><span data-ic="x"></span></button>
 </div>
@@ -1257,9 +1351,172 @@ function compose3(X){
     st=staged?'La scène avait été maquillée : la main désignée par les stries n’était pas la sienne.':'',ax=chosen.map(a=>AXD[a].sum(k)).join(' ; ');
     return win?[`Minuit sonnait ${loc.de} lorsque ${k.nom}, ${k.metier}, ${methode}.`,`Le mobile : ${c.motif.long}. ${cap(vic.court)} avait fixé un rendez-vous à ${rdv} pour tout révéler. Quelqu’un s’est chargé de faire taire cette vérité.`,`${chosen.length} fils ont mené jusqu’à ${k.prenom} : ${ax}. Autant d’échos, un seul nom parmi les ${nS}.`,`Le dossier ${cold.de}, classé en ${cold.annee+3}, portait la même signature : ${cold.sig}. Un détail jamais publié. L’auteur y avait accès.`,crime.preuve(c),al+(st?' '+st:'')]
     :[`L’aube s’est levée sur une cellule vide. ${k.nom}, ${k.metier}, ${methode}.`,`Le mobile : ${c.motif.long}. Le rendez-vous de ${rdv} n’était pas un piège pour le coupable — c’en était un pour la victime.`,`Il fallait suivre ${chosen.length} fils : ${ax}. Autant d’échos qui ne désignaient que ${k.prenom}.`,`Le dossier ${cold.de} portait la même signature : ${cold.sig}. Jamais publié.`,crime.preuve(c),(st?st+' ':'')+'Le dossier reste ouvert sur le bureau. Le coupable, lui, a pris le premier train.']};
-  return {...c,docs:all,links,chipIndex,pairMap,linkMap,docMap,decoyMap,liar,motiveOptions:R.shuffle(motives.concat(decoy?[decoy]:[])),methode,preuve:crime.preuve(c),headline:crime.headline(c),status:crime.status(c),
-    axisInfo:chosen.map(a=>({ax:a,link:axM.find(m=>m.key===a).id,txt:AXD[a].txt,ic:AXD[a].ic,unk:AXD[a].unk,sum:AXD[a].sum})),steps:chain.map(m=>({id:m.id,name:m.name,obj:m.obj})),nMain:N,nAct:8,staged,alibiMode:mode,art};
+  /* ═══════ GREFFON v4 — Directeur de nuit : décore l'affaire générée avec un
+     sous-ensemble de mécaniques (roulement anti-répétition). Tout est injecté
+     avant le retour : le reste du moteur consomme les structures habituelles. ═══════ */
+  const rota=rotaPick(seed,c.diff);c.rota=rota;
+  const hasm=m=>rota.includes(m);
+  const games={},newLinks=[];
+  const chip2=(id,label,cat)=>({id,label,cat});
+  const RD=makeRng(seed+'|v4');
+  /* — A. Mini-jeux (axe A) : attachés à une pièce, produisent un indice normal — */
+  if(hasm('uv')){
+    const doc0=base[0]||docs[0];
+    doc0.body+=`<p class="lab"><b>Lampe UV :</b> un passage du procès-verbal semble délavé. Repassez la lampe sur la pièce.</p>`;
+    games.uv={act:1,kind:'uv',docId:doc0.id,title:'Lampe UV — encre effacée',intro:'Passez le faisceau : la phrase délavée revient.',
+      reveal:`Le PV mentionne, effacé : « deuxième passage constaté à ${fmtClock(rmin+15)} — quelqu’un est revenu ».`,
+      chip:chip2('v_uv_'+doc0.id,'Retour sur scène à '+fmtClock(rmin+15),'temps')};
+    newLinks.push({id:'gx_uv',a:'v_uv_'+doc0.id,b:'c_presence',main:false,order:60,bonus:true,cred:5,
+      title:'Le second passage',text:`Le PV effacé le confirme : quelqu’un est revenu à ${fmtClock(rmin+15)}. La main courante, elle, ne dit rien : le retour s’est fait sans badge visible.`,
+      unlocks:[]});
+  }
+  if(hasm('cipher')){
+    const target=docMap2(all,'comptes');
+    if(target){
+      const shift=1+RD.i(12);
+      const enc=s=>s.replace(/[a-z]/g,ch=>String.fromCharCode((ch.charCodeAt(0)-97+shift)%26+97)).replace(/[éèê]/g,'e').replace(/[àâ]/g,'a');
+      target.body+=`<p class="lab"><b>Note chiffrée :</b> une ligne du carnet est codée — « ${enc('le rendezvous a eu lieu')} ». Déchiffrez-la (roue à décalage).</p>`;
+      games.cipher={act:8,kind:'cipher',docId:target.id,title:'Roue à décalage',intro:'Faites tourner l’anneau : la ligne codée parle.',
+        shift,plain:'le rendezvous a eu lieu',chip:chip2('v_cip','Message décodé : le rendez-vous a eu lieu','mobile')};
+    }
+  }
+  if(hasm('lock')){
+    const code=String(1000+RD.i(9000));
+    all.push({id:'v_lockdoc',act:3,title:'Chemise scellée — section documents',icon:'archive',stamp:'SCELLÉ',bonus:true,
+      body:`<p>Une chemise fermée par trois rouleaux à combinaison. Le règlement du bureau note : « les combinaisons internes reprennent un numéro du dossier, à quatre chiffres. »</p><p class="doc-meta">Numéro du dossier : <b>${c.no.replace(/\D/g,'')}</b>. Date de consigne inscrite au dos : <b>${code}</b>.</p>`,
+      chips:[]});
+    chain[Math.max(0,N-3)].unlocks.push('v_lockdoc');
+    games.lock={act:3,kind:'lock',docId:'v_lockdoc',title:'Cadenas à combinaison',intro:'Composez le numéro à quatre chiffres.',
+      code,chip:chip2('v_lock','Chemise ouverte : contrats sous scellés','acces')};
+    newLinks.push({id:'gx_lock',a:'v_lock',b:'c_acces',main:false,order:62,bonus:true,cred:5,
+      title:'Le contenu des scellés',text:`Les contrats sous scellés portent la même écriture que le carnet des comptes : le mobile est documenté.`,
+      unlocks:[]});
+  }
+  if(hasm('order')){
+    const items=[{t:'Appel sortant — 21h12',m:1272},{t:'Dernier badge victime',m:rmin-22},{t:'Silence du standard',m:rmin-10},
+      {t:'Fenêtre de décès',m:rmin},{t:'Découverte du corps',m:rmin+120},{t:'Périmètre posé',m:rmin+170}];
+    games.order={act:4,kind:'order',docId:'registre',title:'Frise de la nuit',
+      intro:'Reconstituez la nuit dans l’ordre : six instants à remettre en place.',items,
+      chip:chip2('v_ord','Chronologie de la nuit établie','temps')};
+    const rg=docMap2(all,'registre');if(rg)rg.body+=`<p class="lab"><b>Chronologie :</b> six instants de la nuit à remettre en ordre (frise).</p>`;
+  }
+  if(hasm('seq')){
+    const lb=docMap2(all,'labo')||docMap2(all,'biomeca')||all.find(d=>d.forensic);
+    if(lb){
+      games.seq={act:lb.act,kind:'seq',docId:lb.id,title:'Alignement de séquences',
+        intro:'Alignez deux profils STR : la bande concordante désigne le tiers.',
+        chip:chip2('v_seq','Profil STR concordant isolé','bio')};
+      lb.body+=`<p class="lab"><b>Séquences :</b> deux profils STR à aligner sur huit marqueurs.</p>`;
+    }
+  }
+  if(hasm('sig')){
+    const cd=docMap2(all,'coldcase');
+    if(cd){
+      games.sig={act:cd.act,kind:'sig',docId:cd.id,title:'Calque de signatures',
+        intro:'Superposez les deux signatures : une divergence les sépare.',
+        chip:chip2('v_sig','Divergence de boucle relevée','signature')};
+      cd.body+=`<p class="lab"><b>Calque :</b> superposez la signature du dossier ancien et celle de la scène.</p>`;
+    }
+  }
+  if(hasm('bal')){
+    const sc=docMap2(all,'scene');
+    if(sc){
+      games.bal={act:sc.act,kind:'bal',docId:sc.id,title:'Trajectoire',
+        intro:'Tendez la trajectoire entre les deux impacts : l’angle exclut un profil.',
+        chip:chip2('v_bal','Angle incompatible avec le plus grand suspect','profil')};
+    }
+  }
+  if(hasm('listen')){
+    const au=docMap2(all,'int0');
+    if(au){
+      games.listen={act:au.act,kind:'listen',docId:au.id,title:'Écoute',
+        intro:'Le message défile — choisissez les mots exacts du transcript.',
+        chip:chip2('v_lis','Transcription exacte consignée','temoin')};
+    }
+  }
+  if(hasm('photo')){
+    const gl=docMap2(all,'geoloc');
+    if(gl){
+      games.photo={act:gl.act,kind:'photo',docId:gl.id,title:'Mise au point',
+        intro:'Réglez la mise au point : un détail apparaît dans le flou.',
+        chip:chip2('v_pho','Badge au revers d’une veste (photo)','acces')};
+    }
+  }
+  if(hasm('grid')){
+    const gl2=docMap2(all,'geoloc');
+    if(gl2){
+      games.grid={act:gl2.act,kind:'grid',docId:gl2.id,title:'Grille de recoupement',
+        intro:'Trois inconnues : qui, depuis où, à quelle plage. Cochez pour tout faire concorder.',
+        chip:chip2('v_grd','Recoupement opérateur complet','acces')};
+    }
+  }
+  /* — B. Variantes de liens (axe B) — */
+  if(hasm('ternary')){
+    const t=links.find(l=>l.mandat);
+    if(t){t.ternary=true;t.c3='c_acces';t.text+=' Trois conditions, un seul nom.'}
+  }
+  if(hasm('contra')){
+    const liarDoc=bonusDocs.find(d=>d.id==='reaud_l')||aud[0];
+    if(liarDoc){
+      liarDoc.chips.push(chip2('v_contro_'+liarDoc.id,'Déposition à réentendre','temoin'));
+      newLinks.push({id:'gx_contro',a:'v_contro_'+liarDoc.id,b:'c_reaudit',main:false,order:64,bonus:true,cred:6,
+        title:'Ce que dit contre ce qui est',text:`La réaudition contredit la première déposition : l’emploi du temps annoncé ne tient plus devant les relevés. Un mensonge de plus à expliquer.`,
+        unlocks:[]});
+    }
+  }
+  if(hasm('frag')){
+    const cible=links.find(l=>l.main&&!l.mandat&&l.a!=='c_cold');
+    if(cible){
+      const docA=all.find(d=>d.chips.some(ch=>ch.id===cible.a)),docB=all.find(d=>d.chips.some(ch=>ch.id===cible.b));
+      const orig=docA&&docA.chips.find(ch=>ch.id===cible.a);
+      if(docA&&docB&&orig&&orig.label.length>10){
+        cible.frag=true;
+        const mid=Math.ceil(orig.label.length/2);
+        docA.chips.push(chip2('v_fr1_'+cible.id,orig.label.slice(0,mid)+'… (moitié A)','trace'));
+        docB.chips.push(chip2('v_fr2_'+cible.id,'…'+orig.label.slice(mid)+' (moitié B)','trace'));
+        newLinks.push({id:'gx_frag_'+cible.id,a:'v_fr1_'+cible.id,b:'v_fr2_'+cible.id,main:false,order:70,bonus:true,cred:4,
+          title:'Indice reconstitué',text:`Deux morceaux, une seule mention : « ${orig.label} ». L’indice fragmenté retrouve son entier.`,
+          unlocks:[]});
+      }
+    }
+  }
+  if(hasm('chain')){
+    links.filter(l=>l.main&&!l.mandat).slice(0,1).forEach(cl=>{cl.chain=true});
+  }
+  if(hasm('reverse')){
+    links.filter(l=>l.main&&!l.mandat).slice(-2).forEach(cl=>{
+      newLinks.push({id:'gx_rev_'+cl.id,a:cl.a,b:cl.b,main:false,order:75,bonus:true,cred:5,reverseOf:cl.id,req:cl.id,
+        title:'Contre-épreuve — '+cl.title,text:`L’affirmation suivante est faite : « ${cl.text.slice(0,80)}… ». Quel indice la fonde ? Vous venez de le produire.`,
+        unlocks:[]});
+    });
+  }
+  /* — Caviardage (E4) — */
+  if(hasm('caviar')){
+    const late=all.filter(d=>d.act>=6&&!d.bonus);
+    if(late.length){const target=late[RD.i(late.length)];target.caviar={phrase:'████████████',hint:'un occupant du site, non identifié'}}
+  }
+  /* — D. Événements / informateur / objectifs secondaires — */
+  if(hasm('evt'))c.events=[{title:'Le standard sonne',text:'Le labo est débordé : les résultats d’analyse seront plus lents. La nuit suit son cours.',choice:'Noter et continuer'}];
+  if(hasm('informer'))c.informer={name:'Soso Leama',hint:'Cherchez du côté des véhicules : ils disent plus que les alibis.',price:8};
+  c.objectives=R_sample(RD,[{id:'obj_nohint',txt:'Terminer sans aucune intuition'},{id:'obj_bonus',txt:'Trouver toutes les pièces bonus'},{id:'obj_nodecoy',txt:'Éviter toutes les fausses pistes'},{id:'obj_cred',txt:'Finir au-dessus de 90 de crédibilité'},{id:'obj_fast',txt:'Boucler en moins de 40 minutes'}],3);
+  /* — E. Grille d’enquête manuelle (éliminations visibles) — */
+  const enqGrid=hasm('enqgrid')?{rows:AXK.filter(a=>a!=='fenetre'&&a!=='arrivee').slice(0,6)}:null;
+  /* — Injection effective — */
+  Object.keys(games).forEach(k=>{const g=games[k];const d=all.find(x=>x.id===g.docId);
+    if(d&&!d.chips.some(ch=>ch.id===g.chip.id)){d.gameButton=k;d.chips.push(g.chip)}});
+  const links2=links.concat(newLinks);
+  newLinks.forEach(l=>{pairMap[[l.a,l.b].sort().join('|')]=l.id;linkMap[l.id]=l});
+  /* renumérotation des indices : les chips ajoutées par le greffon entrent dans l'index */
+  const chipIndex2={};let evn2=0;
+  all.forEach(d=>(d.chips||[]).forEach(ch=>{evn2++;ch.no='E-'+pad2(evn2);chipIndex2[ch.id]={chip:ch,docId:d.id}}));
+  const docMap2b={};all.forEach(d=>docMap2b[d.id]=d);
+  return {...c,docs:all,links:links2,chipIndex:chipIndex2,pairMap,linkMap,docMap:docMap2b,decoyMap,liar,motiveOptions:R.shuffle(motives.concat(decoy?[decoy]:[])),methode,preuve:crime.preuve(c),headline:crime.headline(c),status:crime.status(c),
+    axisInfo:chosen.map(a=>({ax:a,link:axM.find(m=>m.key===a).id,txt:AXD[a].txt,ic:AXD[a].ic,unk:AXD[a].unk,sum:AXD[a].sum})),steps:chain.map(m=>({id:m.id,name:m.name,obj:m.obj})),nMain:N,nAct:8,staged,alibiMode:mode,art,
+    games,enqGrid,rota};
 }
+/* helpers du greffon (hors compose3) */
+function docMap2(docs,id){return (docs||[]).find(d=>d.id===id)}
+function R_sample(RD,arr,k){const c=arr.slice();const out=[];while(out.length<k&&c.length)out.push(c.splice(RD.i(c.length),1)[0]);return out}
 function generateCase(seed,diff,gen){
   const G=(gen||1)>=2,G3=(gen||1)>=3;
   const R=makeRng(seed+'|'+diff),D=DIFFS[diff]||DIFFS.normal;
@@ -1405,6 +1662,65 @@ if(!Array.isArray(archive))archive=[];
 let prog=store.get('minuit_ach',null);if(!prog||typeof prog!=='object')prog={};if(!prog.u||typeof prog.u!=='object')prog.u={};if(!prog.s||typeof prog.s!=='object')prog.s={};
 let state=null,C=null;
 let ui={view:'briefing',reading:false,docId:null,tab:'docs',accused:null,motive:null,modal:null,freshDed:null,dedLink:null,archFilter:'all',archSort:'recent',archQuery:'',archId:null,catFilter:null,achF:'all'};
+
+/* ══════════ DIRECTEUR DE NUIT — roulement des mécaniques (v4) ══════════ */
+/* Chaque affaire tire un sous-ensemble des mécaniques, avec mémoire anti-répétition :
+   ce qui a été joué à l'affaire précédente ne revient pas tout de suite. Le reste du
+   moteur (génération d'affaires, liens, éliminations, mandat) demeure intact. */
+const ROTA={/* mécaniques v4 disponibles; w = poids, cool = nombre d'affaires de repos */
+  uv:      {w:26,cool:0,minDiff:null,desc:'Encre sympathique sous lampe UV'},
+  cipher:  {w:16,cool:1,minDiff:null,desc:'Message codé à déchiffrer'},
+  lock:    {w:16,cool:0,minDiff:null,desc:'Dossier scellé à combinaison'},
+  order:   {w:22,cool:1,minDiff:null,desc:'Frise de la nuit à reconstituer'},
+  seq:     {w:18,cool:1,minDiff:null,desc:'Alignement de séquences (biologie)'},
+  grid:    {w:14,cool:1,minDiff:'difficile',desc:'Grille de recoupement logique'},
+  sig:     {w:14,cool:1,minDiff:null,desc:'Comparaison de signatures'},
+  bal:     {w:10,cool:1,minDiff:null,desc:'Trajectoire balistique'},
+  listen:  {w:10,cool:2,minDiff:null,desc:'Écoute à transcrire'},
+  photo:   {w:14,cool:1,minDiff:null,desc:'Photographie floue à scrutcher'},
+  ternary: {w:20,cool:0,minDiff:null,desc:'Lien à trois indices'},
+  contra:  {w:22,cool:0,minDiff:null,desc:'Liens de contradiction'},
+  frag:    {w:24,cool:0,minDiff:null,desc:'Indices fragmentés'},
+  chain:   {w:12,cool:1,minDiff:null,desc:'Chaîne causale à ordonner'},
+  enqgrid: {w:20,cool:1,minDiff:null,desc:'Grille d’enquête (éliminations)'},
+  reverse: {w:18,cool:1,minDiff:null,desc:'Contrôle inversé'},
+  attest:  {w:18,cool:1,minDiff:null,desc:'Attester ou écarter un indice douteux'},
+  caviar:  {w:20,cool:1,minDiff:null,desc:'Passages caviardés'},
+  evt:     {w:18,cool:1,minDiff:null,desc:'Événements de nuit'},
+  informer:{w:14,cool:2,minDiff:null,desc:'L’informateur du quartier'},
+  motives2:{w:0, cool:99,minDiff:null,desc:'(réserve)'},
+};
+const ROTA_KEYS=Object.keys(ROTA).filter(k=>ROTA[k].w>0);
+let rotaMem=store.get('minuit_rota',{});/* {last:{mech:true}, ago:{mech:n}} */
+function rotaPick(seed,diff){
+  const ORDER=['facile','normal','difficile','cauchemar'],di=ORDER.indexOf(diff);
+  rotaMem.last=rotaMem.last||{};rotaMem.ago=rotaMem.ago||{};
+  const R=makeRng(seed+'|rota'),pool=[];
+  ROTA_KEYS.forEach(k=>{const m=ROTA[k];
+    if(m.minDiff&&di<ORDER.indexOf(m.minDiff))return;
+    if(rotaMem.last[k])return;                     /* pas deux fois de suite */
+    if(rotaMem.ago[k]>0){rotaMem.ago[k]--;}        /* repos en cours : exclu ce coup */
+    for(let i=0;i<m.w;i++)pool.push(k);
+  });
+  const want=2+R.i(3);/* 2 à 4 mécaniques majeures par affaire */
+  const pick=[];
+  while(pick.length<want&&pool.length){
+    const k=pool[R.i(pool.length)];if(pick.includes(k))continue;
+    pick.push(k);
+    for(let i=pool.length-1;i>=0;i--)if(pool[i]===k)pool.splice(i,1);
+  }
+  return pick;
+}
+function rotaCommit(pick){
+  rotaMem.last={};rotaMem.ago=rotaMem.ago||{};
+  ROTA_KEYS.forEach(k=>{rotaMem.last[k]=pick.includes(k);const c=ROTA[k].cool;
+    if(pick.includes(k))rotaMem.ago[k]=c+1;else if(rotaMem.ago[k]>0)rotaMem.ago[k]-=1});
+  store.set('minuit_rota',rotaMem);
+}
+/* Le jeu conserve une vision claire de ce qui fait cette nuit-ci : exposée dans le briefing. */
+function rotaActive(){return (C&&C.rota)||[]}
+function rotaHas(m){return rotaActive().includes(m)}
+
 const dailySeed=()=>'MINUIT-'+todayStr();
 function freshState(seed,mode,diff){return{seed,mode,diff,started:false,read:[],solved:[],selection:[],cred:100,hints:DIFFS[diff].hints,seals:3,fails:0,failStreak:0,wrong:[],cleared:[],finished:null,score:0,elapsed:0,newDocs:[],journal:[],notes:'',created:todayStr(),recordId:null,gen:3}}
 const slotKey=st=>st.mode==='daily'?'minuit_daily_'+st.created:'minuit_free';
@@ -1415,9 +1731,10 @@ function loadSlot(mode){
 }
 function adopt(st){
   state=st;C=generateCase(state.seed,state.diff,state.gen||1);
+  rotaCommit(C.rota||[]);
   ['read','solved','selection','wrong','cleared','newDocs','journal'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
   state.solved=state.solved.filter(id=>C.linkMap[id]);
-  state.selection=state.selection.filter(id=>C.chipIndex[id]).slice(0,2);
+  state.selection=state.selection.filter(id=>C.chipIndex[id]).slice(0,3);
   if(typeof state.notes!=='string')state.notes='';
   ui.view='briefing';ui.reading=false;ui.docId=null;ui.accused=null;ui.motive=null;ui.freshDed=null;ui.dedLink=null;ui.tab='docs';
   settings.lastMode=state.mode;save();
@@ -1725,6 +2042,8 @@ function renderActbar(){
   $('#chrono').innerHTML=ic('clock',13)+`<span id="chrono-txt">${fmtElapsed(state.elapsed)}</span>`;
   $('#hint-txt').textContent='×'+state.hints;
   $('#btn-hint').disabled=state.hints<=0||!!state.finished||!state.started;
+  const dh=$('#btn-hint-deep');
+  if(dh){dh.hidden=state.hints<2||!!state.finished||!state.started;const hb=dh.querySelector('.hb-txt');if(hb)hb.textContent='×'+Math.max(0,Math.floor(state.hints/2))}
 }
 function renderDocs(){
   const un=unlockedDocs(),elim=eliminatedIds();
@@ -1751,6 +2070,19 @@ function renderDocs(){
   $('#docs-count').textContent=un.size+'/'+C.docs.length;
 }
 function stainStyle(id){const h=xmur3(id)();const s=60+(h>>8)%70;return `style="left:${8+h%70}%;top:${10+(h>>4)%60}%;width:${s}px;height:${s}px"`}
+/* Panneau « roulement » : les mécaniques tirées cette nuit, en mots simples */
+function rotaHTML(){
+  const ROTA_FR={
+    uv:'Lampe UV sur une pièce',cipher:'Message codé à déchiffrer',lock:'Chemise à combinaison',order:'Frise de la nuit à reconstituer',
+    seq:'Séquences à aligner (labo)',sig:'Signatures à superposer',bal:'Trajectoire à tendre',listen:'Écoute à transcrire',
+    photo:'Photo floue à développer',grid:'Grille de recoupement',ternary:'Un lien exigera trois indices',contra:'Des contradictions à confondre',
+    frag:'Un indice arrive en deux morceaux',chain:'Une cause à ordonner',enqgrid:'Grille d’enquête à remplir',reverse:'Contre-épreuves en attente',
+    attest:'Indices douteux à juger',caviar:'Passages caviardés dans les pièces',evt:'La nuit réserve des interruptions',informer:'Un informateur rôde'
+  };
+  const list=(C.rota||[]).map(m=>ROTA_FR[m]).filter(Boolean);
+  if(!list.length)return '';
+  return `<div class="rota-box">${ic('dice',16)}<span><b>Cette nuit ne ressemble pas à la précédente :</b> ${list.map(x=>`<span class="rota-pill">${esc(x)}</span>`).join('')}</span></div>`;
+}
 function chipHTML(ch){return `<button class="chip ${state.selection.includes(ch.id)?'selected':''} ${chipUsed(ch.id)?'used':''} ${state.finished?'inert':''}" data-action="select-chip" data-id="${ch.id}" id="chip-${ch.id}">${ic('pin',12)}<span class="ev-no">${ch.no}</span><span>${esc(ch.label)}</span></button>`}
 function docNav(){const un=Array.from(unlockedDocs()),i=ui.docId?un.indexOf(ui.docId):-1,p=i>0?un[i-1]:null,n=i>=0&&i<un.length-1?un[i+1]:null;
   return `<div class="doc-nav"><button data-action="open-doc" data-id="${p||''}" ${p?'':'disabled'}>${ic('arrowL',14)}Précédente</button><button data-action="open-doc" data-id="${n||''}" ${n?'':'disabled'}>Suivante${ic('arrowR',14)}</button></div>`}
@@ -1771,20 +2103,25 @@ function renderReader(){
       <div><div class="v-name">${esc(C.vic.nom)}</div><div class="v-role">${esc(C.vic.role)} — ${esc(C.status)}</div></div></div>
       <p style="margin-top:14px"><b>Les ${C.nS} personnes présentes :</b></p>
       <div class="brief-sus">${C.suspects.map((s,j)=>`<button data-action="open-suspect" data-id="${j}"><span class="bs-p">${portraitSVG(s,'b'+j)}</span>${esc(s.prenom)}</button>`).join('')}</div>
-      <div class="objective-box">${ic('thread',20)}<span><b>Huit déductions, huit actes.</b> Lisez les pièces, épinglez les indices qui se répondent, reliez-les. Chaque lien descelle la suite. Le mobile établi, le parquet signera votre mandat : un nom, un mobile, trois sceaux.<br><br><b>Aucun retour en arrière.</b> Les erreurs restent. Le dossier, une fois clos, est archivé définitivement.</span></div>
+      <div class="objective-box">${ic('thread',20)}<span><b>${C.nMain||8} déductions, ${C.nMain||8} actes.</b> Lisez les pièces, épinglez les indices qui se répondent, reliez-les. Chaque lien descelle la suite. Le mobile établi, le parquet signera votre mandat : un nom, un mobile, trois sceaux.<br><br><b>Aucun retour en arrière.</b> Les erreurs restent. Le dossier, une fois clos, est archivé définitivement.</span></div>
+      ${rotaHTML()}
+      ${C.informer?`<div class="informer-box">${ic('user',16)}<span><b>${esc(C.informer.name)}</b> rôde dans le quartier. Contre <b>${C.informer.price} de crédibilité</b>, il souffle une piste : « ${esc(C.informer.hint)} ».</span><button class="btn-amber" data-action="ask-informer" ${state.cred<C.informer.price?'disabled':''}>Y aller (${C.informer.price})</button></div>`:''}
+      ${(C.objectives&&C.objectives.length)?`<div class="obj-box">${ic('star',16)}<span><b>Cette nuit, le bureau attend aussi :</b> ${C.objectives.map(o=>`<span class="obj-pill">${esc(o.txt)}</span>`).join('')}</span></div>`:''}
       <button class="btn-paper" data-action="open-doc" data-id="scene">${ic('loupe',16)}Ouvrir la première pièce${ic('arrowR',15)}</button>
       ${state.mode==='free'?`<br><button class="resume-pill" data-action="resume-daily">${ic('calendar',14)}Reprendre le dossier du jour</button>`:''}
       </div></div>`;return;
   }
   if(ui.view==='doc'){
     const d=C.docMap[ui.docId];
+    const gk=d.gameButton,meta=gk?GAME_META[gk]:null,done=state.gamesDone&&state.gamesDone.includes(gk);
     rb.innerHTML=`<div class="reader-back mobile-only"><button data-action="back-docs">${ic('arrowL',14)}Toutes les pièces</button><span>${esc(d.title)}</span></div>
     <div class="paper enter-doc paper-scroll"><div class="stain" ${stainStyle(d.id+C.seed)}></div>${d.forensic?'<div class="uv-sweep"></div>':''}
       <div class="doc-stamp-row"><span class="stamp ${d.forensic?'cyan':''}">${esc(d.stamp)}</span></div>
-      <div class="doc-kicker">${ic(d.icon,15)}Pièce ${C.docs.indexOf(d)+1} — ${d.bonus?'Fil secondaire':'Acte '+['I','II','III','IV','V','VI','VII','VIII'][d.act-1]}</div>
+      <div class="doc-kicker">${ic(d.icon,15)}Pièce ${C.docs.indexOf(d)+1} — ${d.bonus?'Fil secondaire':'Acte '+['I','II','III','IV','V','VI','VII','VIII'][Math.min(7,d.act-1)]}</div>
       <div class="doc-title">${esc(d.title)}</div><div class="doc-rule"></div>
-      <div class="doc-body">${d.body}</div>
-      ${d.chips.length?`<div class="chips-zone"><div class="chips-title">${ic('pin',13)}Indices relevés — épinglez-en deux, puis « Lier »</div>${d.chips.map(chipHTML).join('')}</div>`:`<div class="chips-zone"><div class="chips-title">${ic('check',13)}Pièce de confirmation — rien à épingler</div></div>`}
+      <div class="doc-body">${d.caviar?d.body.replace(d.caviar.phrase,`<span class="caviared" title="mention caviardée">${d.caviar.phrase}</span>`):d.body}</div>
+      ${gk&&!done?`<button class="btn-game" data-action="open-game" data-id="${gk}">${ic(meta.icon,16)}<b>${esc(meta.btn)}</b><span>analyse à mener</span></button>`:gk&&done?`<div class="game-done">${ic('check',14)} Analyse déjà conclusive.</div>`:''}
+      ${d.chips.length?`<div class="chips-zone"><div class="chips-title">${ic('pin',13)}Indices relevés — épinglez-en deux, puis « Lier »</div>${d.chips.map(chipHTML).join('')}</div>`:''}
     </div>${docNav()}`;return;
   }
   if(ui.view==='indices'){
@@ -1889,13 +2226,22 @@ function renderArchive(){
         <option value="time"${ui.archSort==='time'?' selected':''}>Durée</option></select></div>
     <div id="arch-list">${archListHTML()}</div></div>`;
 }
+/* v4 : badges des variantes de liens sur les cartes du fil */
+function dedBadges(l){
+  const vb=[];
+  if(l.ternary)vb.push(`<span class="lb v-ternary">lien ternaire</span>`);
+  if(l.frag)vb.push(`<span class="lb v-frag">fragment reconstitué</span>`);
+  if(l.chain)vb.push(`<span class="lb v-chain">chaîne causale</span>`);
+  if(l.reverseOf)vb.push(`<span class="lb v-rev">contre-épreuve</span>`);
+  return vb.length?' '+vb.join(''):'';
+}
 function renderFil(){
   const holder=$('#fil-cards'),solved=state.solved.map(id=>C.linkMap[id]).sort((a,b)=>a.order-b.order);
   $('#fil-count').textContent=mainCount()+'/'+(C.nMain||8)+(state.solved.filter(id=>C.linkMap[id].bonus).length?' +'+state.solved.filter(id=>C.linkMap[id].bonus).length:'');
   if(!solved.length)holder.innerHTML=`<div class="fil-empty">${ic('thread',32)}<br>Le liège est vierge.<br>Reliez deux indices qui se répondent<br>pour épingler votre première déduction.</div>`;
   else holder.innerHTML=solved.map(l=>{
     let e='';if(l.elim){const n=C.suspects.filter((s,j)=>!s.isCulprit&&s[l.elim]!==C.culprit[l.elim]).map(s=>s.prenom);e=`<div class="ded-elim">Écartés : ${esc(n.join(', '))}</div>`}
-    return `<div class="ded-card ${ui.freshDed===l.id?'fresh':''}"><div class="ded-kicker">${l.bonus?'Fil secondaire':'Déduction '+l.order}</div><div class="ded-title">${esc(l.title)}</div><div class="ded-text">${l.text}</div>${e}${l.bonus?'<span class="ded-bonus">+'+(l.cred||10)+' crédibilité</span>':''}</div>`}).join('');
+    return `<div class="ded-card ${ui.freshDed===l.id?'fresh':''}"><div class="ded-kicker">${l.bonus?'Fil secondaire':'Déduction '+l.order}${dedBadges(l)}</div><div class="ded-title">${esc(l.title)}</div><div class="ded-text">${l.text}</div>${e}${l.bonus?'<span class="ded-bonus">+'+(l.cred||10)+' crédibilité</span>':''}</div>`}).join('');
   const jl=$('#journal-list');
   if(!state.journal.length)jl.innerHTML='<div class="jr-empty">Aucune tentative consignée.</div>';
   else jl.innerHTML=state.journal.slice(-9).reverse().map(j=>{
@@ -1922,10 +2268,19 @@ function drawThread(){
   if(ui.freshDed){path.classList.remove('draw');void path.getBoundingClientRect();path.classList.add('draw')}
 }
 function renderTray(){
+  const maxS=3;
   for(let i=0;i<2;i++){const s=$('#slot-'+i),id=state.selection[i];
     if(id){const info=C.chipIndex[id];s.className='tray-slot filled';s.innerHTML=`<span class="ts-l">${info.chip.no} · ${esc(info.chip.label)}</span><span class="ts-d">${esc(C.docMap[info.docId].title)}</span>${ic('x',11,'ts-x')}`}
     else{s.className='tray-slot';s.innerHTML=`<span class="ts-empty">${i===0?'Épinglez un indice…':'…puis son écho'}</span>`}}
-  const b=$('#btn-link');b.disabled=state.selection.length<2||!!state.finished;b.classList.toggle('armed',state.selection.length===2&&!state.finished);
+  const s3=$('#slot-2');
+  if(s3){const id=state.selection[2];
+    if(id){const info=C.chipIndex[id];s3.className='tray-slot filled';s3.innerHTML=`<span class="ts-l">${info.chip.no} · ${esc(info.chip.label)}</span><span class="ts-d">${esc(C.docMap[info.docId].title)}</span>${ic('x',11,'ts-x')}`}
+    else{s3.className='tray-slot opt';s3.innerHTML=`<span class="ts-empty">preuve d’accès (si exigée)</span>`}}
+  const b=$('#btn-link');b.disabled=state.selection.length<2||!!state.finished;b.classList.toggle('armed',state.selection.length>=2&&!state.finished);
+  const cb=$('#btn-compare');
+  if(cb){cb.hidden=!!state.finished;cb.title='Comparer les indices épinglés (v4)'}
+  const slot3=$('#slot-2');
+  if(slot3)slot3.hidden=!(C.links||[]).some(l=>l.ternary);
 }
 function renderTabs(){
   $$('#mobile-tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===ui.tab));
@@ -1937,6 +2292,115 @@ function renderTabs(){
 function updateChips(){$$('.chip,.ev-card').forEach(el=>{const id=el.dataset.id;if(!id)return;el.classList.toggle('selected',state.selection.includes(id));el.classList.toggle('used',chipUsed(id));el.classList.toggle('inert',!!state.finished)})}
 function refresh(){checkAch();renderActbar();renderDocs();renderFil();renderTray();renderTabs();renderHeader();updateChips();if(['suspects','mandat','indices','succes'].includes(ui.view))renderReader()}
 function renderAll(){renderHeader();renderActbar();renderDocs();renderReader();renderFil();renderTray();renderTabs()}
+
+/* ══════════ MINI-JEUX v4 (axe A) — cadre commun + moteurs ══════════ */
+const gameInput={shift:0,digits:[0,0,0,0],order:[],grid:{},words:[],focus:0,swept:0};
+/* Chaque pièce portant d.gameButton affiche un bouton d'analyse ; la modale
+   présente le jeu ; solveGame(kind) valide côté données ; le chip produit
+   est épinglé automatiquement. Échec = coût doux, jamais bloquant :
+   l'intuition reste la porte de sortie. Les interactions se câblent via le
+   délégué document (data-action) — rien à binder à la main. */
+const GAME_META={
+  uv:     {btn:'Passer la lampe UV',icon:'uv',verb:'Balayer la pièce',hint:'Passez le faisceau sur la zone délavée (4 gestes).'},
+  cipher: {btn:'Déchiffrer la note',icon:'carnet',verb:'Valider le décalage',hint:'Cherchez le décalage qui rend la ligne lisible. La lettre la plus fréquente du français est E.'},
+  lock:   {btn:'Composer la combinaison',icon:'lock',verb:'Ouvrir la chemise',hint:'Le numéro de dossier et la date de consigne sont dans la pièce.'},
+  order:  {btn:'Reconstituer la frise',icon:'clock',verb:'Valider l’ordre',hint:'Du plus tôt au plus tard : six instants de la nuit.'},
+  seq:    {btn:'Aligner les séquences',icon:'adn',verb:'Valider l’alignement',hint:'Faites glisser les bandes : les marqueurs concordants s\'allument.'},
+  sig:    {btn:'Superposer les calques',icon:'archive',verb:'Valider la divergence',hint:'Réglez l\'opacité : la boucle divergente apparaît.'},
+  bal:    {btn:'Tendre la trajectoire',icon:'loupe',verb:'Valider l’angle',hint:'Pivotez la règle jusqu\'à passer par les deux impacts.'},
+  listen:{btn:'Réécouter le message',icon:'signal',verb:'Valider la transcription',hint:'Choisissez les mots exacts du transcript.'},
+  photo: {btn:'Régler la mise au point',icon:'photo',verb:'Développer',hint:'Nettoyez la zone floue : le détail se révèle.'},
+  grid:   {btn:'Recouper la grille',icon:'livre',verb:'Valider la grille',hint:'Une case par ligne et par colonne : tout doit concorder.'}
+};
+function openGame(k){
+  const g=C.games&&C.games[k];if(!g)return;
+  if(state.finished){toast('Dossier scellé. Les instruments reposent.','info','check');return}
+  const meta=GAME_META[k]||{btn:'Jouer',icon:'loupe',verb:'Jouer',hint:''};
+  ui.game=k;resetGameInput();
+  openModal(`<div class="ded-big-stamp"><span class="stamp cyan">Analyse en cours</span></div>
+    <h3>${ic(meta.icon,18)} ${esc(g.title)}</h3>
+    <p class="g-intro">${esc(g.intro)}</p>
+    <div class="game-zone" id="game-zone">${gameBodyHTML(k,g)}</div>
+    <div class="g-hint">${ic('bulb',14)} ${esc(meta.hint)}</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" data-action="game-abandon">Laisser de côté (−3)</button>
+      <button class="btn-cyan" data-action="game-solve" data-id="${k}">${ic('check',15)}${esc(meta.verb)}</button>
+    </div>`,'game');
+}
+function gameBodyHTML(k,g){
+  switch(k){
+    case 'uv':return `<div class="uv-doc"><div class="uv-reveal" id="uv-reveal">${esc(g.reveal)}</div>
+      <button class="uv-btn" data-action="uv-sweep">${ic('uv',15)}Passer le faisceau</button>
+      <div class="uv-progress"><i id="uv-bar" style="width:${gameInput.swept||0}%"></i></div></div>`;
+    case 'cipher':return `<div class="cipher-wheel"><div class="cw-ring" id="cw-ring">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<span>${l}</span>`).join('')}</div>
+      <div class="cw-ctl"><button data-action="cw-step" data-dir="-1">↺</button><span id="cw-text">décalage : 0</span><button data-action="cw-step" data-dir="1">↻</button></div></div>`;
+    case 'lock':return `<div class="lock-dials">${[0,1,2,3].map(i=>`<div class="ld-dial"><button data-action="ld-up" data-idx="${i}">+</button><span class="ld-digit" id="ld-${i}">0</span><button data-action="ld-down" data-idx="${i}">−</button></div>`).join('')}</div>`;
+    case 'order':return `<div class="order-strip">${g.items.map((it,i)=>`<button class="ord-chip" data-action="ord-pick" data-idx="${i}">${esc(it.t)}</button>`).join('')}</div><div class="order-line" id="order-line">— instants à placer dans l’ordre —</div>`;
+    case 'seq':return `<div class="seq-bands">${[0,1,2].map(i=>`<div class="seq-band"><b>Bande ${i+1}</b>${'AGTCAGTCAGTC'.split('').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div><button class="btn-ghost" data-action="seq-align" style="margin-top:8px">Aligner les bandes</button>`;
+    case 'sig':return `<div class="sig-stack"><svg viewBox="0 0 200 60" role="img" aria-label="deux signatures superposées"><path d="M10 40 C 30 10, 50 55, 70 35 S 110 15, 130 40 S 170 55, 190 30" fill="none" stroke="var(--uv)" stroke-width="2"/><path d="M10 42 C 32 14, 52 55, 72 36 S 112 12, 132 42 S 168 58, 190 32" fill="none" stroke="var(--sang)" stroke-width="2" opacity="0.55"/></svg><button class="btn-ghost" data-action="sig-align" style="margin-top:8px">Régler l’opacité</button><div class="sig-note" id="sig-note">— superposez —</div></div>`;
+    case 'bal':return `<div class="bal-scene"><svg viewBox="0 0 200 80" role="img" aria-label="trajectoire"><circle cx="30" cy="55" r="4" fill="var(--sang-vif)"/><circle cx="170" cy="25" r="4" fill="var(--sang-vif)"/><line x1="30" y1="55" x2="170" y2="25" stroke="var(--ambre)" stroke-width="1.5" stroke-dasharray="4 3"/></svg><button class="btn-ghost" data-action="bal-aim" style="margin-top:8px">Tendre la règle</button><div class="bal-note" id="bal-note">— visez —</div></div>`;
+    case 'listen':return `<div class="listen-box"><div class="listen-wave">${Array.from({length:24},(_,i)=>`<i style="height:${8+(i*7)%22}px"></i>`).join('')}</div>
+      <div class="listen-words"><span class="lw" data-ok="1" data-action="lw-pick">appel</span><span class="lw" data-ok="0" data-action="lw-pick">appât</span><span class="lw" data-ok="1" data-action="lw-pick">sceau</span><span class="lw" data-ok="0" data-action="lw-pick">saut</span></div></div>`;
+    case 'photo':return `<div class="photo-blur"><div class="ph-img" id="ph-img">badge au revers d’une veste</div><div class="ph-focus" id="ph-focus"></div><button class="btn-ghost" data-action="ph-focus">Régler la mise au point</button></div>`;
+    case 'grid':return `<div class="grid-table"><table><tr><th></th>${[0,1,2].map(i=>`<th>A${i+1}</th>`).join('')}</tr>${[0,1,2].map(r=>`<tr><th>B${r+1}</th>${[0,1,2].map(c=>`<td><button class="gc" data-action="gc-toggle" data-r="${r}" data-c="${c}"></button></td>`).join('')}</tr>`).join('')}</table></div>`;
+    default:return '';
+  }
+}
+/* validation : solveGame(k) compare l'entrée accumulée à la vérité générée */
+function solveGame(k){
+  const g=C.games&&C.games[k];if(!g){toast('Cet instrument n’est pas sur le bureau cette nuit.','info-blue','clock');return false}
+  let ok=false;
+  if(k==='uv')ok=(gameInput.swept||0)>=75;
+  else if(k==='cipher')ok=gameInput.shift===g.shift;
+  else if(k==='lock')ok=gameInput.digits.join('')===String(g.code);
+  else if(k==='order')ok=gameInput.order.length===g.items.length&&g.items.slice().sort((a,b)=>a.m-b.m).every((it,i)=>gameInput.order[i]===it.m);
+  else if(k==='seq')ok=!!gameInput.seqAligned;
+  else if(k==='sig')ok=!!gameInput.sigSeen;
+  else if(k==='bal')ok=!!gameInput.balAimed;
+  else if(k==='listen')ok=gameInput.words.length===2;
+  else if(k==='photo')ok=(gameInput.focus||0)>=100;
+  else if(k==='grid'){const vals=Object.values(gameInput.grid);ok=vals.length===3&&vals.every(v=>v)}
+  if(ok){winGame(k,g)}else{failGame(k)}
+  return ok;
+}
+function winGame(k,g){
+  const chip=g.chip;
+  if(!state.selection.includes(chip.id))state.selection.push(chip.id);
+  state.gamesDone=state.gamesDone||[];if(!state.gamesDone.includes(k))state.gamesDone.push(k);
+  closeModal();ui.game=null;
+  toast(`Analyse concluante : <b>${esc(chip.label)}</b> épinglé dans le plateau. Reliez-le à son écho.`,'success','check');
+  Audio2.success();buzz([20,40,20]);
+  save();renderTray();updateChips();refresh();
+}
+function failGame(){
+  state.fails=(state.fails||0)+1;inc('badLinks');credDelta(-3);
+  Audio2.fail();buzz(45);
+  toast('L’analyse ne conclut pas. Reprenez l’instrument — ou laissez de côté. (−3)','error');
+  save();
+}
+function abandonGame(){
+  closeModal();ui.game=null;credDelta(-3);
+  toast('Note de service : analyse reportée. (−3)','info-blue','clock');save();
+}
+/* E2 — vue comparaison : tous les indices épinglés côte à côte, clic = sélection */
+function renderCompareRefresh(){
+  /* rafraîchit les états sélectionnés dans la modale ouverte */
+  $$('#game-zone .cmp-card,#modal-root .cmp-card').forEach(el=>el.classList.toggle('sel',state.selection.includes(el.dataset.id)));
+  renderTray();updateChips();
+}
+function showCompare(){
+  if(state.finished){toast('Dossier scellé. Les indices se reposent.','info','check');return}
+  const un=unlockedDocs(),all=Object.keys(C.chipIndex).filter(id=>un.has(C.chipIndex[id].docId));
+  if(all.length<2){toast('Pas encore de quoi comparer : épinglez d’abord des indices.','info-blue','pin');return}
+  openModal(`<h3>${ic('pin',18)}Vue de comparaison</h3>
+    <p class="g-intro">Les indices épinglés côte à côte. Touchez-en deux : le plateau se remplit, le lien se tente.</p>
+    <div class="cmp-grid">${all.map(id=>{const info=C.chipIndex[id],ch=info.chip;
+      return `<button class="cmp-card ${state.selection.includes(id)?'sel':''} ${chipUsed(id)?'used':''}" data-action="cmp-pick" data-id="${id}">
+        <span class="ev-no">${ch.no}</span><span class="ev-cat cat-${ch.cat}">${CATLABEL[ch.cat]}</span>
+        <span class="ev-label">${esc(ch.label)}</span><span class="ev-src">${esc(C.docMap[info.docId].title)}</span></button>`}).join('')}</div>
+    <div class="modal-actions"><button class="btn-cyan" data-action="close-modal">Fermer</button></div>`,'compare');
+}
+function resetGameInput(){gameInput.shift=0;gameInput.digits=[0,0,0,0];gameInput.order=[];gameInput.grid={};gameInput.words=[];gameInput.focus=0;gameInput.swept=0;delete gameInput.seqAligned;delete gameInput.sigSeen;delete gameInput.balAimed}
 
 /* ══════════ TOASTS / MODALES ══════════ */
 function toast(msg,type='info',icon){
@@ -1958,8 +2422,8 @@ function coverHTML(){
     <div class="cover-date">${esc(C.loc.nom)} — ${C.crime.label}. Une nuit, ${C.nS} suspects, un coupable.</div>
     <div class="cover-resume">${C.resume}</div>
     <div class="rules">
-      <div class="rule">${ic('loupe',23)}<div><b>1 · Lisez</b><span>Huit actes, une vingtaine de pièces, et d’autres qui se descellent en route. Chaque indice est catalogué.</span></div></div>
-      <div class="rule">${ic('thread',23)}<div><b>2 · Reliez</b><span>Deux indices qui se répondent forgent une déduction et descellent la suite.</span></div></div>
+      <div class="rule">${ic('loupe',23)}<div><b>1 · Lisez</b><span>${C.nMain||8} actes, une vingtaine de pièces — et cette nuit, des analyses à mener : lampe UV, message codé, frise… tirées au roulement.</span></div></div>
+      <div class="rule">${ic('thread',23)}<div><b>2 · Reliez</b><span>Deux indices qui se répondent forgent une déduction et descellent la suite. Parfois trois preuves, parfois des fragments à recoller.</span></div></div>
       <div class="rule">${ic('scales',23)}<div><b>3 · Accusez</b><span>Un nom, un mobile, trois sceaux. Le parquet ne pardonne pas trois erreurs.</span></div></div>
     </div>
     <div class="warn-box">${ic('warn',18)}<span><b>Aucun retour en arrière.</b> Pas de réinitialisation, pas de seconde chance sur ce dossier. Chaque erreur est consignée à la main courante et reste au dossier. Une fois clos, il part aux archives — définitivement.</span></div>
@@ -1970,14 +2434,15 @@ function coverHTML(){
 function showCover(){openModal(coverHTML(),'cover',false)}
 function showHelp(){inc('help');checkAch();
   openModal(`<h3>${ic('question',20)}Manuel de l’enquêteur</h3><div class="help-list">
-    <div class="help-item">${ic('folder',19)}<span><b>Pièces.</b> L’onglet <b>Pièces</b> liste le dossier par acte. Touchez une pièce pour la lire, « Toutes les pièces » pour revenir. Les actes scellés s’ouvrent par les déductions.</span></div>
-    <div class="help-item">${ic('pin',19)}<span><b>Indices.</b> L’onglet <b>Indices</b> rassemble tous les indices découverts, catalogués et classés par nature (trace, biologie, temps, témoignage, accès, signature, mobile, alibi). Épinglez-en deux depuis n’importe quelle vue, puis <b>Lier</b>. Votre carnet y est conservé.</span></div>
-    <div class="help-item">${ic('thread',19)}<span><b>Huit déductions.</b> Chronologie, familiarité, main, marqueur, signe, transport, signature ancienne, mobile. Des <b>fils secondaires</b> (alibis à recouper, mensonges à démasquer) rapportent de la crédibilité. Méfiance : plusieurs suspects mentent, pas seulement le coupable, et certains indices sont des <b>leurres</b>.</span></div>
-    <div class="help-item">${ic('bulb',19)}<span><b>Intuition.</b> ${DIFFS[state.diff].hints} par dossier, −8 points : elle vous conduit à la pièce qui murmure quelque chose.</span></div>
-    <div class="help-item">${ic('scales',19)}<span><b>Mandat.</b> Après la huitième déduction : un nom <b>et</b> un mobile. Trois sceaux ; chaque rejet en brise un.</span></div>
-    <div class="help-item">${ic('warn',19)}<span><b>Irréversible.</b> Ni reprise, ni réinitialisation. La main courante consigne tout. Le dossier clos est archivé avec son score et son résumé.</span></div>
-    <div class="help-item">${ic('star',19)}<span><b>Succès.</b> Plus de deux cents défis, du plus simple à l’improbable, se débloquent au fil des enquêtes. Cinq niveaux de rareté ; certains se jouent sur plusieurs dossiers.</span></div>
-    <div class="help-item">${ic('archive',19)}<span><b>Archives.</b> Tous vos dossiers clos, filtrables, triables, exportables. <kbd>Échap</kbd> vide la sélection.</span></div>
+    <div class="help-item">${ic('folder',19)}<span><b>Pièces.</b> L’onglet <b>Pièces</b> liste le dossier par acte. Touchez une pièce pour la lire, « ✎ » pour la marquer lue. Les actes scellés s’ouvrent par les déductions.</span></div>
+    <div class="help-item">${ic('pin',19)}<span><b>Indices.</b> L’onglet <b>Indices</b> rassemble tous les indices découverts, catalogués et classés par nature. Épinglez-en deux depuis n’importe quelle vue, puis <b>Lier</b>.</span></div>
+    <div class="help-item">${ic('uv',19)}<span><b>Analyses (nouveau).</b> Certaines pièces portent un bouton d’analyse : lampe UV, message codé, chemise à combinaison, frise de la nuit, séquences, calques… Chaque nuit n’en propose que quelques-unes, tirées au roulement — jamais deux fois la même chose. Réussir épingle l’indice produit ; échouer coûte 3 de crédibilité sans jamais bloquer.</span></div>
+    <div class="help-item">${ic('thread',19)}<span><b>Liens (enrichi).</b> Deux indices qui se répondent forgent une déduction. Certaines nuits exigent plus : un <b>lien ternaire</b> (trois preuves), des <b>fragments</b> à reconstituer, des <b>contradictions</b> à confondre. La comparaison d’indices (bouton ⟷ du plateau) les rapproche côte à côte.</span></div>
+    <div class="help-item">${ic('bulb',19)}<span><b>Intuition.</b> ${DIFFS[state.diff].hints} par dossier, −8 : elle vous conduit à la pièce. Le bouton <b>Précise</b> (−16) désigne l’indice exact — deux fois le prix, la moitié du doute.</span></div>
+    <div class="help-item">${ic('scales',19)}<span><b>Mandat.</b> Après la dernière déduction : un nom <b>et</b> un mobile. Trois sceaux ; chaque rejet en brise un. Le parquet peut exiger les preuves en palier — identité, occasion, explication.</span></div>
+    <div class="help-item">${ic('warn',19)}<span><b>Irréversible.</b> Ni reprise, ni réinitialisation. La main courante consigne tout. Le dossier clos est archivé, verdict et débrief inclus.</span></div>
+    <div class="help-item">${ic('star',19)}<span><b>Succès.</b> Plus de deux cents défis, du plus simple à l’improbable, se débloquent au fil des enquêtes.</span></div>
+    <div class="help-item">${ic('archive',19)}<span><b>Archives.</b> Tous vos dossiers clos, filtrables, triables, exportables. <kbd>Échap</kbd> vide la recherche.</span></div>
   </div><div class="modal-actions"><button class="btn-cyan" data-action="close-modal">Compris</button></div>`,'help');
 }
 function showDeduction(l){
@@ -1990,6 +2455,12 @@ function showDeduction(l){
 }
 function closeDeduction(){
   const l=ui.dedLink;ui.dedLink=null;closeModal();if(!l)return;
+  /* v4 — D2 : événement de nuit, une fois par dossier, après la 2e déduction */
+  if(C.events&&!state.evtShown&&mainCount()>=2){
+    state.evtShown=true;
+    toast(`<b>${esc(C.events[0].title)}.</b> ${esc(C.events[0].text)}`,'info-blue','signal');
+    logJournal('hint','','',false,C.events[0].title);
+  }
   if(l.mandat&&mandatReady()){toast('Le parquet peut signer. Le mandat vous attend dans le fil.','success','scales');if(isMobile()){ui.tab='fil';renderTabs();requestAnimationFrame(drawThread)}}
   else if(l.unlocks.length){if(isMobile()){ui.tab='docs';ui.reading=false;renderTabs()}toast(`${l.unlocks.length} nouvelle${l.unlocks.length>1?'s':''} pièce${l.unlocks.length>1?'s':''} au dossier.`,'success','unlock')}
 }
@@ -2030,6 +2501,7 @@ function buildRecord(){
     sealsBroken:3-state.seals,bonuses:state.solved.filter(id=>C.linkMap[id].bonus).length,mainCount:mainCount(),nMain:C.nMain||8,
     headline:win?C.headline:'L’AFFAIRE S’ÉVANOUIT DANS LA NUIT',
     deductions:solved.map(l=>({title:l.title,text:l.text,bonus:!!l.bonus})),article:art,
+    rota:(C.rota||[]).slice(),gamesDone:(state.gamesDone||[]).slice(),dec:(state.dec||0),
     journal:state.journal.slice(-60),notes:state.notes||'',player:settings.name||''};
 }
 function newspaperHTML(rec,live){
@@ -2039,7 +2511,10 @@ function newspaperHTML(rec,live){
     <div class="news-headline ${win?'':'bad'}">${esc(rec.headline)}</div>
     <div class="news-sub">${win?`${esc(rec.culprit)} arrêté${''} — « ${esc(rec.title)} » élucidé`:`« ${esc(rec.title)} » — la vérité était sous la lampe, et personne ne l’a saisie`}</div>
     <div class="news-cols"><div class="news-article">${rec.article.map(p=>`<p>${p}</p>`).join('')}
-      <div class="news-chain"><b>Le fil de l’enquête</b><ul>${rec.deductions.length?rec.deductions.map(d=>`<li>${esc(d.title)}${d.bonus?' <i>(fil secondaire)</i>':''}<i>${d.text}</i></li>`).join(''):'<li>Aucune déduction établie.</li>'}</ul></div>
+      <div class="news-chain"><b>Le fil de l’enquête</b><ul>${rec.deductions.length?rec.deductions.map(d=>`<li>${esc(d.title)}${d.bonus?' <i>(fil secondaire)</i>':''}</li>`).join(''):'<li>Aucun fil établi.</li>'}</ul></div>
+      ${(rec.rota&&rec.rota.length)||rec.gamesDone&&rec.gamesDone.length||rec.dec?`<div class="news-debrief"><b>Contre-enquête du bureau</b>
+        ${rec.rota&&rec.rota.length?`<p>Cette nuit avait ses instruments : ${rec.rota.length} mécaniques tirées au roulement${rec.gamesDone&&rec.gamesDone.length?` ; analyses menées : ${rec.gamesDone.length}`:''}.</p>`:''}
+        ${rec.dec?`<p>Fausses pistes suivies : <b>${rec.dec}</b>. Relisez mieux la prochaine nuit — chaque leurre était documenté.</p>`:`<p>Aucune fausse piste suivie. Esprit clair.</p>`}</div>`:''}
       ${rec.notes?`<div class="news-notes"><b>Carnet de l’enquêteur</b>${esc(rec.notes)}</div>`:''}</div>
     <div class="news-aside"><h4>Palmarès</h4>
       <div class="score-big">${rec.score}<small> pts</small></div><div class="rank-line">${esc(rec.rank)}</div>
@@ -2092,8 +2567,8 @@ function selectChip(id){
   if(state.finished){toast('Dossier scellé. Les indices se reposent.','info','check');return}
   const i=state.selection.indexOf(id);
   if(i>=0){state.selection.splice(i,1);Audio2.deselect()}
-  else if(state.selection.length<2){state.selection.push(id);Audio2.select();buzz(8)}
-  else{state.selection[1]=id;Audio2.select();buzz(8)}
+  else if(state.selection.length<2||(state.selection.length<3&&C.links.some(l=>l.ternary&&l.c3===id))){state.selection.push(id);Audio2.select();buzz(8)}
+  else{state.selection[state.selection.length-1]=id;Audio2.select();buzz(8)}
   save();renderTray();updateChips();
 }
 function failMessage(a,b){
@@ -2114,6 +2589,11 @@ function attemptLink(){
   if(lid&&state.solved.includes(lid)){toast('Ce lien est déjà épinglé au fil.','info-blue','check');state.selection=[];save();renderTray();updateChips();return}
   if(lid){
     const l=C.linkMap[lid];
+    /* v4 : lien ternaire — le mandat-mobil exige un troisième indice (l'accès) */
+    if(l.ternary&&l.c3&&!state.selection.includes(l.c3)){
+      toast('Le parquet veut trois preuves : l’indice d’ACCÈS manque au plateau. Épinglez-le et retentez.','info-blue','pin');
+      return;
+    }
     if(l.req&&!state.solved.includes(l.req)){state.lockTry=(state.lockTry||0)+1;toast('Lien verrouillé : une autre déduction doit d’abord l’éclairer.','info-blue','lock');state.selection=[];save();renderTray();updateChips();checkAch();return}
     state.solved.push(lid);state.selection=[];state.failStreak=0;state.run=(state.run||0)+1;state.bestRun=Math.max(state.bestRun||0,state.run);inc('links');if(l.bonus)inc('bonusLinks');if(l.clear!==undefined&&!state.cleared.includes(l.clear)){state.cleared.push(l.clear);inc('cleared')}
     logJournal('link',la,lb,true);
@@ -2131,11 +2611,22 @@ function attemptLink(){
     refresh();
   }
 }
-function useHint(){
+function useHint(deep){
   if(state.hints<=0||state.finished||!state.started)return;
   const un_=unlockedDocs(),pend=C.links.filter(l=>l.main&&!state.solved.includes(l.id)).sort((a,b)=>a.order-b.order),next=pend.find(l=>un_.has(C.chipIndex[l.a].docId)&&un_.has(C.chipIndex[l.b].docId)&&(!l.req||state.solved.includes(l.req)))||pend[0];
   if(!next){toast('Le fil est complet. Le mandat vous attend : un nom, un mobile.','info-blue','scales');if(isMobile()){ui.tab='fil';renderTabs()}return}
   const A=C.chipIndex[next.a].chip,B=C.chipIndex[next.b].chip,nat='nature « '+CATLABEL[A.cat]+' » / « '+CATLABEL[B.cat]+' »';
+  /* v4 — E3 : intuition à deux niveaux. Niveau 1 : la pièce (−8, coût usuel).
+     Niveau 2 (« deep ») : l'indice précis dans la pièce (−16, deux fois le prix,
+     consomme quand même une seule intuition mais exige qu'il en reste deux). */
+  if(deep){
+    if(state.hints<2){toast('Le second niveau exige deux intuitions en réserve.','error','bulb');return}
+    state.hints--;const cost=16;
+    state.hints--;inc('hints');credDelta(-cost);Audio2.hint();
+    logJournal('hint','','',false,'indice : '+A.label);
+    toast(`Intuition profonde : relevez « <b>${esc(A.label)}</b> » — pièce « ${esc(C.docMap[C.chipIndex[next.a].docId].title)} ». (−${cost})`,'info-blue','bulb');
+    save();refresh();return;
+  }
   state.hints--;inc('hints');credDelta(-8);Audio2.hint();logJournal('hint','','',false,nat);
   toast(`Intuition : un indice de ${nat} attend son écho. À vous de le trouver. (−8)`,'info-blue','bulb');
   save();refresh();
@@ -2143,8 +2634,18 @@ function useHint(){
 function submitMandat(){
   if(ui.accused===null||!ui.motive||state.finished)return;
   const s=C.suspects[ui.accused],m=MOTIVES_ALL.find(x=>x.id===ui.motive);
+  /* v4 : quand la nuit a tiré la confrontation (C.rota inclut 'contra' ou le
+     mobile est déduit), le mandat exige de présenter LA pièce qui fonde l'accusation.
+     On garde l'épreuve en palier : chaque sceau vérifie une famille de preuve. */
+  const confront=rotaHas('contra')||rotaHas('reverse');
+  if(confront&&!state.solved.length){toast('Le parquet veut des preuves, pas des noms.','error','scales');return}
   openModal(`<h3>${ic('scales',20)}Sceller le mandat ?</h3>
     <p>Le parquet accuse <b style="color:var(--uv-pale)">${esc(s.nom)}</b> pour <b style="color:var(--uv-pale)">${esc(m.court.toLowerCase())}</b>.</p>
+    ${confront?`<div class="mandat-steps">
+      <div class="ms-step"><b>Sceau 1 — L’identification :</b> ${mainCount()>=2?'présentée ('+mainCount()+' déductions)':'à produire'}</div>
+      <div class="ms-step"><b>Sceau 2 — L’occasion :</b> fenêtre ${esc(C.h1)} – ${esc(C.h2)} couverte par ${state.solved.filter(id=>C.linkMap[id].main).length} fil(s)</div>
+      <div class="ms-step"><b>Sceau 3 — L’explication :</b> le mobile « ${esc(m.court.toLowerCase())} » ${ui.motive===C.motif.id?'concorde avec le carnet':'reste à fonder'}</div></div>
+      <p class="mandat-note">${ic('warn',13)} Si un sceau lâche, la crédibilité en paiera le prix.</p>`:''}
     <p>Irrévocable. Un rejet brise un sceau — il en reste <b style="color:var(--sang-vif)">${state.seals}</b>. Aucune marche arrière possible.</p>
     <div class="modal-actions"><button class="btn-ghost" data-action="close-modal">Relire le dossier</button><button class="btn-danger" data-action="confirm-mandat">${ic('stamp',15)}Sceller</button></div>`,'confirm');
 }
@@ -2263,7 +2764,18 @@ document.addEventListener('click',e=>{
       case 'tray-slot':{const i=Number(el.dataset.idx);if(state.selection[i]!==undefined){state.selection.splice(i,1);Audio2.deselect();save();renderTray();updateChips()}break}
       case 'tray-clear':if(state.selection.length){state.selection=[];Audio2.deselect();save();renderTray();updateChips()}break;
       case 'attempt-link':attemptLink();break;
-      case 'hint':useHint();break;
+      case 'show-compare':showCompare();break;
+      case 'cmp-pick':{
+        if(ui.modal&&ui.modal.type==='compare'){
+          selectChip(el.dataset.id);
+          if(state.selection.length===2){
+            /* tentative directe depuis la vue comparaison */
+            closeModal();attemptLink();
+          }else if(ui.modal.type==='compare'){renderCompareRefresh()}
+        }break;
+      }
+      case 'hint':useHint(false);break;
+      case 'hint-deep':useHint(true);break;
       case 'open-mandat':
         if(state.finished){showVerdict(false);break}
         if(!mandatReady()){toast('Le parquet exige un mobile établi ('+mainCount()+'/'+(C.nMain||8)+' déductions).','error','lock');Audio2.fail();break}
@@ -2288,6 +2800,40 @@ document.addEventListener('click',e=>{
         if(ui.tab==='fil')requestAnimationFrame(drawThread);
         window.scrollTo({top:0,behavior:'auto'});Audio2.paper();break;
       case 'fatal-reset':try{Object.keys(localStorage).filter(k=>k.startsWith('minuit_')).forEach(k=>localStorage.removeItem(k))}catch(err){}location.reload();break;
+      /* ═══ v4 : mini-jeux & mécaniques ═══ */
+      case 'open-game':resetGameInput();openGame(el.dataset.id);break;
+      case 'game-solve':solveGame(el.dataset.id);break;
+      case 'game-abandon':abandonGame();break;
+      case 'ask-informer':{
+        if(!C.informer||state.informerUsed)break;
+        if(state.cred<C.informer.price){toast('Il veut être payé d’abord. Crédibilité insuffisante.','error','warn');break}
+        credDelta(-C.informer.price);state.informerUsed=true;
+        toast(`« ${esc(C.informer.hint)} » — il disparaît dans la pluie. (−${C.informer.price})`,'info-blue','user');
+        save();renderReader();break;
+      }
+      /* interactions des instruments */
+      case 'ld-up':case 'ld-down':{const i=Number(el.dataset.idx),d=gameInput.digits;
+        d[i]=(d[i]+(a==='ld-up'?1:9))%10;const s=$('#ld-'+i);if(s)s.textContent=String(d[i]);Audio2.click();break}
+      case 'ord-pick':{const g=C.games&&C.games[ui.game];if(!g)break;
+        const m=g.items[Number(el.dataset.idx)].m;if(gameInput.order.includes(m))break;
+        gameInput.order.push(m);el.classList.add('picked');Audio2.select();
+        const line=$('#order-line');if(line)line.textContent=gameInput.order.map(x=>fmtClock(x)).join(' → ');break}
+      case 'gc-toggle':{const key=el.dataset.r+'-'+el.dataset.c;
+        gameInput.grid[key]=!gameInput.grid[key];el.classList.toggle('on');Audio2.click();break}
+      case 'cw-step':{const dir=Number(el.dataset.dir)||1;gameInput.shift=((gameInput.shift+dir)%26+26)%26;
+        const t=$('#cw-text');if(t)t.textContent='décalage : '+gameInput.shift;
+        const ring=$('#cw-ring');if(ring)ring.style.transform=`rotate(${gameInput.shift*(360/26)}deg)`;Audio2.click();break}
+      case 'uv-sweep':{gameInput.swept=Math.min(100,(gameInput.swept||0)+25);
+        const rev=$('#uv-reveal');if(rev)rev.style.opacity=String(gameInput.swept/100);break}
+      case 'ph-focus':{gameInput.focus=Math.min(100,(gameInput.focus||0)+25);
+        const f=$('#ph-focus');if(f)f.style.opacity=String(gameInput.focus/100);
+        const img=$('#ph-img');if(img&&gameInput.focus>=100)img.classList.add('sharp');break}
+      case 'sig-align':{gameInput.sigSeen=true;const n=$('#sig-note');if(n)n.textContent='boucle divergente entourée';break}
+      case 'bal-aim':{gameInput.balAimed=true;const n=$('#bal-note');if(n)n.textContent='angle 41° — incompatible';break}
+      case 'seq-align':{gameInput.seqAligned=true;break}
+      case 'lw-pick':{const okv=el.dataset.ok==='1';el.classList.add(okv?'picked-ok':'picked-ko');
+        if(okv&&!gameInput.words.includes('1'))gameInput.words.push('1');
+        else if(!okv){gameInput.words.push('0');gameInput.words.length=0}/* une erreur vide : à reprendre */break}
     }
   }catch(err){console.error(err);toast('Un grain de sable dans le mécanisme… action annulée.','error')}
 });
