@@ -372,16 +372,7 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .lgCell .ic{width:13px;height:13px}
 /* comparateur */
 .sfWrap{display:flex;flex-direction:column;align-items:center;gap:11px}
-.sfHud{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
-.sfTimer{position:relative;width:74px;height:74px;flex:none}
-.sfTimer svg{width:100%;height:100%;transform:rotate(-90deg)}
-.sfTimer .tr{fill:none;stroke:#1b2c4c;stroke-width:6}
-.sfTimer .tf{fill:none;stroke:var(--gr);stroke-width:6;stroke-linecap:round;transition:stroke .2s}
-.sfTimer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mo);font-size:19px;font-weight:700;color:var(--gr)}
-.sfTimer.warn .tf{stroke:var(--or)}.sfTimer.warn b{color:var(--or)}
-.sfTimer.crit .tf{stroke:var(--rd)}.sfTimer.crit b{color:#ff8d99}
-.sfTimer.idle .tf{stroke:#3d5686}.sfTimer.idle b{color:var(--ft)}
-.sfState{display:flex;flex-direction:column;gap:5px;min-width:180px}
+.sfState{display:flex;flex-direction:column;align-items:center;gap:5px;width:min(320px,86vw);text-align:center}
 .sfState b{font-family:var(--dp);font-size:15px;color:var(--am2)}
 .sfState span{font-family:var(--mo);font-size:10px;color:var(--ft);line-height:1.45}
 .sfProx{width:min(320px,86vw);flex:none;height:9px;border-radius:5px;background:#0a1120;border:1px solid var(--ln);overflow:hidden}
@@ -654,7 +645,6 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .linkPair{flex-direction:column}.linkKnot{transform:rotate(90deg)}
 #toasts{top:62px;right:6px}
 .rvImg{width:min(150px,38vw)}
-.sfState{min-width:150px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
@@ -1965,13 +1955,11 @@ var cur=el("path",{d:"M "+(R-8)+" "+(R-gg.r1+1)+" L "+(R+8)+" "+(R-gg.r1+1)+" L 
 g.append(cur);cursors.push(cur);
 svg.append(g);groups.push(g);});
 svg.append(el("circle",{cx:R,cy:R,r:38,fill:"url(#sfG)",stroke:"#3d5686","stroke-width":2}));
-svg.append(el("path",{d:"M "+R+" "+(R-16)+" a 8 8 0 1 0 0.1 0 z M "+(R-4)+" "+(R-4)+" L "+(R+4)+" "+(R-4)+" L "+(R+2)+" "+(R+16)+" L "+(R-2)+" "+(R+16)+" Z",fill:"#0a1120",stroke:"rgba(255,176,32,.55)","stroke-width":1.4}));
+var tTr=el("circle",{cx:R,cy:R,r:30,fill:"none",stroke:"#1b2c4c","stroke-width":4});
+var tArc=el("circle",{cx:R,cy:R,r:30,fill:"none",stroke:"var(--gr)","stroke-width":4,"stroke-linecap":"round","stroke-dasharray":"188.5","stroke-dashoffset":"0",transform:"rotate(-90 "+R+" "+R+")"});
+var tNum=el("text",{x:R,y:R,fill:"var(--gr)","text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono, monospace","font-size":19,"font-weight":"700"});
+svg.append(tTr);svg.append(tArc);svg.append(tNum);
 var doneHalo=el("circle",{cx:R,cy:R,r:143,fill:"none",stroke:"#3ee08f","stroke-width":3,opacity:0});svg.append(doneHalo);
-var timerBox=h("div",{class:"sfTimer idle"});
-var tsvg=document.createElementNS(NS,"svg");tsvg.setAttribute("viewBox","0 0 80 80");
-var tr=el("circle",{cx:40,cy:40,r:34,class:"tr"}),tf=el("circle",{cx:40,cy:40,r:34,class:"tf","stroke-dasharray":"213.6","stroke-dashoffset":"0"});
-tsvg.append(tr);tsvg.append(tf);
-var tnum=h("b",{},"15");timerBox.append(tsvg);timerBox.append(tnum);
 var stTitle=h("b",{},"Molette I"),stTxt=h("span",{},"Tourne la molette pour armer le compte à rebours.");
 var proxBar=h("i",{style:"width:0%"});
 var stBox=h("div",{class:"sfState"},stTitle,stTxt);
@@ -2003,9 +1991,11 @@ var prox=clamp(100-e2/1.8,0,100);proxBar.style.width=prox.toFixed(0)+"%";
 stTxt.textContent=e2===0?("Tiens bon "+(Math.max(0,HOLD-hold)).toFixed(1)+" s pour verrouiller.")
 :(e2<=TOL?"Orange : tu es à moins de 5°. Affine au degré."
 :(prox>72?"Ça chauffe.":prox>42?"Tiède.":"Froid — balaye large."));}
-timerBox.className="sfTimer"+(!armed?" idle":(timer<=4?" crit":(timer<=8?" warn":"")));
-tnum.textContent=armed?String(Math.ceil(timer)):"15";
-tf.setAttribute("stroke-dashoffset",String(213.6*(1-clamp(timer/LIMIT,0,1))));
+var colT=(!armed)?"#3d5686":(timer<=4?"var(--rd)":(timer<=8?"var(--or)":"var(--gr)"));
+var txtT=(!armed)?"var(--ft)":(timer<=4?"#ff8d99":(timer<=8?"var(--or)":"var(--gr)"));
+tArc.setAttribute("stroke",colT);tNum.setAttribute("fill",txtT);
+tNum.textContent=armed?String(Math.ceil(timer)):"15";
+tArc.setAttribute("stroke-dashoffset",String(188.5*(1-clamp(timer/LIMIT,0,1))));
 minus.disabled=plus.disabled=done;
 doneHalo.setAttribute("opacity",done?"0.85":"0");
 rollMsg.textContent=rolls?("Rebattements : "+rolls+" — la combinaison a été rebattue."):"";
@@ -2022,7 +2012,7 @@ var p=local(ev),da=ang(p)-drag.a0;while(da>180)da-=360;while(da<-180)da+=360;
 var v=Math.round(drag.r0+da)%360;if(v<0)v+=360;rings[idx].rot=v;paint();});
 function rel(){if(!drag)return;drag=null;svg.classList.remove("grab");paint();}
 svg.addEventListener("pointerup",rel);svg.addEventListener("pointercancel",rel);
-b.append(h("div",{class:"sfWrap"},h("div",{class:"sfHud"},timerBox,stBox),prox,svg,led,fine,rollMsg));
+b.append(h("div",{class:"sfWrap"},stBox,prox,svg,led,fine,rollMsg));
 paint();api.say("Molette I — tourne pour armer le compte à rebours.");
 api.raf(function(ts){var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
 if(done)return;var rg=rings[idx];if(!rg)return;
