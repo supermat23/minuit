@@ -217,6 +217,9 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .node.tex{background:linear-gradient(160deg,#f4ecd9,#e4d8b8)}
 .node.lab{background:linear-gradient(160deg,#eaf0f6,#cad6e3);color:#0f1a26;border-left:4px solid #0f4570}
 .node.sel{outline-color:var(--am);transform:translate(-50%,-10px);z-index:30;box-shadow:0 0 0 5px rgba(255,176,32,.18),0 16px 32px rgba(0,0,0,.7)}
+.node.tryBad{outline-color:#ff4d5f;outline-offset:2px}
+.node.tryType{outline-color:#4fc8ff;outline-offset:2px}
+.node.tryBad.tryType{outline-color:#ff4d5f;box-shadow:0 0 0 5px rgba(79,200,255,.25),0 11px 25px rgba(0,0,0,.6)}
 .node.drag{cursor:grabbing;transform:translate(-50%,-10px) scale(1.04);z-index:60}
 .ncode{position:absolute;top:5px;left:8px;font-family:var(--dp);font-size:10.5px;color:#a01828;border:1.4px solid #a01828;border-radius:5px;min-width:19px;height:19px;padding:0 3px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)}
 .node.lab .ncode{color:#0f4570;border-color:#0f4570}
@@ -1177,7 +1180,7 @@ function fStats(){return{extracts:0,creux:0,hints:0,precise:0,calls:0,mFails:0,d
 function newRun(did,o){o=o||{};var seed=o.seed!=null?o.seed:(Date.now()^Math.floor(Math.random()*4294967295))>>>0;var seq;
 if(o.daily)seq=hash("minuit"+todayKey())%997;else{META.cases++;seq=META.cases;saveMeta();}
 CASE=buildCase(did,seed,SET.diff,seq);
-RUN={decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},att:0,dead:0,mDone:false,closed:false,verdict:null,newAch:[]};
+RUN={decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[]};
 logLine("sys","Ouverture du dossier « "+CASE.title+" » ("+CASE.code+").");saveRun();renderAll();scanAch();}
 function resume(){var r=load("run",null);
 if(!r||!DECORS.some(function(d){return d.id===r.decor;})){newRun(nextDecor());return;}
@@ -1522,19 +1525,25 @@ if(SET.board.mode==="free")bd.style.height="";
 var g=SET.board.mode==="grid"?gp():null;
 ids.forEach(function(id){var n=nodes[id];if(!n)return;var p=g?g[id]:pos(id);n.style.left=p.x+"%";n.style.top=p.y+"%";});redraw();}
 function setS(t,a){bs.classList.toggle("ar",!!a);stx.textContent=t;}
-function des(){if(sel&&nodes[sel])nodes[sel].classList.remove("sel");sel=null;pend=null;
+function des(){if(sel&&nodes[sel])nodes[sel].classList.remove("sel");sel=null;pend=null;markTries(null);
 setS(SET.board.mode==="grid"?"Vue grille : tout est visible. Touche deux fiches pour les relier.":"Relier : touche un indice, puis un autre.",false);redraw();}
+function markTries(id){ids.forEach(function(x){var n=nodes[x];if(!n)return;n.classList.remove("tryBad","tryType");});
+if(id==null||!RUN.tries)return;ids.forEach(function(x){if(x===id)return;var k=x<id?x+"|"+id:id+"|"+x;
+var t=RUN.tries[k];if(!t)return;var n=nodes[x];if(!n)return;
+if(t==="none")n.classList.add("tryBad");else if(t==="type")n.classList.add("tryType");});}
 function selectN(id){if(RUN.closed){openClue(CL(id));return;}
 if(sel===id){des();return;}
 if(!sel){sel=id;nodes[id].classList.add("sel");SND.fx("pin");setS("« "+CL(id).title+" » — choisis le second indice.",true);
-pend=document.createElementNS("http://www.w3.org/2000/svg","path");pend.setAttribute("class","pend");redraw();}
-else{var a=sel,b=id;openLink(CL(a),CL(b),function(t){des();apply(a,b,t);},des);}}
-function penalty(a,b,amt,m){RUN.dead++;RUN.stats.dead++;addScore(-amt,"pen");logLine("faute","Fil mort (−"+amt+" pts).");SND.fx("pen");toast(m+" (−"+amt+" pts)","err","x");}
+markTries(id);pend=document.createElementNS("http://www.w3.org/2000/svg","path");pend.setAttribute("class","pend");redraw();}
+else{markTries(null);var a=sel,b=id;openLink(CL(a),CL(b),function(t){des();apply(a,b,t);},des);}}
+function penalty(a,b,amt,m,kind){RUN.dead++;RUN.stats.dead++;addScore(-amt,"pen");logLine("faute","Fil mort (−"+amt+" pts).");SND.fx("pen");toast(m+" (−"+amt+" pts)","err","x");
+if(kind){if(!RUN.tries)RUN.tries={};var k=a<b?a+"|"+b:b+"|"+a;RUN.tries[k]=kind;saveRun();}}
 function apply(a,b,type){var d=null;
 for(var i=0;i<c.deductions.length;i++){var x=c.deductions[i];if((x.a===a&&x.b===b)||(x.a===b&&x.b===a))d=x;}
 if(d&&RUN.ded.indexOf(d.id)>=0){toast("Déduction déjà établie.","info","check");return;}
-if(d&&d.type!==type){penalty(a,b,Math.round(PEN_TYPE*D().pen),"Bonne paire, mauvaise nature de lien.");return;}
-if(!d){penalty(a,b,Math.round(PEN_NONE*D().pen),"Ce fil ne mène nulle part.");return;}
+if(d&&d.type!==type){penalty(a,b,Math.round(PEN_TYPE*D().pen),"Bonne paire, mauvaise nature de lien.","type");return;}
+if(!d){penalty(a,b,Math.round(PEN_NONE*D().pen),"Ce fil ne mène nulle part.","none");return;}
+if(RUN.tries){var tk=a<b?a+"|"+b:b+"|"+a;delete RUN.tries[tk];saveRun();}
 RUN.ded.push(d.id);saveRun();addScore(150,"ded");logLine("fil","Déduction : « "+d.title+" » (+150).");
 if(d.unlockPiece)logLine("sys","Pièce déscellée : "+PC(d.unlockPiece).name+".");
 META.types[d.type]=true;saveMeta();unlock("fil1");
@@ -1573,7 +1582,7 @@ h("button",{class:"btn bA",onclick:function(){setTab("textes");}},ic("doc",14),"
 VIEW.append(h("div",{class:"bhead"},bs,tools));VIEW.append(bd);
 var lg=h("div",{class:"legend"});
 TKEYS.forEach(function(k){lg.append(h("span",{class:"lg"},h("span",{class:"dot",style:"background:"+TYPES[k].color+";color:"+TYPES[k].color}),TYPES[k].label));});
-lg.append(h("span",{class:"lhint"},"Crème = texte, bleu = laboratoire. Les identifiants et les titres changent à chaque dossier et ne disent rien du contenu : seul le texte des indices permet de décider. Tous ne se relient pas — quatre paires seulement tiennent. Situe = une heure ET un lieu fixés ensemble ; Corrobore = deux sources qui confirment sans rien situer."));
+lg.append(h("span",{class:"lhint"},"Crème = texte, bleu = laboratoire. Les identifiants et les titres changent à chaque dossier et ne disent rien du contenu : seul le texte des indices permet de décider. Tous ne se relient pas — quatre paires seulement tiennent. Situe = une heure ET un lieu fixés ensemble ; Corrobore = deux sources qui confirment sans rien situer. Au choix du premier indice, un liseré rouge signale les essais infondés déjà tentés, un liseré bleu les bonnes paires mal qualifiées."));
 VIEW.append(lg);place();des();
 var rt=null;function onR(){clearTimeout(rt);rt=setTimeout(function(){if(bd.isConnected)place();},160);}
 window.addEventListener("resize",onR);CV.push(function(){window.removeEventListener("resize",onR);clearTimeout(rt);});
@@ -1609,6 +1618,9 @@ rows.push(r);});
 var body=h("div",{class:"sbody"},h("div",{class:"linkPair"},mini(a),h("span",{class:"linkKnot"},ic("link",20)),mini(b)));
 body.append(a.kind===b.kind?h("div",{class:"linkWarn"},ic("alert",12),"Deux éléments de même nature ne se suffisent pas : le bureau ne conclut qu'en croisant un témoignage et une trace."):
 h("div",{class:"linkWarn info"},ic("info",12),"Un texte et une analyse. Vérifie qu'ils parlent bien du même lieu, de la même heure ou de la même personne — sinon le fil est mort."));
+if(RUN.tries){var tk=a.id<b.id?a.id+"|"+b.id:b.id+"|"+a.id,tv=RUN.tries[tk];
+if(tv==="none")body.append(h("div",{class:"linkWarn"},ic("x",12),"Essai précédent infondé — ce fil ne mène nulle part."));
+else if(tv==="type")body.append(h("div",{class:"linkWarn info"},ic("info",12),"Bonne paire déjà tentée avec une mauvaise nature de lien."));}
 body.append(h("div",{class:"linkWarn"},ic("alert",12),"Fil infondé −"+Math.round(PEN_NONE*D().pen)+" pts · bonne paire mal qualifiée −"+Math.round(PEN_TYPE*D().pen)+" pts."));
 rows.forEach(function(r){body.append(r);});
 s.append(sHead("Le fil · comparer puis qualifier","Établir le lien",v.close));s.append(body);
