@@ -331,6 +331,55 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .mmSlot{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ln);background:radial-gradient(circle at 35% 28%,#20325a,#0a1120);display:flex;align-items:center;justify-content:center;font-family:var(--mo);font-size:21px;font-weight:700;color:var(--am2)}
 .mmSlot.f{border-color:var(--amd)}.mmSlot.l{border-color:var(--gr);color:var(--gr)}
 .mmPad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:320px;margin:0 auto;width:100%}
+/* picross */
+.pcTitle{font-family:var(--dp);font-size:15px;color:var(--am2);text-align:center;margin-bottom:10px}
+.pcWrap{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto;width:fit-content}
+.pcColsRow{display:flex;align-items:flex-end}
+.pcCorner{width:56px;flex:none}
+.pcColClues{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(318px,calc(100vw - 48px))}
+.pcColClues .cc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:var(--mo);font-size:11px;color:var(--dm);line-height:1.15;min-height:34px;padding-bottom:3px}
+.pcColClues .cc b{color:var(--am2);font-weight:700}
+.pcMainRow{display:flex;align-items:stretch}
+.pcRowClues{display:grid;grid-template-rows:repeat(10,1fr);gap:2px;width:56px;flex:none}
+.pcRowClues .cc{display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-right:6px;font-family:var(--mo);font-size:11px;color:var(--dm)}
+.pcRowClues .cc b{color:var(--am2);font-weight:700}
+.pcGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(318px,calc(100vw - 48px))}
+.pcCell{aspect-ratio:1;border-radius:3px;border:1px solid var(--ln);background:var(--i2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ft);cursor:pointer;transition:background .08s}
+.pcCell:hover{border-color:var(--am)}
+.pcCell.on{background:var(--am);border-color:var(--amd);box-shadow:inset 0 0 6px rgba(0,0,0,.25)}
+.pcCell.x{color:var(--ft);background:var(--i3)}
+/* canalisations */
+.ppWrap{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto;width:fit-content}
+.ppMark{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:min(336px,calc(100vw - 48px))}
+.ppMarkC{height:24px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ft)}
+.ppMarkC.ent{color:var(--tl);font-weight:700;background:rgba(45,212,196,.12);border:1px solid rgba(45,212,196,.4);border-radius:6px}
+.ppMarkC.out{color:var(--am2);font-weight:700;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);border-radius:6px}
+.ppGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:min(336px,calc(100vw - 48px))}
+.ppCell{height:52px;border-radius:8px;border:1px solid var(--ln);background:var(--i2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .1s;padding:0}
+.ppCell:hover{border-color:var(--am)}
+.ppCell.src{border-color:var(--tl);box-shadow:0 0 10px rgba(45,212,196,.35)}
+.ppCell.dst{border-color:var(--am);box-shadow:0 0 10px rgba(255,176,32,.35)}
+.ppSvg{width:100%;height:100%;display:block;transition:transform .16s;transform-origin:50% 50%}
+.ppSvg .cas{fill:none;stroke:var(--i4);stroke-width:26;stroke-linecap:butt}
+.ppSvg .cor{fill:none;stroke:#0c1524;stroke-width:13;stroke-linecap:butt}
+.ppSvg .flg{stroke:var(--ft);stroke-width:6;stroke-linecap:round}
+.ppCell.src,.ppCell.dst{cursor:not-allowed}
+.ppCell.flow .ppSvg .cas{stroke:#1a4a48}
+.ppCell.flow .ppSvg .cor{stroke:var(--tl)}
+.ppCell.flow{border-color:rgba(45,212,196,.55)}
+.ppCell.flow .ppSvg .flg{stroke:var(--tl)}
+.ppStub{position:relative;height:12px;width:min(336px,calc(100vw - 48px));margin:2px 0}
+.ppStubPipe{position:absolute;top:0;bottom:0;left:calc(var(--sx) - 13px);width:26px;background:var(--i4);border-radius:3px}
+.ppStubPipe::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:2px;bottom:2px;width:13px;background:#0c1524;border-radius:2px}
+.ppStub.flow .ppStubPipe{background:#1a4a48}
+.ppStub.flow .ppStubPipe::after{background:var(--tl)}
+.ppStub.top{margin:0 0 4px}
+.ppStub.bottom{margin:4px 0 0}
+.ppSvg .cor{fill:none;stroke:#0c1524;stroke-width:13;stroke-linecap:butt}
+.ppCell.flow .ppSvg .cas{stroke:#1a4a48}
+.ppCell.flow .ppSvg .cor{stroke:var(--tl)}
+.ppCell.flow{border-color:rgba(45,212,196,.55)}
+.ppCell.flow.src .ppSvg .cas,.ppCell.flow.src .ppSvg .cor{stroke:var(--tl)}
 .mmKey{height:42px;border-radius:9px;border:1px solid var(--ln);background:var(--i3);color:var(--tx);font-family:var(--mo);font-size:16px;font-weight:700}
 .mmKey:hover{border-color:var(--am);color:var(--am2)}.mmKey.act{font-size:11px;color:var(--am2)}
 .mmHist{display:flex;flex-direction:column;gap:5px;max-height:170px;overflow-y:auto}
@@ -364,8 +413,8 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .baBeam{width:52px;height:6px;position:relative;margin-bottom:13px;flex:none}
 .baBeam i{position:absolute;inset:0;background:var(--amd);border-radius:3px;transition:transform .35s}
 .baBeam[data-t="l"] i{transform:rotate(-14deg)}.baBeam[data-t="r"] i{transform:rotate(14deg)}
-.baTokens{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.baTok{width:41px;height:41px;border-radius:50%;border:2px solid var(--ln);background:radial-gradient(circle at 35% 30%,#20325a,#0a1120);color:var(--tx);font-family:var(--mo);font-weight:700;font-size:14px}
+.baTokens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;justify-content:center}
+.baTok{width:100%;height:40px;border-radius:50%;border:2px solid var(--ln);background:radial-gradient(circle at 35% 30%,#20325a,#0a1120);color:var(--tx);font-family:var(--mo);font-weight:700;font-size:14px}
 .baTok.l{border-color:var(--bl);color:var(--bl)}.baTok.r{border-color:var(--mg);color:var(--mg)}
 .baTok.k{opacity:.32;border-style:dashed;cursor:not-allowed}
 .baRes{font-family:var(--mo);font-size:11px;color:var(--am2);min-height:17px;text-align:center;line-height:1.45}
@@ -643,7 +692,7 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .dock{left:5px;right:5px;transform:none;justify-content:space-between;gap:1px;padding:4px}
 .db{min-width:0;flex:1;padding:6px 1px 5px}.db span{font-size:7px}.db .ic{width:18px;height:18px}.dbnum{right:1px}
 .pgrid,.sgrid{grid-template-columns:1fr}
-.board{height:auto;min-height:330px}
+.board{height:auto;min-height:440px}
 .node{padding:6px 7px}
 .ntitle{font-size:9.5px;line-height:1.22;margin-bottom:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nsrc{display:none}.nkind{font-size:6px;margin:12px 0 2px}
@@ -733,7 +782,7 @@ function load(k,f){try{var v=localStorage.getItem("minuit."+k);return v?JSON.par
 function save(k,v){try{localStorage.setItem("minuit."+k,JSON.stringify(v));}catch(e){}}
 function hourShift(x,plus){var p=String(x).split("h");var t=(Number(p[0])||0)*60+(Number(p[1])||0)+(plus||0);t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,"0")+"h"+String(t%60).padStart(2,"0");}
 function fillS(s,c){return String(s).replace(/\{(\w+)\}/g,function(m,k){return c[k]!==undefined&&c[k]!==null?c[k]:m;});}
-var ICON={folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',doc:'<path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/>',flask:'<path d="M9 3h6M10 3v5l-5.2 9.2A2 2 0 0 0 6.6 20h10.8a2 2 0 0 0 1.8-2.8L14 8V3M7.5 14h9"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.6-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.4.3 3.9 1.7 4.4 4.4"/>',thread:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 5.4l10 1.3M5.4 7l.5 9M8 18h8M18.7 9l-.6 7"/>',journal:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM9 6h6M9 10h6"/>',archive:'<path d="M3 4h18v4H3zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',sound:'<path d="M4 10v4h4l5 4V6l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',mute:'<path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6M22 9l-5 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.6 2.4c-.9.35-1 1-1 1.7M12 17h.01"/>',spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M5 19l5-5 3 3 4-4 4 4"/>',wave:'<path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"/>',bolt:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10.5 13.5L21 3M16 8l3 3"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM8 3v18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',scale:'<path d="M12 4v16M8 20h8M4 7h16M6 7l-2.8 5.5a3 3 0 0 0 5.6 0zM18 7l-2.8 5.5a3 3 0 0 0 5.6 0z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/>',receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',moon:'<path d="M20 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10 10.5z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',gavel:'<path d="M9 7l8 8M12 4l8 8M10.5 5.5l-6 6 3 3 6-6M3 21h10"/>',pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L13 16.6M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11 7.4"/>',shuffle:'<path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4.5-5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.8c-.8.6-1.5 1.3-1.5 2.2h-4c0-.9-.7-1.6-1.5-2.2A6 6 0 0 1 12 3z"/>',quote:'<path d="M9 7H5v6h4c0 3-1.5 4-3 4.5M19 7h-4v6h4c0 3-1.5 4-3 4.5"/>',mark:'<path d="M4 20h16M6 15l8-8 3 3-8 8H6z"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>',medal:'<circle cx="12" cy="15" r="5"/><path d="M9 3l3 6 3-6M8 3h8"/>',anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M4 13c0 5 4 8 8 8s8-3 8-8"/>',feather:'<path d="M20 4c-6 0-12 4-13 12l-3 4M7 16h6c4 0 7-5 7-12"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-3 4M15 17l3 4"/>',mask:'<path d="M4 5c4 2 12 2 16 0v6c0 6-4 9-8 9s-8-3-8-9z"/>',ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z"/>',safe:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M12 8V4"/>',aperture:'<circle cx="12" cy="12" r="9"/><path d="M12 3v6l5 8M3.5 8.5h12l3 7M6 20l3-5.5L20 16"/>',finger:'<path d="M12 11c0 3.5-.5 6-1.5 8M8.5 10a3.5 3.5 0 0 1 7 0c0 2-.2 4-.6 6M5.5 8a6.5 6.5 0 0 1 13 0c0 1.5-.1 3-.3 4.5M12 3a9 9 0 0 0-9 9"/>',sigma:'<path d="M17 5H7l6 7-6 7h10"/>'};
+var ICON={folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',doc:'<path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/>',flask:'<path d="M9 3h6M10 3v5l-5.2 9.2A2 2 0 0 0 6.6 20h10.8a2 2 0 0 0 1.8-2.8L14 8V3M7.5 14h9"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.6-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.4.3 3.9 1.7 4.4 4.4"/>',thread:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 5.4l10 1.3M5.4 7l.5 9M8 18h8M18.7 9l-.6 7"/>',journal:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM9 6h6M9 10h6"/>',archive:'<path d="M3 4h18v4H3zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',sound:'<path d="M4 10v4h4l5 4V6l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',mute:'<path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6M22 9l-5 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.6 2.4c-.9.35-1 1-1 1.7M12 17h.01"/>',spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M5 19l5-5 3 3 4-4 4 4"/>',wave:'<path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"/>',bolt:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10.5 13.5L21 3M16 8l3 3"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM8 3v18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',scale:'<path d="M12 4v16M8 20h8M4 7h16M6 7l-2.8 5.5a3 3 0 0 0 5.6 0zM18 7l-2.8 5.5a3 3 0 0 0 5.6 0z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/>',receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',moon:'<path d="M20 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10 10.5z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5 3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',gavel:'<path d="M9 7l8 8M12 4l8 8M10.5 5.5l-6 6 3 3 6-6M3 21h10"/>',pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L13 16.6M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11 7.4"/>',shuffle:'<path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4.5-5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.8c-.8.6-1.5 1.3-1.5 2.2h-4c0-.9-.7-1.6-1.5-2.2A6 6 0 0 1 12 3z"/>',quote:'<path d="M9 7H5v6h4c0 3-1.5 4-3 4.5M19 7h-4v6h4c0 3-1.5 4-3 4.5"/>',mark:'<path d="M4 20h16M6 15l8-8 3 3-8 8H6z"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>',medal:'<circle cx="12" cy="15" r="5"/><path d="M9 3l3 6 3-6M8 3h8"/>',anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M4 13c0 5 4 8 8 8s8-3 8-8"/>',feather:'<path d="M20 4c-6 0-12 4-13 12l-3 4M7 16h6c4 0 7-5 7-12"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-3 4M15 17l3 4"/>',mask:'<path d="M4 5c4 2 12 2 16 0v6c0 6-4 9-8 9s-8-3-8-9z"/>',ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z"/>',safe:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M12 8V4"/>',aperture:'<circle cx="12" cy="12" r="9"/><path d="M12 3v6l5 8M3.5 8.5h12l3 7M6 20l3-5.5L20 16"/>',finger:'<path d="M12 11c0 3.5-.5 6-1.5 8M8.5 10a3.5 3.5 0 0 1 7 0c0 2-.2 4-.6 6M5.5 8a6.5 6.5 0 0 1 13 0c0 1.5-.1 3-.3 4.5M12 3a9 9 0 0 0-9 9"/>',sigma:'<path d="M17 5H7l6 7-6 7h10"/>',wrench:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7 6.3 21l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-3 3-3-3z"/>'};
 function ic(n,s){var sz=s||18;var e=h("span",{class:"ic",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[n]||ICON.info)+"</svg>"});e.style.width=sz+"px";e.style.height=sz+"px";return e;}
 (function(){var ns=document.querySelectorAll("[data-i]");for(var i=0;i<ns.length;i++)ns[i].innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[ns[i].dataset.i]||ICON.info)+"</svg>";})();
 var SND={ctx:null,g:null,muted:false,
@@ -1038,29 +1087,29 @@ var GLYPHS=[["▲","▼","◆","●","■","★","✚","✦","♠","♦","✖","
 var GSETS=[{p:["Léonie","Camille","Auguste"],l:["Loge 2","Coulisse","Caisse"],t:["20h42","20h46","20h49"]},{p:["Aubry","Nina","Radek"],l:["Cabine 4","Quai","Dépôt"],t:["23h30","23h55","00h20"]},{p:["Piero","Camille","Viktor"],l:["Couchette 12","Cabine tête","Machine"],t:["23h20","00h40","01h30"]},{p:["Irène","Simon","Hélène"],l:["Réserve","Atelier","Salon"],t:["21h40","22h15","22h50"]}];
 var SCENES=["quai","phare","metro","atelier","theatre","train","biblio","ruelle"];
 var POOL=["taquin","chrono","lights","memory","balance","grille","rings","scelles","revelateur","empreinte","onde"];
-var PMETA={taquin:{n:"Photographie déchirée",k:"image",d:"Un cliché retrouvé en neuf morceaux. Quelqu'un a voulu qu'on ne le regarde pas."},chrono:{n:"Main courante déchirée",k:"book",d:"Cinq fragments de registre arrachés et mélangés. Les heures ont été effacées."},lights:{n:"Tableau électrique",k:"bolt",d:"Seize veilleuses éteintes. Chaque interrupteur bascule aussi ses voisines."},memory:{n:"Microfiches du bureau",k:"copy",d:"Huit paires de tampons colorés, mélangées par les premiers secours."},balance:{n:"Jetons de consigne",k:"scale",d:"Huit jetons, un contrefait plus léger. Trois pesées au maximum."},grille:{n:"Registre des présences",k:"users",d:"Trois personnes, trois postes, trois heures. Les témoignages se croisent."},rings:{n:"Le comparateur",k:"safe",d:"Trois molettes, trois degrés secrets. Dix secondes par molette."},scelles:{n:"Les scellés",k:"lock",d:"Quatre goupilles visibles, une seule active à la fois."},revelateur:{n:"Le révélateur",k:"aperture",d:"Trois bains, trois réglages. Le cliché doit apparaître juste."},empreinte:{n:"L'empreinte",k:"finger",d:"Neuf tampons colorés et sonores. Quatre manches à reproduire."},onde:{n:"L'onde spectrale",k:"wave",d:"Cale fréquence, amplitude et phase sur la cible. Accord à tenir une seconde."},crypto:{n:"Note chiffrée",k:"pen",d:"Un message en symboles. Le labo offre une lettre ; Vasseur facture le reste."},mastermind:{n:"Coffret scellé",k:"lock",d:"Un casier à quatre chiffres distincts protège ce qu'on n'a pas jeté."}};
+var PMETA={taquin:{n:"Photographie déchirée",k:"image",d:"Un cliché retrouvé en neuf morceaux. Quelqu'un a voulu qu'on ne le regarde pas."},chrono:{n:"Main courante déchirée",k:"book",d:"Cinq fragments de registre arrachés et mélangés. Les heures ont été effacées."},lights:{n:"Tableau électrique",k:"bolt",d:"Seize veilleuses éteintes. Chaque interrupteur bascule aussi ses voisines."},memory:{n:"Microfiches du bureau",k:"copy",d:"Huit paires de tampons colorés, mélangées par les premiers secours."},balance:{n:"Jetons de consigne",k:"scale",d:"Huit jetons, un contrefait plus léger. Trois pesées au maximum."},grille:{n:"Registre des présences",k:"users",d:"Trois personnes, trois postes, trois heures. Les témoignages se croisent."},rings:{n:"Le comparateur",k:"safe",d:"Trois molettes, trois degrés secrets. Dix secondes par molette."},scelles:{n:"Les scellés",k:"lock",d:"Quatre goupilles visibles, une seule active à la fois."},revelateur:{n:"Le révélateur",k:"aperture",d:"Trois bains, trois réglages. Le cliché doit apparaître juste."},empreinte:{n:"L'empreinte",k:"finger",d:"Neuf tampons colorés et sonores. Quatre manches à reproduire."},onde:{n:"L'onde spectrale",k:"wave",d:"Cale fréquence, amplitude et phase sur la cible. Accord à tenir une seconde."},crypto:{n:"Note chiffrée",k:"pen",d:"Un message en symboles. Le labo offre une lettre ; Vasseur facture le reste."},mastermind:{n:"Coffret scellé",k:"lock",d:"Un casier à quatre chiffres distincts protège ce qu'on n'a pas jeté."},picross:{n:"Picross du coffre",k:"grid",d:"Dix sur dix : une image cachée que seuls les chiffres révèlent."},pipes:{n:"Canalisations scellées",k:"shuffle",d:"Fais tourner les conduits : l'eau doit joindre l'entrée à la sortie."}};
 var NEUTRAL_TITLES=["Feuille volante","Pièce annexe","Copie carbone","Feuillet corné","Note de service","Bordereau","Extrait du jour","Fiche de suivi","Annexe au procès-verbal","Feuille de garde","Cahier ouvert","Bloc-notes","Chemise bleue","Sous-chemise","Feuille froissée","Papier pelure","Double exemplaire","Note agrafée","Feuille d'angle","Carnet de poche","Feuillet détaché","Note au crayon","Feuille quadrillée","Bande de papier"];
-var LEAD_INS=["Sur le feuillet, on lit : ","Le document porte : ","Une ligne ressort : ","À mi-hauteur, cette mention : ","En marge, quelqu'un a noté : ","Le papier porte, d'une autre main : ","Au recto, on distingue : ","Sous la rature, il reste : "];
-var TAIL_INS=[" C'est tracé d'une main pressée."," Le reste de la ligne est illisible."," Rien d'autre ne suit."," L'encre a bavé sur la fin."," La suite du feuillet est blanche."," Personne n'a contresigné."," Le papier est corné à cet endroit."," Une tache masque la fin de la phrase."];
-var FILLER=["Le feuillet porte des ratures anciennes, sans rapport avec cette nuit.","Une colonne de chiffres occupe le bas de la page : des totaux de service.","Le tampon du bureau est apposé de travers, à moitié effacé.","Quelqu'un a plié la feuille en quatre, puis l'a dépliée.","Une odeur de tabac froid imprègne encore le papier.","Les bords sont jaunis ; le document a beaucoup circulé.","Un trombone a laissé une trace de rouille en haut à gauche.","Le verso porte une liste de noms raturés, aucun ne correspond."];
+var LEAD_INS=["Sur le feuillet, on lit encore : ","Le document porte, d'une main sûre : ","Une ligne ressort du gris du papier : ","À mi-hauteur, cette mention, tracée à la hâte : ","En marge, quelqu'un a noté de travers : ","Le papier porte, d'une autre main que la sienne : ","Au recto, on distingue à peine : ","Sous la rature, il reste, tenace : "];
+var TAIL_INS=[" C'est tracé d'une main pressée, qui tremblait en fin de ligne."," Le reste de la ligne est illisible — ou l'on a voulu qu'il le soit."," Rien d'autre ne suit, et ce rien même pèse."," L'encre a bavé sur la fin, comme si la main s'était levée vite."," La suite du feuillet est blanche, d'un blanc qui n'apaise rien."," Personne n'a contresigné, et chacun avait sa raison."," Le papier est corné à cet endroit : on y est revenu souvent."," Une tache masque la fin de la phrase — elle s'arrête net."];
+var FILLER=["Le feuillet porte des ratures anciennes, sans rapport avec cette nuit — on ne rature pas deux fois par hasard.","Une colonne de chiffres occupe le bas de la page : des totaux de service, dressés d'une main tranquille.","Le tampon du bureau est apposé de travers, à moitié effacé — quelqu'un avait pressé le geste.","Quelqu'un a plié la feuille en quatre, puis l'a dépliée : on ne plie pas ainsi ce qu'on n'aime pas.","Une odeur de tabac froid imprègne encore le papier ; elle ne dit ni l'heure, ni la main.","Les bords sont jaunis ; le document a beaucoup circulé avant de mériter l'ombre du dossier.","Un trombone a laissé une trace de rouille en haut à gauche, vieille de plusieurs lunes.","Le verso porte une liste de noms raturés, aucun ne correspond — mais tous avaient quelque chose à perdre."];
 var DECOYS=[
 {x:"Le veilleur de la nuit précédente a signé le registre à {hA}, mais ce n'était pas cette nuit-là.",n:"Une heure de la veille ne situe rien de cette nuit."},
-{x:"On m'a parlé d'un rendez-vous à {alt}, sans jour ni heure.",n:"Un lieu sans heure ne fixe pas le rendez-vous."},
-{x:"J'ai cru reconnaître {sgAlt}, mais la lampe était trop faible pour jurer.",n:"Une reconnaissance incertaine ne désigne personne."},
-{x:"Le relevé indique {hB}, mais l'appareil était déréglé ce soir-là.",n:"Une trace douteuse ne peut être confrontée à rien."},
-{x:"La porte de {alt} reste ouverte jusqu'à {hA}, c'est la consigne d'hiver.",n:"Une consigne de service n'établit pas une présence."},
-{x:"Quelqu'un portait {sgAlt} la semaine dernière, je l'ai vu au marché.",n:"Un vêtement vu un autre jour ne prouve rien cette nuit."},
-{x:"J'ai entendu une porte claquer vers {hB}, impossible de dire laquelle.",n:"Un bruit sans auteur ne relie personne à un geste."},
-{x:"Il y avait du monde au café jusqu'à {hA}, comme tous les soirs.",n:"Une affluence habituelle ne désigne personne."},
-{x:"On m'a parlé d'un règlement de comptes, mais je ne tiens aucun nom.",n:"Une rumeur sans source n'entre pas dans un dossier."},
-{x:"Je me souviens d'une odeur de gasoil vers {hB}, très forte.",n:"Une odeur ne date pas un geste."},
-{x:"Un homme en {sgAlt} est passé à {hA}, il allait vers la ville.",n:"Un passage vers la ville n'établit pas une présence sur les lieux."},
-{x:"Quelqu'un a demandé des renseignements à {hB} la veille, sans nom.",n:"Sans nom ni trace, cela ne se relie à rien."},
-{x:"Le cahier de consignes impose un rondage à {hA} ; personne ne l'a signé.",n:"Une consigne non signée ne prouve pas un passage."},
-{x:"On a retrouvé un ticket de {alt} daté d'il y a trois semaines.",n:"Un ticket ancien ne se rattache pas à cette nuit."}];
+{x:"On m'a parlé d'un rendez-vous à {alt}, sans jour ni heure. Les rendez-vous qui s'ignorent s'effacent.",n:"Un lieu sans heure ne fixe pas le rendez-vous."},
+{x:"J'ai cru reconnaître {sgAlt}, mais la lampe était trop faible pour jurer — et l'on ne jure pas sur un doute.",n:"Une reconnaissance incertaine ne désigne personne."},
+{x:"Le relevé indique {hB}, mais l'appareil était déréglé ce soir-là, comme tant d'autres choses.",n:"Une trace douteuse ne peut être confrontée à rien."},
+{x:"La porte de {alt} reste ouverte jusqu'à {hA}, c'est la consigne d'hiver. La consigne ne connaît pas les visites.",n:"Une consigne de service n'établit pas une présence."},
+{x:"Quelqu'un portait {sgAlt} la semaine dernière, je l'ai vu au marché. Le marché n'est pas la nuit.",n:"Un vêtement vu un autre jour ne prouve rien cette nuit."},
+{x:"J'ai entendu une porte claquer vers {hB}, impossible de dire laquelle. Le sommeil tient mal les nombres.",n:"Un bruit sans auteur ne relie personne à un geste."},
+{x:"Il y avait du monde au café jusqu'à {hA}, comme tous les soirs — précisément comme tous les soirs.",n:"Une affluence habituelle ne désigne personne."},
+{x:"On m'a parlé d'un règlement de comptes, mais je ne tiens aucun nom. Une rumeur voyage sans bagage.",n:"Une rumeur sans source n'entre pas dans un dossier."},
+{x:"Je me souviens d'une odeur de gasoil vers {hB}, très forte — l'odorat ne signe pas de procès-verbal.",n:"Une odeur ne date pas un geste."},
+{x:"Un homme en {sgAlt} est passé à {hA}, il allait vers la ville. Vers la ville, pas vers les lieux.",n:"Un passage vers la ville n'établit pas une présence sur les lieux."},
+{x:"Quelqu'un a demandé des renseignements à {hB} la veille, sans nom. La veille est un pays qui ne connaît pas cette nuit.",n:"Sans nom ni trace, cela ne se relie à rien."},
+{x:"Le cahier de consignes impose un rondage à {hA} ; personne ne l'a signé. Une ligne vide n'est pas une alibi.",n:"Une consigne non signée ne prouve pas un passage."},
+{x:"On a retrouvé un ticket de {alt} daté d'il y a trois semaines — trois semaines sont une éternité, dans une enquête.",n:"Un ticket ancien ne se rattache pas à cette nuit."}];
 var OTHER_G=["le joint a été remplacé la semaine précédente","la poussière a été essuyée d'un chiffon sec","le papier a été plié en quatre puis déplié","la vitre a été nettoyée au white-spirit"];
 function pickGames(r,seq){var off=ri(r,0,POOL.length-1);function at(k){return POOL[((seq*3+off+k)%POOL.length+POOL.length)%POOL.length];}
-var out=[at(0),at(1),at(2),"mastermind"];if(r()<.68)out[ri(r,0,2)]="crypto";return out;}
+var out=[at(0),at(1),at(2),pick(r,["mastermind","picross","pipes"])];if(r()<.68)out[ri(r,0,2)]="crypto";return out;}
 function makePhrase(r,gr){function cl(t){return t.toUpperCase().replace(/[^A-Z' ]/g,"").replace(/\s+/g," ").trim();}
 for(var k=0;k<40;k++){var g=pick(r,gr),s=pick(r,g.s),v=g.v[s.g+s.n]||g.v.ms,t=cl(s.t+" "+v+" "+pick(r,g.c));
 var u={},L=t.replace(/[^A-Z]/g,"");for(var i=0;i<L.length;i++)u[L[i]]=1;
@@ -1262,25 +1311,25 @@ saisieCount+=mine.length;
 saisies.push(mine);});
 var sus=cast.map(function(s,k){
 var qa=[{q:"Où étiez-vous cette nuit-là ?",a:[s._oral]},
-{q:"Qu'aviez-vous à perdre dans cette affaire ?",stake:true,a:["Parlons franchement. ",{x:motives[k].i,n:"Un intérêt n'est pas un geste : le bureau note l'enjeu, mais il ne prouve rien."}," Voilà. Ce n'est pas une preuve."]}];
+{q:"Qu'aviez-vous à perdre dans cette affaire ?",stake:true,a:["Parlons franchement, puisque tout se sait tôt ou tard. ",{x:motives[k].i,n:"Un intérêt n'est pas un geste : le bureau note l'enjeu, mais il ne prouve rien."}," Voilà. Vous cherchez un geste, pas un mobile — et ce n'est pas une preuve."]}];
 if(s.name===wit.name){var gest=method.charAt(0).toUpperCase()+method.slice(1);
 var isMeth=chosen.some(function(t){return t.fam==="method";});
 var methTpl=chosen.filter(function(t){return t.fam==="method";})[0];
 if(isMeth&&methTpl.ty==="situe")gest+=", à "+D.key+", vers "+hR;
 var tid=isMeth?("T"+methTpl.k):null;
-qa.push({q:"Que savez-vous du geste lui-même ?",a:isMeth?[pick(r,["Je vais vous dire ce que j'ai compris. ","Écoutez bien. ","Voilà ce que j'ai vu. "]),{x:gest,c:tid},". C'est technique, mais je l'ai vu."]:[nd()," Je n'ai rien vu d'autre."]});}
+qa.push({q:"Que savez-vous du geste lui-même ?",a:isMeth?[pick(r,["Je vais vous dire ce que j'en ai compris, et vous en ferez votre profit. ","Écoutez bien, je ne le dirai qu'une fois. ","Voilà ce que mes yeux ont retenu, pour ce qu'ils valent. "]),{x:gest,c:tid},". C'est technique, mais je l'ai vu de mes yeux — et je n'oublierai pas de sitôt."]:[nd()," Je n'ai rien vu d'autre, et je dormirai mieux sans le revoir."]});}
 else qa.push({q:"Que savez-vous du geste lui-même ?",a:[nd()," Je n'ai rien vu d'autre."]});
 /* preuves matérielles opposées au suspect : les saisies du labo, confrontées en interrogatoire */
 var sais=saisies[k].filter(Boolean);
 if(sais.length){
 sais.forEach(function(c2){c2.mentionedBy=s.name;});
-var parts=[pick(r,["On me montre ça ? ","Tenez, regardez. ","Mes affaires, mes traces. "])];
+var parts=[pick(r,["On me montre ça ? Voyez-vous ça. ","Tenez, regardez — et jugez après. ","Mes affaires, mes traces : le bureau est bien documenté. "])];
 sais.forEach(function(c2,i2){
 parts.push({x:(i2?"; ":"")+"Saisie n° "+c2.code+" — "+c2.text,c:c2.id});
 if(i2<sais.length-1)parts.push(" ; ");});
-parts.push(pick(r,[" Voilà ce qu'on a trouvé sur moi. C'est tout ?"," C'est à moi, oui. Et alors ?"," Je ne peux rien nier : c'est signé."]));
+parts.push(pick(r,[" Voilà ce qu'on a trouvé sur moi. Est-ce tout, ou faut-il s'attendre à pire ?"," C'est à moi, oui. Et alors ? Vous en ferez ce que le bureau voudra."," Je ne peux rien nier : c'est signé, scellé, et tenu contre moi."]));
 qa.push({q:"Vos mains, vos affaires — que dit le labo ?",a:parts});}
-else qa.push({q:"Vos mains, vos affaires — que dit le labo ?",a:["On n'a rien sur moi, et ça se voit."," Le labo n'a rien à me montrer. "]});
+else qa.push({q:"Vos mains, vos affaires — que dit le labo ?",a:["On n'a rien sur moi, et ça se voit : cherchez mieux."," Le labo n'a rien à me montrer, et je ne vais pas l'aider. "]});
 return{id:"s"+k,name:s.name,role:s.role,hat:s.hat,look:s.look,sign:s.sign,mark:s.mark,alibi:s._oral,hourHidden:s._hidden,motive:motives[k],qa:qa};});
 /* réparer les ids texte des déductions method (interrogatoire) */
 ded.forEach(function(d){if(byId[d.a]&&!byId[d.a])d.a=d.a;});
@@ -1583,7 +1632,7 @@ function stars(n,s){var o=h("span",{class:"stars"});for(var i=0;i<3;i++){var e=i
 function pStars(n){var o=h("span",{class:"rstars"});for(var i=0;i<3;i++){var e=ic("star",11);if(i<n)e.classList.add("on");o.append(e);}return o;}
 function vDossier(){var c=CASE,d=D(),dp=c.pieces.filter(function(p){return pState(p)==="done";}).length;
 var q=qProg(),tt=q.total,tg=q.got;c.docs.forEach(function(x){var p=dProg(x);tt+=p.total;tg+=p.got;});
-var ar=RUN.ded.length===c.deductions.length;
+var ar=RUN.ded.length===c.deductions.length&&RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done;
 var prog=Math.round((dp/4*.28+tg/Math.max(1,tt)*.24+RUN.ded.length/c.deductions.length*.3+(RUN.mDone?.08:0)+(RUN.closed?.1:0))*100);
 var rep=h("article",{class:"paper rep"},
 h("div",{style:"display:flex;justify-content:space-between;align-items:flex-start;gap:11px;flex-wrap:wrap"},
@@ -1599,7 +1648,7 @@ var obj=h("div",{class:"card"},h("div",{class:"kick"},ic("target",12),"Objectifs
 orow("doc","Lire et relever","Aucun passage n'est étiqueté preuve.",tg+"/"+tt,tg===tt),
 orow("flask","Analyser au laboratoire","Chaque épreuve crée un indice matériel.",dp+"/4",dp===4),
 orow("thread","Croiser texte et labo","Les titres sont neutres : relis les textes.",RUN.ded.length+"/"+c.deductions.length,RUN.ded.length===c.deductions.length),
-orow("gavel","Le réquisitoire","Mordoku du procureur, puis trois questions.",RUN.closed&&RUN.verdict&&RUN.verdict.ok?"✓":(RUN.mDone?"mordoku ✓":"—"),!!(RUN.closed&&RUN.verdict&&RUN.verdict.ok)),
+orow("gavel","Le réquisitoire","Coffre scellé, Mordoku du procureur, puis trois questions.",RUN.closed&&RUN.verdict&&RUN.verdict.ok?"✓":(RUN.mDone?"mordoku ✓":(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"coffre ✓":"—")),!!(RUN.closed&&RUN.verdict&&RUN.verdict.ok)),
 h("div",{class:"bar"},h("i",{style:"width:"+prog+"%"})));
 var tok=h("div",{class:"card"},h("div",{class:"kick"},ic("spark",12),"Jetons du bureau"),
 h("div",{class:"obj"},h("span",{class:"objI",style:"color:var(--mg);border-color:rgba(242,107,245,.45)"},ic("spark",15)),h("div",{class:"objT"},"Intuition",h("small",{},"Un indice décisif, en épreuve ou au fil.")),h("span",{class:"objV","data-tok":"intu"},"×"+RUN.tokens.intu)),
@@ -1607,7 +1656,7 @@ h("div",{class:"obj"},h("span",{class:"objI",style:"color:var(--bl);border-color
 var acc;
 if(RUN.closed)acc=h("div",{class:"card note"},h("div",{class:"kick"},ic("gavel",12),"Réquisition"),h("p",{},"L'affaire est close. Le fil reste consultable."),h("button",{class:"btn bh",onclick:vVerdict},ic("journal",14),"Voir le rapport"));
 else acc=h("div",{class:"card note"},h("div",{class:"kick"},ic("gavel",12),"Réquisitoire"),
-ar?h("p",{},"Le fil est complet. Le procureur vous reçoit : un Mordoku à sceller, puis trois questions."):h("p",{},"Établis les "+c.deductions.length+" déductions pour ouvrir le réquisitoire. ("+RUN.ded.length+"/"+c.deductions.length+")"),
+ar?h("p",{},"Le fil est complet et le coffre a cédé. Le procureur vous reçoit : un Mordoku à sceller, puis trois questions."):h("p",{},"Établis les "+c.deductions.length+" déductions et fais céder le coffre scellé pour ouvrir le réquisitoire. ("+RUN.ded.length+"/"+c.deductions.length+" · coffre "+(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"ouvert":"scellé")+")"),
 h("button",{class:"btn bR"+(ar?" pulse":""),disabled:!ar,onclick:vReq},ic("gavel",14),RUN.mDone?"Reprendre":"Entrer chez le procureur"),
 h("div",{style:"margin-top:10px"},h("button",{class:"btn bD sm",onclick:function(){confirmBox({title:"Clore sans résoudre ?",text:"La vérité sera versée aux archives, sans gloire ni points de réquisition.",ok:"Clore",onOk:function(){finalize(false);}});}},"Clore sans résoudre")));
 var ac=h("div",{class:"card"},h("div",{class:"kick",style:"color:var(--go)"},ic("trophy",12),"Succès du bureau"),
@@ -1745,7 +1794,7 @@ if(SET.board.mode==="auto")SET.board.mode=mob?"grid":"free";
 if(SET.board.size==null)SET.board.size=mob?0:1;
 var stx=h("span",{},"Relier : touche un indice, puis un autre."),bs=h("div",{class:"bstat"},ic("link",13),stx);
 var dc=h("span",{class:"dcount"},"Déductions "+RUN.ded.length+"/"+c.deductions.length);
-var ar=RUN.ded.length===c.deductions.length&&!RUN.closed;
+var ar=RUN.ded.length===c.deductions.length&&RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done&&!RUN.closed;
 var ib=h("button",{class:"btn bh sm","data-fi":"1",onclick:function(){if(BA)BA.intu();}},ic("spark",12),"Intuition ×"+RUN.tokens.intu);
 var mb=h("button",{class:"btn bh sm",onclick:function(){SET.board.mode=SET.board.mode==="grid"?"free":"grid";save("set",SET);mb.innerHTML="";mb.append(ic(SET.board.mode==="grid"?"grid":"gauge",12));mb.append(SET.board.mode==="grid"?"Vue grille":"Vue libre");BA.re();}},ic(SET.board.mode==="grid"?"grid":"gauge",12),SET.board.mode==="grid"?"Vue grille":"Vue libre");
 var sb=h("button",{class:"btn bh sm",onclick:function(){SET.board.size=(SET.board.size+1)%3;save("set",SET);sb.innerHTML="";sb.append(ic("gauge",12));sb.append(["A−","A","A+"][SET.board.size]);BA.re();}},ic("gauge",12),["A−","A","A+"][SET.board.size]);
@@ -2020,7 +2069,8 @@ mount:function(b,api){var code=shuf(api.r,[0,1,2,3,4,5,6,7,8,9]).slice(0,4),gs=[
 var sl=h("div",{class:"mmSlots"}),hi=h("div",{class:"mmHist"}),tr=h("div",{class:"mgNote"}),pd=h("div",{class:"mmPad"});
 function full(){for(var i=0;i<4;i++)if(lock[i]===undefined&&gs[i]===null)return false;return true;}
 function cur(){return [0,1,2,3].map(function(i){return lock[i]!==undefined?lock[i]:gs[i];});}
-var vb=h("button",{class:"mmKey act",style:"grid-column:span 2",onclick:val},"Valider");
+var vb=h("button",{class:"mmKey act",style:"grid-column:span 3",onclick:val},"Valider");
+var eb=h("button",{class:"mmKey act",style:"grid-column:span 2",onclick:back},"Effacer");
 function draw(){sl.innerHTML="";
 for(var i=0;i<4;i++){var v=lock[i]!==undefined?lock[i]:gs[i];
 sl.append(h("div",{class:"mmSlot"+(v!=null?" f":"")+(lock[i]!==undefined?" l":"")},v!=null?String(v):"·"));}
@@ -2040,13 +2090,230 @@ var pool=shuf(api.r,[0,1,2,3,4,5,6,7,8,9].filter(function(d){return keep.indexOf
 code=[0,1,2,3].map(function(i2){return lock[i2]!==undefined?lock[i2]:pool.pop();});
 SND.fx("err");api.say("Casier bloqué — mécanisme réarmé. Faute comptée.");toast("Le casier s'est réarmé : nouveau code, chiffres révélés conservés.","warn","lock");}
 else api.say(r.e+" bien placé(s), "+r.n+" présent(s) ailleurs.");draw();}
-for(var d=1;d<=9;d++)(function(v){pd.append(h("button",{class:"mmKey",onclick:function(){press(v);}},String(v)));})(d);
-pd.append(h("button",{class:"mmKey act",onclick:back},"⌫"));
-pd.append(h("button",{class:"mmKey",onclick:function(){press(0);}},"0"));pd.append(vb);
+for(var d=1;d<=5;d++)(function(v){pd.append(h("button",{class:"mmKey",onclick:function(){press(v);}},String(v)));})(d);
+for(var d=6;d<=9;d++)(function(v){pd.append(h("button",{class:"mmKey",onclick:function(){press(v);}},String(v)));})(d);
+pd.append(h("button",{class:"mmKey",onclick:function(){press(0);}},"0"));
+pd.append(eb);pd.append(vb);
 b.append(sl);b.append(tr);b.append(pd);b.append(hi);draw();api.say("Le casier attend sa combinaison.");
 return{hint:function(){var i=-1;for(var k=0;k<4;k++)if(lock[k]===undefined){i=k;break;}
 if(i<0)return false;lock[i]=code[i];gs[i]=null;SND.fx("pin");draw();
 if(Object.keys(lock).length===4){done=true;api.solve(1);}return true;}};}};
+GAMES.picross={title:"Le picross du coffre",icon:"grid",par:{c:70,t:0,s:420},
+ob:"Dix lignes, dix colonnes : chaque chiffre à gauche et en haut donne la suite des blocs pleins de sa ligne ou de sa colonne, dans l'ordre. Remplis la grille à l'identique — trop de cases noires, et l'image se perd. Un clic remplit, reclic barre, troisième clic efface.",
+mount:function(b,api){var N=10;
+var BANK=[
+{t:"La clé",g:"0011110000|0001000100|0001000100|0001111000|0000100000|0000100000|0000100000|0000100000|0000101000|0000100000"},
+{t:"L'anneau",g:"0000000000|0011111100|0010000100|0010000100|0010000100|0010000100|0010000100|0010000100|0011111100|0000000000"},
+{t:"Le losange",g:"0000110000|0001111000|0011111100|0111111110|1111111111|0111111110|0011111100|0001111000|0000110000|0000000000"},
+{t:"La croix",g:"0000110000|0000110000|0000110000|0000110000|1111111111|1111111111|0000110000|0000110000|0000110000|0000110000"},
+{t:"Les diagonales",g:"1000000001|0100000010|0010000100|0001001000|0000110000|0000110000|0001001000|0010000100|0100000010|1000000001"},
+{t:"Le sablier",g:"0111111110|0011111100|0001111000|0000110000|0000110000|0001111000|0011111100|0111111110|0000000000|0000000000"},
+{t:"La flèche",g:"0000000000|0000000000|0000000000|0000111000|1111111111|1111111111|0000111000|0000000000|0000000000|0000000000"},
+{t:"Le château",g:"1010101010|1010101010|1111111111|1000000001|1000000001|1000000001|1000110001|1000110001|1000000001|1000000001"},
+{t:"La maison",g:"0001100000|0011111100|0111111110|1111111111|1000000001|1000000001|1000000001|1000110001|1000110001|1000000001"},
+{t:"Le voilier",g:"0000100000|0000110000|0000111000|0000111100|0000111110|0000100000|0111111110|0011111100|0001111000|0000000000"},
+{t:"Le sapin",g:"0000110000|0011111100|0111111110|1111111111|0001100000|0001100000|0001100000|0001100000|0001100000|0000000000"},
+{t:"Le verre",g:"1111111111|0111111110|0011111100|0001111000|0000110000|0000110000|0000110000|0011111100|0011111100|0000000000"},
+{t:"La cible",g:"0000000000|0111111110|0100000010|0100000010|0100110010|0100110010|0100000010|0100000010|0111111110|0000000000"},
+{t:"Le damier",g:"1111000011|1111000011|1111000011|0000111100|0000111100|1111000011|1111000011|1111000011|0000111100|0000111100"},
+{t:"La cassette",g:"0000000000|0111111110|1000000010|1000000010|1001100010|1001100010|1000000010|1000000010|0111111110|0000000000"},
+{t:"La lettre C",g:"0000111000|0001000100|0010000000|0010000000|0010000000|0010000000|0010000000|0001000100|0000111000|0000000000"},
+{t:"La lettre E",g:"0011111000|0010000000|0010000000|0010000000|0011110000|0010000000|0010000000|0010000000|0011111000|0000000000"},
+{t:"La lettre F",g:"0011111000|0010000000|0010000000|0010000000|0011110000|0010000000|0010000000|0010000000|0010000000|0000000000"},
+{t:"La lettre H",g:"0010000100|0010000100|0010000100|0010000100|0011111000|0010000100|0010000100|0010000100|0010000100|0000000000"},
+{t:"La lettre K",g:"0010000100|0010001000|0010010000|0011100000|0010010000|0010001000|0010000100|0010000100|0010000100|0000000000"},
+{t:"La lettre N",g:"0010000100|0011000100|0010100100|0010010100|0010001100|0010000100|0010000100|0010000100|0010000100|0000000000"},
+{t:"La lettre S",g:"0001111000|0010000100|0010000000|0001110000|0000001000|0000000100|0010000100|0001111000|0000000000|0000000000"},
+{t:"La lettre T",g:"0011111000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000000000"},
+{t:"La lettre Z",g:"0011111000|0000000100|0000010000|0000100000|0001000000|0010000000|0010000000|0010000000|0011111000|0000000000"}];
+var idx=ri(api.r,0,BANK.length-1),img=BANK[idx];
+var grid=img.g.split("|").map(function(rw){return rw.split("").map(Number);});
+function clues(arr){var out=[],run=0;
+for(var i=0;i<arr.length;i++){if(arr[i])run++;else{if(run)out.push(run);run=0;}}
+if(run)out.push(run);return out.length?out:[0];}
+var rows=grid.map(function(rw){return clues(rw);}),cols=[];
+for(var c=0;c<N;c++)cols.push(clues(grid.map(function(rw){return rw[c];})));
+var st=[],done=false;
+for(var i=0;i<N;i++)st.push([0,0,0,0,0,0,0,0,0,0]);
+var lab=h("div",{class:"pcTitle"},"« "+img.t+" » — l'image que le coffre gardait, dit le labo.");
+var colClues=h("div",{class:"pcColClues"});
+for(var c2=0;c2<N;c2++){var cc=h("div",{class:"cc"});
+cols[c2].forEach(function(n){cc.append(h("b",{},String(n)));});colClues.append(cc);}
+var rowClues=h("div",{class:"pcRowClues"});
+for(var r2=0;r2<N;r2++){var rc=h("div",{class:"cc"});
+rows[r2].forEach(function(n){rc.append(h("b",{},String(n)));});rowClues.append(rc);}
+var bd=h("div",{class:"pcGrid"}),cells=[];
+for(var i2=0;i2<N;i2++)for(var j2=0;j2<N;j2++)(function(r,c){
+var cell=h("button",{class:"pcCell","aria-label":"Ligne "+(r+1)+" colonne "+(c+1),onclick:function(){toggle(r,c);}});
+cells.push({r:r,c:c,el:cell});bd.append(cell);})(i2,j2);
+var note=h("div",{class:"mgNote"},"Le labo vérifie les indices à chaque clic.");
+function lineClue(arr){return clues(arr).join(",");}
+function solved(){var r,c,f;
+for(r=0;r<N;r++){f=[];for(c=0;c<N;c++)f.push(st[r][c]===1?1:0);
+if(lineClue(f)!==rows[r].join(","))return false;}
+for(c=0;c<N;c++){f=[];for(r=0;r<N;r++)f.push(st[r][c]===1?1:0);
+if(lineClue(f)!==cols[c].join(","))return false;}
+return true;}
+function paint(){cells.forEach(function(x){var v=st[x.r][x.c];
+x.el.className="pcCell"+(v===1?" on":(v===2?" x":""));
+x.el.textContent=v===2?"×":"";});
+if(!done&&solved()){done=true;
+api.rev="« "+img.t+" » — l'image que le coffre gardait.";
+note.textContent="« "+img.t+" » apparaît, net comme un aveu.";
+SND.fx("unlock");paint();
+api.to(function(){api.solve(1);},380);}}
+function toggle(r,c){if(done)return;st[r][c]=(st[r][c]+1)%3;
+SND.fx(st[r][c]===1?"pin":"tick");paint();}
+b.append(lab);
+b.append(h("div",{class:"pcWrap"},
+h("div",{class:"pcColsRow"},h("div",{class:"pcCorner"}),colClues),
+h("div",{class:"pcMainRow"},rowClues,bd)));
+b.append(note);
+b.append(h("div",{class:"mgCenter"},
+h("button",{class:"btn bh sm",onclick:function(){if(done)return;
+for(var i=0;i<N;i++)for(var j=0;j<N;j++)st[i][j]=0;SND.fx("paper");paint();}},ic("refresh",12),"Vider la grille")));
+paint();api.say("Dix sur dix — les chiffres du labo ne mentent jamais.");
+return{hint:function(){if(done)return false;
+for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(grid[i][j]&&st[i][j]!==1){st[i][j]=1;SND.fx("pin");paint();return true;}
+return false;}};}};
+GAMES.pipes={title:"Les canalisations",icon:"shuffle",par:{c:30,t:3,s:240},
+ob:"L'eau entre par le haut et doit sortir par le bas. Fais tourner les conduits pour qu'ils se répondent de bout en bout : un coude mal orienté coupe le courant. Chaque tour de conduite compte ; le compteur s'arrête dès que l'eau passe.",
+mount:function(b,api){var R=5,C=6;
+var KIND={straight:{base:[0,2]},elbow:{base:[0,1]},tee:{base:[0,1,2]}};
+var SVGNS="http://www.w3.org/2000/svg";
+function pipeSvg(kind,end){var s=document.createElementNS(SVGNS,"svg");
+s.setAttribute("viewBox","0 0 100 100");s.setAttribute("class","ppSvg");
+var d=kind==="straight"?"M50,0 L50,100":(kind==="elbow"?"M50,0 A50,50 0 0 0 100,50":"M50,0 L50,100 M50,50 L100,50");
+var car=document.createElementNS(SVGNS,"path");car.setAttribute("d",d);car.setAttribute("class","cas");
+var cor=document.createElementNS(SVGNS,"path");cor.setAttribute("d",d);cor.setAttribute("class","cor");
+s.appendChild(car);s.appendChild(cor);
+if(end){var cy=end==="top"?14:86;
+var fl=document.createElementNS(SVGNS,"path");fl.setAttribute("d","M30,"+cy+" L70,"+cy);fl.setAttribute("class","flg");
+s.appendChild(fl);}
+return s;}
+function mk(kind){return{kind:kind,rot:0};}
+function dirsOf(p){return KIND[p.kind].base.map(function(d){return(d+p.rot)%4;});}
+function findRot(kind,need){for(var rt=0;rt<4;rt++){var ds=KIND[kind].base.map(function(d){return(d+rt)%4;});
+if(ds.slice().sort().join()==need.slice().sort().join())return rt;}return -1;}
+function pathGen(){var entry=ri(api.r,0,C-1),exit=ri(api.r,0,C-1);
+for(var att=0;att<80;att++){var seen={},order=[];
+function walk(r,c){seen[r+"|"+c]=1;order.push({r:r,c:c});
+if(r===R-1&&c===exit)return true;
+var dirs=shuf(api.r,[0,1,2,3]);
+for(var i=0;i<dirs.length;i++){var d=dirs[i];
+var nr=r+(d===2?1:(d===0?-1:0)),nc=c+(d===1?1:(d===3?-1:0));
+if(nr<0||nr>=R||nc<0||nc>=C||seen[nr+"|"+nc])continue;
+if(nr===0)continue;
+if(nr===R-1&&(nc!==exit||d!==2))continue;
+if(walk(nr,nc))return true;}
+order.pop();delete seen[r+"|"+c];return false;}
+if(walk(0,entry)&&order.length>=12)return{path:order,entry:entry,exit:exit};}
+return null;}
+var g=null,tries=0;
+while(!g&&tries<40){g=pathGen();tries++;}
+if(!g){g={path:[],entry:0,exit:0};
+for(var rr=0;rr<R;rr++)g.path.push({r:rr,c:g.entry});}
+var board=[],sol={},done=false,fails=0;
+for(var r=0;r<R;r++){var row=[];for(var c=0;c<C;c++)row.push(mk("elbow"));board.push(row);}
+g.path.forEach(function(cell,i){var dirs=[];
+if(i===0)dirs.push(0);
+if(i===g.path.length-1)dirs.push(2);
+if(i>0){var prev=g.path[i-1];
+dirs.push(prev.r<cell.r?0:(prev.r>cell.r?2:(prev.c<cell.c?3:1)));}
+if(i<g.path.length-1){var nxt=g.path[i+1];
+dirs.push(nxt.r>cell.r?2:(nxt.r<cell.r?0:(nxt.c>cell.c?1:3)));}
+var uniq=dirs.filter(function(d,j){return dirs.indexOf(d)===j;});
+var kind=uniq.length===1?"straight":(uniq.length>=3?"tee":(Math.abs(uniq[0]-uniq[1])===2?"straight":"elbow"));
+var rt=findRot(kind,uniq);
+if(rt<0){kind="tee";rt=findRot("tee",uniq);}
+if(rt<0){kind="elbow";rt=findRot("elbow",uniq);}
+if(rt<0){kind="elbow";rt=0;}
+board[cell.r][cell.c]=mk(kind);board[cell.r][cell.c].rot=rt;
+sol[cell.r*C+cell.c]=rt;});
+for(var r2=0;r2<R;r2++)for(var c2=0;c2<C;c2++)if(sol[r2*C+c2]===undefined){
+var kinds=["straight","elbow","tee"];
+board[r2][c2]=mk(kinds[ri(api.r,0,2)]);}
+for(var r3=0;r3<R;r3++)for(var c3=0;c3<C;c3++)board[r3][c3].rot=ri(api.r,0,3);
+var KEYS=String(0*C+g.entry),KEYE=String((R-1)*C+g.exit);
+board[0][g.entry].rot=sol[0*C+g.entry];board[R-1][g.exit].rot=sol[(R-1)*C+g.exit];
+var mis=0;for(var k in sol)if(board[Math.floor(k/C)][k%C].rot!==sol[k])mis++;
+while(mis<8){var ks=Object.keys(sol).filter(function(kk){return kk!==KEYS&&kk!==KEYE;});
+var kk=ks[ri(api.r,0,ks.length-1)],r4=Math.floor(kk/C),c4=kk%C;
+if(board[r4][c4].rot===sol[kk]){board[r4][c4].rot=(sol[kk]+1+ri(api.r,0,2))%4;mis++;}}
+function reach(){var seen={},q=[],hit=false,maxR=0;
+var e=board[0][g.entry];
+if(dirsOf(e).indexOf(0)<0)return{ok:false,seen:seen,maxR:0,n:0};
+q.push({r:0,c:g.entry});seen["0|"+g.entry]=1;
+while(q.length){var cur=q.shift();maxR=Math.max(maxR,cur.r);
+if(cur.r===R-1&&cur.c===g.exit&&dirsOf(board[cur.r][cur.c]).indexOf(2)>=0)hit=true;
+var ds=dirsOf(board[cur.r][cur.c]);
+for(var i=0;i<ds.length;i++){var d=ds[i];
+var nr=cur.r+(d===2?1:(d===0?-1:0)),nc=cur.c+(d===1?1:(d===3?-1:0));
+if(nr<0||nr>=R||nc<0||nc>=C)continue;
+if(dirsOf(board[nr][nc]).indexOf((d+2)%4)<0)continue;
+var key=nr+"|"+nc;if(!seen[key]){seen[key]=1;q.push({r:nr,c:nc});}}}
+return{ok:hit,seen:seen,maxR:maxR,n:Object.keys(seen).length};}
+var guard=0;
+while(reach().ok&&guard++<60){var ks2=Object.keys(sol).filter(function(kk){return kk!==KEYS&&kk!==KEYE;});
+if(!ks2.length)break;
+var kk2=ks2[ri(api.r,0,ks2.length-1)];
+board[Math.floor(kk2/C)][kk2%C].rot=(sol[kk2]+2)%4;}
+var wrap=h("div",{class:"ppWrap"}),gridEl=h("div",{class:"ppGrid"}),els=[];
+var topRow=h("div",{class:"ppMark"}),botRow=h("div",{class:"ppMark"});
+for(var cM=0;cM<C;cM++)topRow.append(h("div",{class:"ppMarkC"+(cM===g.entry?" ent":"")},cM===g.entry?"entrée":"·"));
+for(var cM2=0;cM2<C;cM2++)botRow.append(h("div",{class:"ppMarkC"+(cM2===g.exit?" out":"")},cM2===g.exit?"sortie":"·"));
+var stubTop=h("div",{class:"ppStub top"},h("div",{class:"ppStubPipe"}));
+var stubBot=h("div",{class:"ppStub bottom"},h("div",{class:"ppStubPipe",style:"--sx:calc((100% - 4px*5)/6*"+(g.exit+0.5)+" + 4px*"+g.exit+")"}));
+stubTop.firstChild.style.setProperty("--sx","calc((100% - 4px*5)/6*"+(g.entry+0.5)+" + 4px*"+g.entry+")");
+for(var iE=0;iE<R;iE++)for(var jE=0;jE<C;jE++)(function(r,c){
+var isSrc=(r===0&&c===g.entry),isDst=(r===R-1&&c===g.exit);
+var sp=pipeSvg(board[r][c].kind,isSrc?"top":(isDst?"bottom":null));
+var cell=h("button",{class:"ppCell"+(isSrc?" src":"")+(isDst?" dst":""),
+"aria-label":"Conduite "+(r+1)+"-"+(c+1)+(isSrc||isDst?" (scellée)":""),onclick:function(){rot(r,c);}},sp);
+els.push({r:r,c:c,el:cell,sp:sp});gridEl.append(cell);})(iE,jE);
+var note=h("span",{class:"mgNote"},""),btn=gBtn("Vérifier le courant","wave",function(){attempt();});
+function paint(){els.forEach(function(e){var p=board[e.r][e.c];
+e.sp.style.transform="rotate("+(p.rot*90)+"deg)";});
+note.textContent=done?"L'eau file de l'entrée à la sortie, sans une fuite.":
+"Entrée : haut, colonne "+(g.entry+1)+" · sortie : bas, colonne "+(g.exit+1)+".";
+btn.disabled=done;}
+function win(){if(done)return;done=true;
+api.rev="L'eau coule de l'entrée à la sortie, sans une fuite : le pêne cède.";
+SND.fx("unlock");paint();
+var dist={},qd=[{r:0,c:g.entry}];dist["0|"+g.entry]=0;
+while(qd.length){var cur=qd.shift(),ds=dirsOf(board[cur.r][cur.c]);
+for(var i=0;i<ds.length;i++){var d=ds[i];
+var nr=cur.r+(d===2?1:(d===0?-1:0)),nc=cur.c+(d===1?1:(d===3?-1:0));
+if(nr<0||nr>=R||nc<0||nc>=C)continue;
+if(dirsOf(board[nr][nc]).indexOf((d+2)%4)<0)continue;
+var key=nr+"|"+nc;if(dist[key]===undefined){dist[key]=dist[cur.r+"|"+cur.c]+1;qd.push({r:nr,c:nc});}}}
+stubTop.classList.add("flow");
+var layers={};for(var k in dist){var dd=dist[k];if(!layers[dd])layers[dd]=[];layers[dd].push(k);}
+var exitD=dist[(R-1)+"|"+g.exit];
+Object.keys(layers).map(Number).sort(function(a,b){return a-b;}).forEach(function(dd){
+api.to(function(){layers[dd].forEach(function(k){
+var e=els.find(function(x){return x.r+"|"+x.c===k;});
+if(e)e.el.classList.add("flow");});
+if(dd===exitD)stubBot.classList.add("flow");
+if(dd>0)SND.fx("tick");},dd*120);});
+var fwd=clamp(1-fails*.15,.4,1);
+api.to(function(){api.solve(fwd);},(exitD+1)*120+600+3000);}
+function rot(r,c){if(done)return;
+if((r===0&&c===g.entry)||(r===R-1&&c===g.exit)){SND.fx("err");api.say("La robinette d'entrée et la sortie sont scellées : elles ne tournent pas.");return;}
+board[r][c].rot=(board[r][c].rot+1)%4;
+SND.fx("tick");paint();if(reach().ok)win();}
+function attempt(){if(done)return;api.att();var f=reach();
+if(f.ok){win();return;}
+fails++;api.fault();SND.fx("err");
+api.say("Le courant s'arrête : "+f.n+" conduits alimentés, au plus profond la ligne "+(f.maxR+1)+". Tourne en amont.");}
+wrap.append(stubTop);wrap.append(topRow);wrap.append(gridEl);wrap.append(botRow);wrap.append(stubBot);
+b.append(wrap);b.append(h("div",{class:"mgCenter"},btn,note));
+paint();api.say("L'entrée est en haut, la sortie en bas : fais tourner les conduits.");
+return{hint:function(){if(done)return false;
+for(var k in sol){var r=Math.floor(k/C),c=k%C;
+if(board[r][c].rot!==sol[k]){board[r][c].rot=sol[k];SND.fx("pin");paint();
+if(reach().ok)win();return true;}}
+return false;}};}};
 GAMES.lights={title:"Le tableau électrique",icon:"bolt",par:{c:14,t:0,s:105},
 ob:"Chaque interrupteur bascule sa veilleuse ET ses voisines. Rallume les seize veilleuses. Chaque bascule inutile coûte de la finesse.",
 mount:function(b,api){var g=[],mv=0,done=false,min=6+ri(api.r,0,3);for(var i=0;i<16;i++)g.push(1);
@@ -2304,7 +2571,7 @@ GAMES.scelles={title:"Les scellés",icon:"lock",par:{c:14,t:4,s:130},
 ob:"Les quatre goupilles sont visibles. Une seule est active : saisissez son curseur quand il traverse la fenêtre verte. La goupille prise se verrouille et la suivante s'active. Touchez la piste active ou le bouton.",
 mount:function(b,api){
 var lanes=[],active=0,done=false,fails=0,last=0;
-for(var i=0;i<4;i++)lanes.push({pos:0,dir:1,speed:.42+i*.16,center:.28+api.r()*.44,width:Math.max(.08,.15-i*.02),done:false,hit:0});
+for(var i=0;i<4;i++)lanes.push({pos:0,dir:1,speed:.42+i*.16,center:.28+api.r()*.44,width:Math.max(.05,.09-i*.012),done:false,hit:0});
 var wrap=h("div",{class:"pinWrap"}),els=[];
 lanes.forEach(function(ln,i){
 var top=h("div",{class:"pinTop"},ic("lock",12),"Goupille "+(i+1),h("em",{},""));
@@ -2460,7 +2727,7 @@ function play(){busy=true;idx=0;info.textContent="Manche "+(round+1)+" — obser
 for(var i=0;i<lengths[round];i++)seq.push(ri(api.r,0,8));
 seq.forEach(function(k,i){api.to(function(){flash(k,"lit",340);note(k);},520+i*540);});
 api.to(function(){busy=false;info.textContent="À toi : reproduis les "+seq.length+" tampons.";api.say("Manche "+(round+1)+" — "+seq.length+" tampons à reproduire.");},520+seq.length*540+200);}
-function tap(k){if(done||busy)return;api.click();
+function tap(k){if(done||busy)return;
 if(seq[idx]===k){flash(k,"ok",240);note(k,.11);idx++;
 if(idx>=seq.length){round++;drawDots();
 if(round>=4){done=true;info.textContent="Empreinte complète.";api.rev="Les quatre manches ont été reproduites.";SND.fx("unlock");api.to(function(){api.solve(clamp(1-fails*.08,.45,1));},450);}
@@ -2772,6 +3039,8 @@ dw.append(h("div",{class:"dwf"},h("button",{class:"btn bh sm",onclick:function()
 h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:ov.close},"Fermer")));}
 function vReq(){var c=CASE;
 if(RUN.ded.length<c.deductions.length){toast("Le fil n'est pas complet.","warn","thread");return;}
+var cp=c.pieces[3];
+if(cp&&!(RUN.pieces[cp.id]&&RUN.pieces[cp.id].done)){toast("Le coffre scellé n'a pas cédé — le procureur exige la pièce décisive.","warn","lock");SND.fx("err");return;}
 if(RUN.closed){vVerdict();return;}
 var cln=[],sht=h("div",{class:"sheet sLg"}),body=h("div",{class:"sbody"}),foot=h("div",{class:"sfoot"});
 var ov=sheet(sht,{onClose:function(){cln.forEach(function(f){try{f();}catch(x){}});cln.length=0;}});
@@ -2962,7 +3231,7 @@ s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn
 function onboarding(){var steps=[
 {i:"shuffle",t:"L'affaire est tirée, pas écrite.",x:"Mobile, méthode, alibis, objet, poste et coupable sortent de réserves indépendantes. Surtout, les quatre associations logiques du fil sont tirées parmi neuf familles : la structure de l'enquête change vraiment d'une nuit à l'autre."},
 {i:"thread",t:"Ni les codes, ni les titres ne parlent.",x:"Les identifiants changent de format, les titres sont neutres, les positions battues, et les signes distinctifs sont redistribués entre les suspects. Seul le texte des indices permet de décider."},
-{i:"safe",t:"Le comparateur a ses règles.",x:"Trois molettes, trois degrés secrets. Orange à 5°, vert pile dessus : tiens le vert une seconde et la molette se verrouille. Quinze secondes par molette, sinon le coffre rebat tout."}];
+{i:"gauge",t:"Une affaire se gagne en finesse.",x:"Chaque geste compte : extraits creux, fils infondés et réquisitions bâclées coûtent cinq fois plus cher qu'avant. Lis, croise, vérifie — puis clique. Le bureau note chaque faute, et la note finale s'en souvient."}];
 var idx=0,s=h("div",{class:"sheet sSm"});
 var ov=sheet(s,{onClose:function(){SET.onb=true;save("set",SET);}});
 var ib=h("div",{class:"onbI"}),ti=h("h3",{class:"onbT"}),tx=h("p",{class:"onbX"}),dt=h("div",{class:"onbD"});
