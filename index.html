@@ -653,6 +653,11 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .achCard.got{border-color:rgba(245,197,66,.45);background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(15,26,46,.9))}
 .achIco{width:38px;height:38px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ln);background:var(--i3);color:var(--ft)}
 .achCard.got .achIco{background:radial-gradient(circle at 35% 28%,#ffe9a8,#e0a91a);color:#2a1e02;border-color:rgba(245,197,66,.6)}
+.achIco.rk-b{border-color:rgba(201,138,75,.55)}.achIco.rk-s{border-color:rgba(169,180,202,.55)}
+.achIco.rk-g{border-color:rgba(245,197,66,.55)}.achIco.rk-p{border-color:rgba(127,231,224,.55)}
+.achIco.rk-l{border-color:rgba(242,107,245,.6);box-shadow:0 0 9px rgba(242,107,245,.25)}
+.achCard.got .achIco.rk-p{background:radial-gradient(circle at 35% 28%,#d8fffb,#4cc9c2);color:#042a28;border-color:rgba(127,231,224,.6)}
+.achCard.got .achIco.rk-l{background:radial-gradient(circle at 35% 28%,#ffd9fb,#d455e0);color:#2b0629;border-color:rgba(242,107,245,.7)}
 .achIco .ic{width:18px;height:18px}
 .achTxt{flex:1;min-width:0}.achTxt b{font-size:13px;display:block;line-height:1.3}
 .achCard:not(.got) .achTxt b{color:var(--dm)}
@@ -691,9 +696,7 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .mrow small{display:block;font-size:10.5px;color:var(--ft);font-family:var(--mo);line-height:1.4}
 .mrow .badge{position:static;border:none;margin-left:auto}
 .mrow.gold .ic{color:var(--go)}
-.diffRow{display:flex;gap:5px;margin-top:4px}
-.diffRow button{flex:1;padding:8px 5px;border-radius:8px;border:1px solid var(--ln);background:var(--i2);font-family:var(--mo);font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--dm)}
-.diffRow button.on{background:linear-gradient(180deg,#ffcb63,#ff9c07);color:#241503;border-color:#8c5600}
+.diffRow{display:none}
 #toasts{position:fixed;top:66px;right:13px;z-index:500;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:min(360px,88vw)}
 .toast{display:flex;gap:9px;padding:10px 14px 10px 12px;border-radius:8px;background:linear-gradient(158deg,#f4ecd9,#e4d8b8);color:#241c10;font-size:12.5px;line-height:1.45;box-shadow:0 13px 32px rgba(0,0,0,.6);border-left:5px solid var(--am);pointer-events:auto;transition:opacity .25s}
 .toast .ic{width:14px;height:14px;flex:none;margin-top:1px;color:#7a4c00}
@@ -850,41 +853,226 @@ case"close":this.tone("triangle",330,.1,.04,{to:180});break;}}};
 var TYPES={corrobore:{label:"Corrobore",color:"#3ee08f",glyph:"●",desc:"Deux sources indépendantes confirment le même fait, sans rien situer de nouveau."},contredit:{label:"Contredit",color:"#ff4d5f",glyph:"✕",desc:"Un fait rend l'autre impossible : deux heures ou deux lieux incompatibles."},identifie:{label:"Identifie",color:"#4fc8ff",glyph:"◆",desc:"Une trace matérielle et un signalement désignent la même personne."},situe:{label:"Situe",color:"#ffb020",glyph:"▲",desc:"Les deux éléments fixent ensemble une heure et un lieu précis."}};
 var TKEYS=Object.keys(TYPES);
 var CHEFS=[{g:"●",c:"#3ee08f",l:"Corrobore",v:1},{g:"✕",c:"#ff4d5f",l:"Contredit",v:2},{g:"◆",c:"#4fc8ff",l:"Identifie",v:3},{g:"▲",c:"#ffb020",l:"Situe",v:4},{g:"■",c:"#f26bf5",l:"Mobile",v:5},{g:"✚",c:"#2ad4c4",l:"Alibi",v:6}];
-var DIFFS={recrue:{name:"Recrue",pen:.6,par:1.3,intu:4,pre:1,ext:15,stars:[1000,700],gv:21},inspecteur:{name:"Inspecteur",pen:1,par:1,intu:3,pre:1,ext:25,stars:[1400,1000],gv:17},commissaire:{name:"Commissaire",pen:1.5,par:.8,intu:2,pre:0,ext:40,stars:[1700,1250],gv:13}};
+var DIFFS={inspecteur:{name:"Inspecteur",pen:1,par:1,intu:3,pre:1,ext:25,stars:[1400,1000],gv:17}};
 var PEN_NONE=75,PEN_TYPE=50,BASE_LAB=130,BASE_TXT=45,CRY_COST=150;
 var ACH=[
-{id:"first",cat:"Affaires",icon:"gavel",pts:50,name:"Première affaire classée",desc:"Mener une enquête jusqu'à la réquisition acceptée."},
-{id:"clean",cat:"Affaires",icon:"thread",pts:80,name:"Sans un fil mort",desc:"Clore une affaire sans ficelle infondée."},
-{id:"three",cat:"Affaires",icon:"star",pts:120,name:"Trois étoiles",desc:"Obtenir la note maximale sur un dossier."},
-{id:"comm",cat:"Affaires",icon:"gauge",pts:150,name:"Nuit de commissaire",desc:"Clore une affaire en difficulté Commissaire."},
-{id:"daily",cat:"Affaires",icon:"moon",pts:60,name:"Dossier du jour",desc:"Clore le dossier du jour."},
-{id:"allDec",cat:"Affaires",icon:"archive",pts:200,name:"Tour du bureau",desc:"Clore une affaire dans chacun des vingt décors."},
-{id:"open",cat:"Affaires",icon:"lock",pts:20,name:"L'affaire reste ouverte",desc:"Clore un dossier sans le résoudre."},
-{id:"ex1",cat:"Lecture",icon:"mark",pts:20,name:"Premier relevé",desc:"Relever un premier extrait probant."},
-{id:"ex50",cat:"Lecture",icon:"doc",pts:80,name:"Lecteur acharné",desc:"Relever cinquante extraits probants."},
-{id:"docFull",cat:"Lecture",icon:"check",pts:30,name:"Document épuisé",desc:"Trouver toutes les preuves d'un même document."},
-{id:"allRead",cat:"Lecture",icon:"quote",pts:100,name:"Tout est lu",desc:"Relever tous les extraits d'une affaire."},
-{id:"noCreux",cat:"Lecture",icon:"eye",pts:90,name:"Aucun extrait creux",desc:"Clore sans relevé sans valeur."},
-{id:"interro",cat:"Lecture",icon:"users",pts:40,name:"La question qui tue",desc:"Obtenir la réponse qui décrit le geste."},
-{id:"lab1",cat:"Laboratoire",icon:"flask",pts:20,name:"Première analyse",desc:"Réussir une première épreuve."},
-{id:"f95",cat:"Laboratoire",icon:"gauge",pts:90,name:"Main sûre",desc:"Réussir une épreuve à 95 % de finesse."},
-{id:"noHelp",cat:"Laboratoire",icon:"target",pts:120,name:"Sans filet",desc:"Clore sans Intuition ni Précise."},
-{id:"allGames",cat:"Laboratoire",icon:"grid",pts:200,name:"Polyvalent",desc:"Réussir les treize épreuves du laboratoire."},
-{id:"labPerfect",cat:"Laboratoire",icon:"medal",pts:120,name:"Laboratoire exemplaire",desc:"Quatre pièces à 85 % de finesse minimum."},
-{id:"cryptoSolo",cat:"Laboratoire",icon:"pen",pts:60,name:"Sans Vasseur",desc:"Déchiffrer sans appeler le cryptographe."},
-{id:"safecrack",cat:"Laboratoire",icon:"safe",pts:110,name:"Main de serrurier",desc:"Ouvrir le comparateur sans un seul rebattement."},
-{id:"trainer",cat:"Laboratoire",icon:"flask",pts:40,name:"Salle d'entraînement",desc:"Lancer une épreuve hors enquête."},
-{id:"trainAll",cat:"Laboratoire",icon:"trophy",pts:150,name:"Treize sur treize",desc:"Réussir chaque épreuve en entraînement."},
-{id:"fil1",cat:"Le fil",icon:"link",pts:20,name:"Premier fil",desc:"Établir une première déduction."},
-{id:"fourTypes",cat:"Le fil",icon:"thread",pts:100,name:"Les quatre natures",desc:"Employer avec justesse les quatre natures de lien."},
-{id:"filFull",cat:"Le fil",icon:"check",pts:70,name:"Le fil se resserre",desc:"Établir toutes les déductions d'une affaire."},
-{id:"blind",cat:"Le fil",icon:"eye",pts:130,name:"Sans une erreur de fil",desc:"Quatre déductions sans aucun fil mort."},
-{id:"mordoku",cat:"Procureur",icon:"grid",pts:80,name:"Matoku scellé",desc:"Sceller le Matoku du procureur."},
-{id:"mordokuClean",cat:"Procureur",icon:"medal",pts:110,name:"Greffier satisfait",desc:"Sceller le Matoku sans tentative refusée."},
-{id:"reqFirst",cat:"Procureur",icon:"gavel",pts:100,name:"Réquisition acceptée",desc:"Faire accepter la réquisition du premier coup."},
-{id:"m500",cat:"Mérite",icon:"trophy",pts:60,name:"Mérite 500",desc:"Cumuler cinq cents points de mérite."},
-{id:"m1500",cat:"Mérite",icon:"trophy",pts:120,name:"Mérite 1500",desc:"Cumuler mille cinq cents points de mérite."}];
+{id:"first",cat:"Affaires",icon:"gavel",pts:50,rar:"b",name:"Première affaire classée",desc:"Mener une enquête jusqu'à la réquisition acceptée."},
+{id:"clean",cat:"Affaires",icon:"thread",pts:80,rar:"b",name:"Sans un fil mort",desc:"Clore une affaire sans ficelle infondée."},
+{id:"three",cat:"Affaires",icon:"star",pts:120,rar:"s",name:"Trois étoiles",desc:"Obtenir la note maximale sur un dossier."},
+{id:"daily",cat:"Affaires",icon:"moon",pts:60,rar:"b",name:"Dossier du jour",desc:"Clore le dossier du jour."},
+{id:"open",cat:"Affaires",icon:"lock",pts:20,rar:"b",name:"L'affaire reste ouverte",desc:"Clore un dossier sans le résoudre."},
+{id:"case10",cat:"Affaires",icon:"gavel",pts:100,rar:"s",name:"Routier des nuits",desc:"Classer dix affaires."},
+{id:"case25",cat:"Affaires",icon:"gavel",pts:180,rar:"g",name:"Vingt-cinq dossiers",desc:"Classer vingt-cinq affaires."},
+{id:"case50",cat:"Affaires",icon:"gavel",pts:300,rar:"p",name:"Cinquante dossiers",desc:"Classer cinquante affaires."},
+{id:"case100",cat:"Affaires",icon:"archive",pts:500,rar:"l",name:"Centième dossier",desc:"Classer cent affaires."},
+{id:"allDec",cat:"Affaires",icon:"archive",pts:200,rar:"g",name:"Tour du bureau",desc:"Clore une affaire dans chacun des vingt-deux décors."},
+{id:"day3",cat:"Affaires",icon:"moon",pts:90,rar:"s",name:"Trois jours d'affilée",desc:"Clore le dossier du jour trois jours de suite."},
+{id:"day7",cat:"Affaires",icon:"moon",pts:160,rar:"g",name:"Une semaine sans faute",desc:"Clore le dossier du jour sept jours de suite."},
+{id:"day30",cat:"Affaires",icon:"moon",pts:400,rar:"p",name:"Un mois de service",desc:"Clore le dossier du jour trente jours de suite."},
+{id:"score1500",cat:"Affaires",icon:"gauge",pts:120,rar:"s",name:"Grosse affaire",desc:"Finir un dossier à 1500 points ou plus."},
+{id:"score1800",cat:"Affaires",icon:"gauge",pts:200,rar:"g",name:"Dossierier hors pair",desc:"Finir un dossier à 1800 points ou plus."},
+{id:"score2000",cat:"Affaires",icon:"gauge",pts:300,rar:"p",name:"Nuit parfaite",desc:"Finir un dossier à 2000 points ou plus."},
+{id:"st30",cat:"Affaires",icon:"star",pts:150,rar:"g",name:"Trente étoiles",desc:"Cumuler trente étoiles de dossiers."},
+{id:"st90",cat:"Affaires",icon:"star",pts:250,rar:"p",name:"Quatre-vingt-dix étoiles",desc:"Cumuler quatre-vingt-dix étoiles de dossiers."},
+{id:"st200",cat:"Affaires",icon:"star",pts:450,rar:"l",name:"Constellation",desc:"Cumuler deux cents étoiles de dossiers."},
+{id:"close1s",cat:"Affaires",icon:"clock",pts:100,rar:"s",name:"Bolt",desc:"Clore une affaire en moins de six minutes."},
+{id:"night5",cat:"Affaires",icon:"moon",pts:110,rar:"s",name:"Cinq nuits",desc:"Passer cinq nuits au bureau."},
+{id:"night50",cat:"Affaires",icon:"moon",pts:200,rar:"g",name:"Cinquante nuits",desc:"Passer cinquante nuits au bureau."},
+{id:"night150",cat:"Affaires",icon:"moon",pts:350,rar:"p",name:"Cent cinquante nuits",desc:"Passer cent cinquante nuits au bureau."},
+{id:"night365",cat:"Affaires",icon:"moon",pts:600,rar:"l",name:"Une année de nuits",desc:"Passer trois cent soixante-cinq nuits au bureau."},
+{id:"replay",cat:"Affaires",icon:"refresh",pts:70,rar:"b",name:"Retour sur scène",desc:"Rouvrir un décor déjà joué depuis les archives."},
+{id:"replay10",cat:"Affaires",icon:"refresh",pts:130,rar:"s",name:"Rétrograde",desc:"Rouvrir dix décors depuis les archives."},
+{id:"ex1",cat:"Lecture",icon:"mark",pts:20,rar:"b",name:"Premier relevé",desc:"Relever un premier extrait probant."},
+{id:"ex50",cat:"Lecture",icon:"doc",pts:80,rar:"b",name:"Lecteur acharné",desc:"Relever cinquante extraits probants."},
+{id:"ex250",cat:"Lecture",icon:"doc",pts:150,rar:"s",name:"Papier mouillé",desc:"Relever deux cent cinquante extraits probants."},
+{id:"ex1000",cat:"Lecture",icon:"doc",pts:300,rar:"g",name:"Bibliothécaire du crime",desc:"Relever mille extraits probants."},
+{id:"ex3000",cat:"Lecture",icon:"doc",pts:500,rar:"p",name:"Millefeuille",desc:"Relever trois mille extraits probants."},
+{id:"docFull",cat:"Lecture",icon:"check",pts:30,rar:"b",name:"Document épuisé",desc:"Trouver toutes les preuves d'un même document."},
+{id:"allRead",cat:"Lecture",icon:"quote",pts:100,rar:"g",name:"Tout est lu",desc:"Relever tous les extraits d'une affaire."},
+{id:"noCreux",cat:"Lecture",icon:"eye",pts:90,rar:"s",name:"Aucun extrait creux",desc:"Clore sans relevé sans valeur."},
+{id:"interro",cat:"Lecture",icon:"users",pts:40,rar:"b",name:"La question qui tue",desc:"Obtenir la réponse qui décrit le geste."},
+{id:"creux10",cat:"Lecture",icon:"alert",pts:60,rar:"b",name:"Collectionneur de creux",desc:"Relever dix extraits sans valeur."},
+{id:"creux50",cat:"Lecture",icon:"alert",pts:130,rar:"s",name:"Spécialiste du vide",desc:"Relever cinquante extraits sans valeur."},
+{id:"readAll1",cat:"Lecture",icon:"book",pts:90,rar:"s",name:"Oeil absolu",desc:"Lire chaque page de chaque document d'une affaire."},
+{id:"readAll10",cat:"Lecture",icon:"book",pts:180,rar:"g",name:"Dévoreur de dossiers",desc:"Épuiser dix affaires en les lisant intégralement."},
+{id:"doc100",cat:"Lecture",icon:"doc",pts:140,rar:"g",name:"Cent documents",desc:"Lire cent documents en entier."},
+{id:"doc500",cat:"Lecture",icon:"doc",pts:280,rar:"p",name:"Cinq cents documents",desc:"Lire cinq cents documents en entier."},
+{id:"ex5s",cat:"Lecture",icon:"bolt",pts:80,rar:"s",name:"Coup d'oeil",desc:"Cinq extraits probants en moins de trente secondes."},
+{id:"docFirstTry",cat:"Lecture",icon:"target",pts:110,rar:"s",name:"Du premier coup",desc:"Épuiser un document sans relever un seul extrait creux."},
+{id:"nightreader",cat:"Lecture",icon:"moon",pts:70,rar:"b",name:"Lecture nocturne",desc:"Relever un extrait entre minuit et une heure du matin."},
+{id:"nightowl50",cat:"Lecture",icon:"moon",pts:160,rar:"g",name:"Oeil de chouette",desc:"Relever cinquante extraits passées minuit."},
+{id:"ex5000",cat:"Lecture",icon:"doc",pts:700,rar:"l",name:"Brouillon éternel",desc:"Relever cinq mille extraits probants."},
+{id:"allDecRead",cat:"Lecture",icon:"book",pts:220,rar:"p",name:"Grand tour des dossiers",desc:"Épuiser un document dans vingt-deux décors différents."},
+{id:"gr100",cat:"Lecture",icon:"mark",pts:120,rar:"s",name:"Case grisé cent fois",desc:"Lire cent documents épuisés jusqu'au grisé."},
+{id:"speedread",cat:"Lecture",icon:"bolt",pts:150,rar:"g",name:"Speed-read",desc:"Épuiser un document en moins de deux minutes."},
+{id:"excellence",cat:"Lecture",icon:"medal",pts:200,rar:"p",name:"Excellence de lecture",desc:"Épuiser dix documents d'affilée sans un creux."},
+{id:"noScan",cat:"Lecture",icon:"eye",pts:90,rar:"s",name:"Zéro scan",desc:"Clore une affaire sans jamais ouvrir un document en vain."},
+{id:"lab1",cat:"Laboratoire",icon:"flask",pts:20,rar:"b",name:"Première analyse",desc:"Réussir une première épreuve."},
+{id:"f95",cat:"Laboratoire",icon:"gauge",pts:90,rar:"s",name:"Main sûre",desc:"Réussir une épreuve à 95 % de finesse."},
+{id:"f100",cat:"Laboratoire",icon:"medal",pts:150,rar:"g",name:"Finesse parfaite",desc:"Réussir une épreuve à 100 % de finesse."},
+{id:"f100x10",cat:"Laboratoire",icon:"medal",pts:250,rar:"p",name:"Dix fois parfait",desc:"Réussir dix épreuves à 100 % de finesse."},
+{id:"f100x50",cat:"Laboratoire",icon:"medal",pts:450,rar:"l",name:"Perfectionniste",desc:"Réussir cinquante épreuves à 100 % de finesse."},
+{id:"noHelp",cat:"Laboratoire",icon:"target",pts:120,rar:"g",name:"Sans filet",desc:"Clore sans Intuition ni Précise."},
+{id:"allGames",cat:"Laboratoire",icon:"grid",pts:200,rar:"g",name:"Polyvalent",desc:"Réussir les treize épreuves du laboratoire."},
+{id:"labPerfect",cat:"Laboratoire",icon:"medal",pts:120,rar:"g",name:"Laboratoire exemplaire",desc:"Quatre pièces à 85 % de finesse minimum."},
+{id:"cryptoSolo",cat:"Laboratoire",icon:"pen",pts:60,rar:"s",name:"Sans Vasseur",desc:"Déchiffrer sans appeler le cryptographe."},
+{id:"safecrack",cat:"Laboratoire",icon:"safe",pts:110,rar:"g",name:"Main de serrurier",desc:"Ouvrir le comparateur sans un seul rebattement."},
+{id:"trainer",cat:"Laboratoire",icon:"flask",pts:20,rar:"b",name:"Salle d'entraînement",desc:"Lancer une épreuve hors enquête."},
+{id:"trainAll",cat:"Laboratoire",icon:"trophy",pts:150,rar:"g",name:"Treize sur treize",desc:"Réussir chaque épreuve en entraînement."},
+{id:"lab50",cat:"Laboratoire",icon:"flask",pts:120,rar:"s",name:"Mesure et remesure",desc:"Réussir cinquante épreuves."},
+{id:"lab200",cat:"Laboratoire",icon:"flask",pts:220,rar:"g",name:"Deux cents analyses",desc:"Réussir deux cents épreuves."},
+{id:"lab500",cat:"Laboratoire",icon:"flask",pts:400,rar:"p",name:"Cinq cents analyses",desc:"Réussir cinq cents épreuves."},
+{id:"lab2000",cat:"Laboratoire",icon:"flask",pts:700,rar:"l",name:"Deux mille analyses",desc:"Réussir deux mille épreuves."},
+{id:"lab50x85",cat:"Laboratoire",icon:"gauge",pts:180,rar:"g",name:"Régularité suisse",desc:"Cinquante épreuves à 85 % de finesse ou plus."},
+{id:"lab200x85",cat:"Laboratoire",icon:"gauge",pts:320,rar:"p",name:"Horloger",desc:"Deux cents épreuves à 85 % de finesse ou plus."},
+{id:"taq1",cat:"Laboratoire",icon:"image",pts:40,rar:"b",name:"Photographe du dimanche",desc:"Refaire la photographie déchirée."},
+{id:"chrono1",cat:"Laboratoire",icon:"clock",pts:40,rar:"b",name:"Pointeur",desc:"Remettre la main courante en ordre."},
+{id:"light1",cat:"Laboratoire",icon:"bolt",pts:40,rar:"b",name:"Électricien",desc:"Allumer les seize veilleuses."},
+{id:"mem1",cat:"Laboratoire",icon:"copy",pts:40,rar:"b",name:"Mémoire vive",desc:"Retrouver les huit paires de microfiches."},
+{id:"bal1",cat:"Laboratoire",icon:"scale",pts:40,rar:"b",name:"Peseur de jetons",desc:"Trouver le jeton contrefait."},
+{id:"grille1",cat:"Laboratoire",icon:"users",pts:40,rar:"b",name:"Employé du mois",desc:"Remplir le registre des présences."},
+{id:"ring1",cat:"Laboratoire",icon:"safe",pts:40,rar:"b",name:"Moletier",desc:"Ouvrir le comparateur."},
+{id:"rev1",cat:"Laboratoire",icon:"aperture",pts:40,rar:"b",name:"Révélateur",desc:"Développer le cliché juste."},
+{id:"emp1",cat:"Laboratoire",icon:"finger",pts:40,rar:"b",name:"Faux-pouce",desc:"Reproduire l'empreinte complète."},
+{id:"onde1",cat:"Laboratoire",icon:"wave",pts:40,rar:"b",name:"Ondiste",desc:"Accorder l'onde spectrale."},
+{id:"pipe1",cat:"Laboratoire",icon:"shuffle",pts:40,rar:"b",name:"Plombier",desc:"Raccorder les canalisations."},
+{id:"picr1",cat:"Laboratoire",icon:"grid",pts:40,rar:"b",name:"Dix sur dix",desc:"Résoudre le picross du coffre."},
+{id:"fil1",cat:"Le fil",icon:"link",pts:20,rar:"b",name:"Premier fil",desc:"Établir une première déduction."},
+{id:"fourTypes",cat:"Le fil",icon:"thread",pts:100,rar:"s",name:"Les quatre natures",desc:"Employer avec justesse les quatre natures de lien."},
+{id:"filFull",cat:"Le fil",icon:"check",pts:70,rar:"b",name:"Le fil se resserre",desc:"Établir toutes les déductions d'une affaire."},
+{id:"blind",cat:"Le fil",icon:"eye",pts:130,rar:"g",name:"Sans une erreur de fil",desc:"Quatre déductions sans aucun fil mort."},
+{id:"fil50",cat:"Le fil",icon:"link",pts:110,rar:"s",name:"Cinquante fils",desc:"Établir cinquante déductions."},
+{id:"fil250",cat:"Le fil",icon:"link",pts:200,rar:"g",name:"Deux cent cinquante fils",desc:"Établir deux cent cinquante déductions."},
+{id:"fil1000",cat:"Le fil",icon:"link",pts:350,rar:"p",name:"Mille fils",desc:"Établir mille déductions."},
+{id:"fil3000",cat:"Le fil",icon:"link",pts:550,rar:"l",name:"Arachnée",desc:"Établir trois mille déductions."},
+{id:"filAll5",cat:"Le fil",icon:"check",pts:90,rar:"s",name:"Cinq affaires complètes",desc:"Établir toutes les déductions de cinq affaires."},
+{id:"filAll25",cat:"Le fil",icon:"check",pts:180,rar:"g",name:"Vingt-cinq affaires complètes",desc:"Établir toutes les déductions de vingt-cinq affaires."},
+{id:"filAll100",cat:"Le fil",icon:"check",pts:300,rar:"p",name:"Cent affaires complètes",desc:"Établir toutes les déductions de cent affaires."},
+{id:"blind10",cat:"Le fil",icon:"eye",pts:200,rar:"g",name:"Aveugle volontaire",desc:"Dix affaires sans aucun fil mort."},
+{id:"blind50",cat:"Le fil",icon:"eye",pts:320,rar:"p",name:"Cinquante aveugles",desc:"Cinquante affaires sans aucun fil mort."},
+{id:"dead100",cat:"Le fil",icon:"x",pts:90,rar:"s",name:"Ramasseur de fils morts",desc:"Tirer cent fils infondés."},
+{id:"dead500",cat:"Le fil",icon:"x",pts:180,rar:"g",name:"Cimetière de ficelles",desc:"Tirer cinq cents fils infondés."},
+{id:"typer",cat:"Le fil",icon:"thread",pts:120,rar:"s",name:"Conteur",desc:"Utiliser mille fois les natures de lien."},
+{id:"corro50",cat:"Le fil",icon:"thread",pts:100,rar:"s",name:"Corroboreur",desc:"Établir cinquante liens Corrobore."},
+{id:"contr50",cat:"Le fil",icon:"thread",pts:100,rar:"s",name:"Contradicteur",desc:"Établir cinquante liens Contredit."},
+{id:"ident50",cat:"Le fil",icon:"thread",pts:100,rar:"s",name:"Identificateur",desc:"Établir cinquante liens Identifie."},
+{id:"situ50",cat:"Le fil",icon:"thread",pts:100,rar:"s",name:"Situateur",desc:"Établir cinquante liens Situe."},
+{id:"corro500",cat:"Le fil",icon:"thread",pts:250,rar:"p",name:"Maître du corrobore",desc:"Cinq cents liens Corrobore."},
+{id:"contr500",cat:"Le fil",icon:"thread",pts:250,rar:"p",name:"Contradicteur confirmé",desc:"Cinq cents liens Contredit."},
+{id:"ident500",cat:"Le fil",icon:"thread",pts:250,rar:"p",name:"Trace au doigt",desc:"Cinq cents liens Identifie."},
+{id:"situ500",cat:"Le fil",icon:"thread",pts:250,rar:"p",name:"Horloger du crime",desc:"Cinq cents liens Situe."},
+{id:"all4x500",cat:"Le fil",icon:"thread",pts:500,rar:"l",name:"Tisseur complet",desc:"Cinq cents liens de chaque nature."},
+{id:"mordoku",cat:"Procureur",icon:"grid",pts:80,rar:"b",name:"Matoku scellé",desc:"Sceller le Matoku du procureur."},
+{id:"mordokuClean",cat:"Procureur",icon:"medal",pts:110,rar:"s",name:"Greffier satisfait",desc:"Sceller le Matoku sans tentative refusée."},
+{id:"reqFirst",cat:"Procureur",icon:"gavel",pts:100,rar:"g",name:"Réquisition acceptée",desc:"Faire accepter la réquisition du premier coup."},
+{id:"mord10",cat:"Procureur",icon:"grid",pts:120,rar:"s",name:"Dix Matokus",desc:"Sceller dix Matokus."},
+{id:"mord50",cat:"Procureur",icon:"grid",pts:200,rar:"g",name:"Cinquante Matokus",desc:"Sceller cinquante Matokus."},
+{id:"mord200",cat:"Procureur",icon:"grid",pts:350,rar:"p",name:"Deux cents Matokus",desc:"Sceller deux cents Matokus."},
+{id:"req10",cat:"Procureur",icon:"gavel",pts:150,rar:"s",name:"Dix réquisitions",desc:"Dix réquisitions acceptées du premier coup."},
+{id:"req50",cat:"Procureur",icon:"gavel",pts:280,rar:"g",name:"Cinquante réquisitions",desc:"Cinquante réquisitions acceptées du premier coup."},
+{id:"req200",cat:"Procureur",icon:"gavel",pts:450,rar:"p",name:"Le procureur s'incline",desc:"Deux cents réquisitions du premier coup."},
+{id:"req3streak",cat:"Procureur",icon:"gavel",pts:170,rar:"g",name:"Sur la lancée",desc:"Trois réquisitions acceptées de suite."},
+{id:"req10streak",cat:"Procureur",icon:"gavel",pts:300,rar:"p",name:"Série noire",desc:"Dix réquisitions acceptées de suite."},
+{id:"req1s",cat:"Procureur",icon:"clock",pts:140,rar:"s",name:"Verdict éclair",desc:"Réquisition acceptée en moins de trente secondes."},
+{id:"accuse",cat:"Procureur",icon:"user",pts:80,rar:"b",name:"Le doigt sur l' coupable",desc:"Accuser le bon suspect."},
+{id:"wrong10",cat:"Procureur",icon:"x",pts:90,rar:"b",name:"Acharné",desc:"Se tromper dix fois avant de trouver."},
+{id:"wrong50",cat:"Procureur",icon:"x",pts:180,rar:"s",name:"Brouillon du procès",desc:"Se tromper cinquante fois avant de trouver."},
+{id:"m500",cat:"Mérite",icon:"trophy",pts:60,rar:"b",name:"Mérite 500",desc:"Cumuler cinq cents points de mérite."},
+{id:"m1500",cat:"Mérite",icon:"trophy",pts:120,rar:"b",name:"Mérite 1500",desc:"Cumuler mille cinq cents points de mérite."},
+{id:"m5000",cat:"Mérite",icon:"trophy",pts:200,rar:"s",name:"Mérite 5000",desc:"Cumuler cinq mille points de mérite."},
+{id:"m15k",cat:"Mérite",icon:"trophy",pts:300,rar:"g",name:"Mérite 15000",desc:"Cumuler quinze mille points de mérite."},
+{id:"m50k",cat:"Mérite",icon:"trophy",pts:450,rar:"p",name:"Mérite 50000",desc:"Cumuler cinquante mille points de mérite."},
+{id:"m150k",cat:"Mérite",icon:"trophy",pts:700,rar:"l",name:"Mérite légendaire",desc:"Cumuler cent cinquante mille points de mérite."},
+{id:"pts10k",cat:"Mérite",icon:"gauge",pts:100,rar:"s",name:"Dix mille points",desc:"Cumuler dix mille points d'enquête."},
+{id:"pts100k",cat:"Mérite",icon:"gauge",pts:250,rar:"g",name:"Cent mille points",desc:"Cumuler cent mille points d'enquête."},
+{id:"pts500k",cat:"Mérite",icon:"gauge",pts:400,rar:"p",name:"Demi-million",desc:"Cumuler cinq cent mille points d'enquête."},
+{id:"pts1m",cat:"Mérite",icon:"gauge",pts:600,rar:"l",name:"Millionnaire du crime",desc:"Cumuler un million de points d'enquête."},
+{id:"bon50",cat:"Mérite",icon:"coin",pts:90,rar:"s",name:"Cinquante bonus",desc:"Empocher cinquante bonus de tokens."},
+{id:"bon200",cat:"Mérite",icon:"coin",pts:180,rar:"g",name:"Deux cents bonus",desc:"Empocher deux cents bonus de tokens."},
+{id:"zero",cat:"Mérite",icon:"alert",pts:150,rar:"g",name:"Point zéro",desc:"Terminer une enquête avec un score de 0."},
+{id:"zero3",cat:"Mérite",icon:"alert",pts:250,rar:"p",name:"Trois fois rien",desc:"Terminer trois enquêtes à 0 point."},
+{id:"neg",cat:"Mérite",icon:"gauge",pts:120,rar:"s",name:"Sous l'eau",desc:"Terminer une enquête en points négatifs."},
+{id:"call1",cat:"Interrogatoires",icon:"phone",pts:20,rar:"b",name:"Premier appel",desc:"Appeler un témoin pour la première fois."},
+{id:"call50",cat:"Interrogatoires",icon:"phone",pts:90,rar:"s",name:"Standard du bureau",desc:"Passer cinquante appels."},
+{id:"call500",cat:"Interrogatoires",icon:"phone",pts:180,rar:"g",name:"Central téléphonique",desc:"Passer cinq cents appels."},
+{id:"call2000",cat:"Interrogatoires",icon:"phone",pts:320,rar:"p",name:"Ligne directe",desc:"Passer deux mille appels."},
+{id:"vasseur",cat:"Interrogatoires",icon:"phone",pts:100,rar:"s",name:"Client de Vasseur",desc:"Appeler le cryptographe dix fois."},
+{id:"vasseur50",cat:"Interrogatoires",icon:"phone",pts:200,rar:"g",name:"Ami de Vasseur",desc:"Appeler le cryptographe cinquante fois."},
+{id:"allTalk",cat:"Interrogatoires",icon:"users",pts:110,rar:"s",name:"Bavard complet",desc:"Interroger tous les témoins d'une même affaire."},
+{id:"allTalk10",cat:"Interrogatoires",icon:"users",pts:220,rar:"g",name:"Dix bavards",desc:"Interroger tous les témoins de dix affaires."},
+{id:"allSus",cat:"Interrogatoires",icon:"user",pts:90,rar:"s",name:"Tour du box",desc:"Interroger les trois suspects d'une affaire."},
+{id:"allSus25",cat:"Interrogatoires",icon:"user",pts:180,rar:"g",name:"Vingt-cinq boxes",desc:"Interroger les trois suspects de vingt-cinq affaires."},
+{id:"hash50",cat:"Interrogatoires",icon:"copy",pts:100,rar:"s",name:"Cinquante par cœur",desc:"Répondre juste à cinquante questions de table."},
+{id:"que500",cat:"Interrogatoires",icon:"quote",pts:200,rar:"g",name:"Cinq cents questions",desc:"Poser cinq cents questions."},
+{id:"baton",cat:"Farfelus",icon:"trophy",pts:80,rar:"s",name:"Inspecteur gadget",desc:"Obtenir quinze succès dans une même enquête."},
+{id:"lucky",cat:"Farfelus",icon:"spark",pts:120,rar:"s",name:"Chanceux",desc:"Obtenir trois étoiles avec six fautes ou plus."},
+{id:"nofault",cat:"Farfelus",icon:"target",pts:150,rar:"g",name:"Zéro pointé",desc:"Clore une enquête sans une seule faute."},
+{id:"nofault10",cat:"Farfelus",icon:"target",pts:280,rar:"p",name:"Zéro pointé dix fois",desc:"Clore dix enquêtes sans une seule faute."},
+{id:"nofault50",cat:"Farfelus",icon:"target",pts:450,rar:"l",name:"Zéro absolu",desc:"Clore cinquante enquêtes sans une seule faute."},
+{id:"coffee",cat:"Farfelus",icon:"coffee",pts:70,rar:"b",name:"Café du tiers",desc:"Lancer une épreuve d'entraînement à l'aube (entre 5h et 7h)."},
+{id:"insomniac",cat:"Farfelus",icon:"moon",pts:130,rar:"s",name:"Insomniaque",desc:"Jouer entre 3h et 4h du matin."},
+{id:"insomniac30",cat:"Farfelus",icon:"moon",pts:250,rar:"p",name:"Bouffee d'insomnie",desc:"Jouer trente fois entre 3h et 4h du matin."},
+{id:"friday",cat:"Farfelus",icon:"moon",pts:90,rar:"s",name:"Vendredi 13",desc:"Clore une affaire un vendredi 13."},
+{id:"newyear",cat:"Farfelus",icon:"spark",pts:200,rar:"p",name:"Nouvel an au bureau",desc:"Clore une affaire le premier janvier."},
+{id:"hallow",cat:"Farfelus",icon:"mask",pts:150,rar:"p",name:"Nuit des masques",desc:"Clore une affaire le 31 octobre."},
+{id:"valentine",cat:"Farfelus",icon:"heart",pts:130,rar:"s",name:"Cupidon du crime",desc:"Clore une affaire le 14 février."},
+{id:"bastille",cat:"Farfelus",icon:"gavel",pts:130,rar:"s",name:"Feu d'artifice",desc:"Clore une affaire le 14 juillet."},
+{id:"xmas",cat:"Farfelus",icon:"moon",pts:150,rar:"p",name:"Réveillon du crime",desc:"Clore une affaire le 25 décembre."},
+{id:"nosleep",cat:"Farfelus",icon:"clock",pts:100,rar:"s",name:"Douze heures de nuit",desc:"Passer douze heures cumulées sur des dossiers."},
+{id:"nosleep100",cat:"Farfelus",icon:"clock",pts:220,rar:"g",name:"Cent heures de nuit",desc:"Passer cent heures cumulées sur des dossiers."},
+{id:"nosleep500",cat:"Farfelus",icon:"clock",pts:400,rar:"p",name:"Cinq cents heures",desc:"Passer cinq cents heures cumulées sur des dossiers."},
+{id:"nosleep2000",cat:"Farfelus",icon:"clock",pts:650,rar:"l",name:"Le bureau est ma maison",desc:"Passer deux mille heures cumulées sur des dossiers."},
+{id:"click10k",cat:"Farfelus",icon:"gauge",pts:100,rar:"s",name:"Dix mille clics",desc:"Cliquer dix mille fois."},
+{id:"click100k",cat:"Farfelus",icon:"gauge",pts:250,rar:"g",name:"Clictaire",desc:"Cliquer cent mille fois."},
+{id:"click1m",cat:"Farfelus",icon:"gauge",pts:450,rar:"p",name:"Million de clics",desc:"Cliquer un million de fois."},
+{id:"hint0",cat:"Farfelus",icon:"spark",pts:110,rar:"s",name:" intuition refusée",desc:"N'utiliser aucune intuition sur vingt affaires."},
+{id:"hint100",cat:"Farfelus",icon:"spark",pts:120,rar:"s",name:"Bonne poche",desc:"Utiliser cent intuitions."},
+{id:"hint1000",cat:"Farfelus",icon:"spark",pts:260,rar:"g",name:"Mille intuitions",desc:"Utiliser mille intuitions."},
+{id:"prec100",cat:"Farfelus",icon:"target",pts:120,rar:"s",name:"Précision payante",desc:"Utiliser cent Précise."},
+{id:"prec1000",cat:"Farfelus",icon:"target",pts:260,rar:"g",name:"Mille Précise",desc:"Utiliser mille Précise."},
+{id:"farfelu1",cat:"Farfelus",icon:"spark",pts:70,rar:"b",name:"Trois compris",desc:"Clore une affaire en utilisant exactement trois Précise."},
+{id:"farfelu2",cat:"Farfelus",icon:"coffee",pts:70,rar:"b",name:"Décor obsessif",desc:"Jouer le même décor dix fois de suite."},
+{id:"farfelu3",cat:"Farfelus",icon:"eye",pts:80,rar:"s",name:"Sceptique professionnel",desc:"Ne croire aucun témoignage... et clore quand même."},
+{id:"farfelu4",cat:"Farfelus",icon:"phone",pts:80,rar:"s",name:"Réglementaire",desc:"Passer tous les appels possibles de trois affaires."},
+{id:"farfelu5",cat:"Farfelus",icon:"clock",pts:100,rar:"s",name:"Long Silence",desc:"Ne rien faire pendant deux minutes sur une épreuve."},
+{id:"farfelu6",cat:"Farfelus",icon:"x",pts:90,rar:"s",name:"Spécial égarement",desc:"Se tromper de suspect dix fois d'affilée."},
+{id:"farfelu7",cat:"Farfelus",icon:"gauge",pts:110,rar:"s",name:"Joueur d'orgue",desc:"Épuiser trois épreuves en moins de trois minutes."},
+{id:"farfelu8",cat:"Farfelus",icon:"trophy",pts:150,rar:"g",name:"Grand chelem",desc:"Une affaire complète : trois étoiles, zéro faute, sans aide."},
+{id:"farfelu9",cat:"Farfelus",icon:"trophy",pts:300,rar:"p",name:"Cinq grands chelems",desc:"Cinq affaires : trois étoiles, zéro faute, sans aide."},
+{id:"farfelu10",cat:"Farfelus",icon:"trophy",pts:500,rar:"l",name:"Vingt grands chelems",desc:"Vingt affaires parfaites de bout en bout."},
+{id:"farfelu11",cat:"Farfelus",icon:"shuffle",pts:90,rar:"s",name:"Collectionneur de décors",desc:"Jouer vingt-deux décors en vingt-deux nuits consécutives."},
+{id:"farfelu12",cat:"Farfelus",icon:"archive",pts:110,rar:"s",name:"Archiviste rêveur",desc:"Ouvrir les archives cent fois."},
+{id:"farfelu13",cat:"Farfelus",icon:"help",pts:90,rar:"s",name:"Mémoire du manuel",desc:"Lire l'aide cinquante fois."},
+{id:"farfelu14",cat:"Farfelus",icon:"scale",pts:120,rar:"s",name:"Pesé le juste",desc:"Trouver le jeton contrefait à la première pesée."},
+{id:"farfelu15",cat:"Farfelus",icon:"bolt",pts:120,rar:"s",name:"Éclair en boîte",desc:"Résoudre les lumières en moins de vingt clics."},
+{id:"farfelu16",cat:"Farfelus",icon:"grid",pts:130,rar:"s",name:"Killer Matoku",desc:"Sceller un Matoku en moins de quatre minutes."},
+{id:"farfelu17",cat:"Farfelus",icon:"wave",pts:100,rar:"s",name:"Solo d'accordéon",desc:"Accorder l'onde du premier coup."},
+{id:"farfelu18",cat:"Farfelus",icon:"key",pts:90,rar:"s",name:"Ouvre-sésame",desc:"Ouvrir le coffret au premier essai."},
+{id:"farfelu19",cat:"Farfelus",icon:"clock",pts:110,rar:"s",name:"Mondain du bal",desc:"Assister à dix premières au Palace."},
+{id:"farfelu20",cat:"Farfelus",icon:"pin",pts:120,rar:"s",name:"Globe-trotteur de province",desc:"Enquêter dans vingt-deux décors différents."},
+{id:"farfelu21",cat:"Farfelus",icon:"quote",pts:100,rar:"s",name:"Bavard du bureau",desc:"Lire tous les témoignages d'une affaire... sans en utiliser un seul."},
+{id:"farfelu22",cat:"Farfelus",icon:"moon",pts:150,rar:"g",name:"Bureau fantôme",desc:"Lancer une enquête puis ne rien faire pendant dix minutes."},
+{id:"farfelu23",cat:"Farfelus",icon:"trophy",pts:200,rar:"g",name:"Marathonien",desc:"Terminer dix affaires dans la même journée."},
+{id:"farfelu24",cat:"Farfelus",icon:"gauge",pts:150,rar:"g",name:"Milicien",desc:"Terminer cinquante affaires en une semaine."},
+{id:"farfelu25",cat:"Farfelus",icon:"star",pts:250,rar:"g",name:"Étoile polaire",desc:"Obtenir trois étoiles sur cinq affaires d'affilée."},
+{id:"farfelu26",cat:"Farfelus",icon:"star",pts:350,rar:"p",name:"Constellation rare",desc:"Dix affaires de suite à trois étoiles."},
+{id:"farfelu27",cat:"Farfelus",icon:"doc",pts:90,rar:"s",name:"Juriste du dimanche",desc:"Clore une affaire avec l'aide ouverte en permanence."},
+{id:"farfelu28",cat:"Farfelus",icon:"doc",pts:90,rar:"s",name:"Empreinte collégiale",desc:"Résoudre l'empreinte sans faute en moins de 20 secondes."},
+{id:"farfelu29",cat:"Farfelus",icon:"coffee",pts:90,rar:"s",name:"Double espresso",desc:"Deux épreuves résolues en moins de dix secondes chacune."},
+{id:"farfelu30",cat:"Farfelus",icon:"moon",pts:200,rar:"g",name:"Nuit blanche",desc:"Terminer une affaire entre 4h00 et 4h59 du matin."},
+{id:"farfelu31",cat:"Farfelus",icon:"gauge",pts:300,rar:"p",name:"Acte de foi",desc:"Accuser sans aucun élément à charge."},
+{id:"farfelu32",cat:"Farfelus",icon:"gavel",pts:400,rar:"p",name:"Renversement",desc:"Gagner une affaire après avoir accusé le mauvais suspect deux fois."},
+{id:"farfelu33",cat:"Farfelus",icon:"star",pts:600,rar:"l",name:"Un sur deux cents",desc:"Le deux-centième succès. Chapeau, inspecteur."}];
 var AB={};ACH.forEach(function(a){AB[a.id]=a;});
+var RARS={b:{name:"Bronze",col:"#c98a4b"},s:{name:"Argent",col:"#a9b4ca"},g:{name:"Or",col:"#f5c542"},p:{name:"Platine",col:"#7fe7e0"},l:{name:"Légendaire",col:"#f26bf5"}};
+var RORDER=["b","s","g","p","l"];
+function achRar(r){return RARS[r]||RARS.b;}
+function achNByRar(r){var n=0;ACH.forEach(function(a){if(a.rar===r&&ACHS.got[a.id])n++;});return n;}
+function achTByRar(r){var n=0;ACH.forEach(function(a){if(a.rar===r)n++;});return n;}
+function bump(k,n){if(typeof META[k]==="number")META[k]+=n;}
+function bumpInit(k,v){if(typeof META[k]!=="number")META[k]=v;}
+function mToday(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function bumpDaily(key){var t=mToday();if(META[key+"D"]===t)return;bump(key,1);META[key+"D"]=t;saveMeta();}
 /* ================= GÉNÉRATEUR COMBINATOIRE ================= */
 var MOTIVES=[
 {i:"Hériter d'un terrain que les promoteurs paient une fortune.",v:"Le terrain convoité, qu'un promoteur paierait une fortune."},
@@ -1358,7 +1546,7 @@ ded.forEach(function(d){if(byId[d.a]&&!byId[d.a])d.a=d.a;});
 var crit=pick(r,ded),critPiece=pieces[3];
 for(var pi=0;pi<pieces.length;pi++)if(pieces[pi].unlocks.indexOf(crit.b)>=0)critPiece=pieces[pi];
 var mo=shuf(r,motives);var mi=mo.indexOf(motives[ci]);if(mi<0)mi=0;
-return{decor:D.id,code:"Nº "+(hash(D.id+seed)%900+100),title:D.title,tag:D.tag,place:D.place,date:D.night,diff:D.diff,
+return{decor:D.id,code:"Nº "+(hash(D.id+seed)%900+100),title:D.title,tag:D.tag,place:D.place,date:D.night,
 brief:D.brief,note:"Les heures circulent : veille, consignes, appareils déréglés. Seules celles que deux sources donnent ensemble comptent. Les titres et les codes ne disent rien du contenu.",
 suspects:sus,docs:docs,pieces:pieces,clues:clues,deductions:ded,motives:mo,perm:shuf(r,range(12)),
 solution:{suspect:"s"+ci,motive:mi,piece:critPiece.id,criterion:crit.id},
@@ -1372,7 +1560,10 @@ var META=load("meta",{deck:[],recent:[],plays:0,cases:0,games:{},types:{},closed
 if(!META||typeof META!=="object")META={deck:[],recent:[],plays:0,cases:0,games:{},types:{},closed:{},extracts:0,trained:{}};
 ["deck","recent"].forEach(function(k){if(!Array.isArray(META[k]))META[k]=[];});
 ["games","types","closed","trained"].forEach(function(k){if(!META[k]||typeof META[k]!=="object")META[k]={};});
-["plays","cases","extracts"].forEach(function(k){if(typeof META[k]!=="number")META[k]=0;});
+["plays","cases","extracts","playsTotal","days"].forEach(function(k){if(typeof META[k]!=="number")META[k]=0;});
+var MNUM=["closedn","stars","bestScore","fastClose","dailyStreak","dailyLast","replays","creux","fullReads","docsRead","nightOwl","grayed","docDecors","perfectDocs","streakPerfectDocs","fastDoc","noWastedOpen","f100","f85","labs","deds","fullDeds","blinds","deadFils","links","mordokus","reqFirsts","reqStreak","fastReq","accuses","wrongs","merit","totalScore","bonuses","zeroScore","negScore","calls","vasseur","fullTalks","talkedAll","hashOK","questions","ach15run","lucky3","perfectCases","morningTrain","deepNight","fri13","jan1","oct31","feb14","jul14","dec25","hours","clicks","hints","noHint20","precise","exact3prec","sameDecor10","skeptic","callEverything3","idle2min","wrongStreak10","tripleFast","grandSlam","decorsIn22","archOpens","helpOpens","firstWeigh","fastLights","fastMordoku","waveFirst","firstTryBox","palace10","uniqueDecors","readNoUse","ghost10","tenInDay","fiftyWeek","st3Streak5","st3Streak10","helpAlways","fastEmpreinte","twoFast","a4am","blindAccuse","comeback","got200","intuBought","precBought","tokensUsed","trainings","days","hoursPlayed"];
+MNUM.forEach(function(k){if(typeof META[k]!=="number")META[k]=0;});
+if(!META.typeCount||typeof META.typeCount!=="object")META.typeCount={};
 var ACHS=load("ach",{got:{},merit:0});if(!ACHS||typeof ACHS!=="object")ACHS={got:{},merit:0};
 if(!ACHS.got||typeof ACHS.got!=="object")ACHS.got={};if(typeof ACHS.merit!=="number")ACHS.merit=0;
 var RUN=null,CASE=null,labTab="pieces",BA=null,CV=[],achRef=null,logFilter="all";
@@ -1398,12 +1589,15 @@ function dProg(d){var t=0,g=0;(d.paras||[]).forEach(function(p){p.forEach(functi
 function qProg(){var t=0,g=0;CASE.suspects.forEach(function(s){s.qa.forEach(function(q){q.a.forEach(function(x){if(x&&typeof x==="object"&&x.c){t++;if(RUN.found.indexOf(x.c)>=0)g++;}});});});return{total:t,got:g};}
 function logLine(k,t){if(!RUN)return;RUN.log.unshift({t:Date.now(),k:k,x:t});if(RUN.log.length>170)RUN.log.length=170;saveRun();if(RUN.tab==="carnet")renderView();}
 function addScore(n,c){RUN.score=Math.max(0,RUN.score+n);RUN.pts[c]=(RUN.pts[c]||0)+n;saveRun();renderTop();}
+function addPen(n,c,reason){RUN.pts[c]=(RUN.pts[c]||0)-n;RUN.penalties=(RUN.penalties||0)+1;saveRun();renderTop();}
 function fPts(){return{lab:0,txt:0,ded:0,acc:0,bonus:0,pen:0};}
 function fStats(){return{extracts:0,creux:0,hints:0,precise:0,calls:0,mFails:0,dead:0,rolls:0};}
 function newRun(did,o){o=o||{};var seed=o.seed!=null?o.seed:(Date.now()^Math.floor(Math.random()*4294967295))>>>0;var seq;
 if(o.daily)seq=hash("minuit"+todayKey())%997;else{META.cases++;seq=META.cases;saveMeta();}
 CASE=buildCase(did,seed,SET.diff,seq);
-RUN={decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[]};
+if(o.daily)bump("days",1);bump("playsTotal",1);
+var h=new Date().getHours();if(h===3)bump("deepNight",1);if(h>=4&&h<5)bump("a4am",1);
+RUN={decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[],t0:Date.now()};
 logLine("sys","Ouverture du dossier « "+CASE.title+" » ("+CASE.code+").");saveRun();renderAll();scanAch();}
 function resume(){var r=load("run",null);
 if(!r||!DECORS.some(function(d){return d.id===r.decor;})){newRun(nextDecor());return;}
@@ -1455,17 +1649,85 @@ function bAt(el,n,g){if(!el)return;var r=el.getBoundingClientRect();if(!r.width&
 function achBadge(){var b=$("#achBadge");if(b)b.textContent=achN()||"";}
 function unlock(id){var a=AB[id];if(!a||ACHS.got[id])return;ACHS.got[id]=Date.now();ACHS.merit+=a.pts;save("ach",ACHS);
 if(RUN){if(!Array.isArray(RUN.newAch))RUN.newAch=[];RUN.newAch.push(id);saveRun();logLine("succes","Succès : « "+a.name+" » (+"+a.pts+" mérite).");}
-var t=h("div",{class:"toast ach"},ic("trophy",18),h("span",{},h("b",{},a.name),h("small",{},"Succès · +"+a.pts+" mérite")));
+var rc=achRar(a.rar).col;
+var t=h("div",{class:"toast ach"},ic("trophy",18),h("span",{},h("b",{style:"color:"+rc},a.name),h("small",{},achRar(a.rar).name+" · +"+a.pts+" mérite")));
 TT.append(t);if(TT.children.length>4)TT.firstChild.remove();
 setTimeout(function(){t.style.opacity="0";setTimeout(function(){t.remove();},260);},5600);
 SND.fx("ach");bAt($("#achBtn")||$(".top"),24,true);achBadge();if(achRef){try{achRef();}catch(x){}}
-if(id!=="m500"&&ACHS.merit>=500)unlock("m500");if(id!=="m1500"&&ACHS.merit>=1500)unlock("m1500");}
-function scanAch(){try{if(META.extracts>=50)unlock("ex50");
+if(id!=="m500"&&ACHS.merit>=500)unlock("m500");if(id!=="m1500"&&ACHS.merit>=1500)unlock("m1500");
+if(id!=="m5000"&&ACHS.merit>=5000)unlock("m5000");if(id!=="m15k"&&ACHS.merit>=15000)unlock("m15k");
+if(id!=="m50k"&&ACHS.merit>=50000)unlock("m50k");if(id!=="m150k"&&ACHS.merit>=150000)unlock("m150k");}
+function scanAch(){try{
+if(META.extracts>=50)unlock("ex50");
 if(Object.keys(META.closed).length>=DECORS.length)unlock("allDec");
 if(Object.keys(META.types).length>=4)unlock("fourTypes");
 var labs=Object.keys(GAMES).filter(function(k){return !GAMES[k].finale;});
 if(labs.length&&labs.every(function(g){return META.games[g];}))unlock("allGames");
-if(labs.length&&labs.every(function(g){return META.trained[g];}))unlock("trainAll");}catch(x){}}
+if(labs.length&&labs.every(function(g){return META.trained[g];}))unlock("trainAll");
+var m=META;
+var C=function(id,t){if(t)unlock(id);};
+C("case10",m.closedn>=10);C("case25",m.closedn>=25);C("case50",m.closedn>=50);C("case100",m.closedn>=100);
+C("day3",m.dailyStreak>=3);C("day7",m.dailyStreak>=7);C("day30",m.dailyStreak>=30);
+C("score1500",m.bestScore>=1500);C("score1800",m.bestScore>=1800);C("score2000",m.bestScore>=2000);
+C("st30",m.stars>=30);C("st90",m.stars>=90);C("st200",m.stars>=200);
+C("close1s",m.fastClose>=1);
+C("night5",m.plays>=5);C("night50",m.plays>=50);C("night150",m.plays>=150);C("night365",m.plays>=365);
+C("replay",m.replays>=1);C("replay10",m.replays>=10);
+C("ex250",m.extracts>=250);C("ex1000",m.extracts>=1000);C("ex3000",m.extracts>=3000);C("ex5000",m.extracts>=5000);
+C("creux10",m.creux>=10);C("creux50",m.creux>=50);
+C("readAll1",m.fullReads>=1);C("readAll10",m.fullReads>=10);
+C("doc100",m.docsRead>=100);C("doc500",m.docsRead>=500);
+C("nightreader",m.nightOwl>=1);C("nightowl50",m.nightOwl>=50);
+C("allDecRead",m.docDecors>=22);C("gr100",m.grayed>=100);C("speedread",m.fastDoc>=1);
+C("noScan",m.noWastedOpen>=1);
+C("f100",m.f100>=1);C("f100x10",m.f100>=10);C("f100x50",m.f100>=50);
+C("lab50",m.labs>=50);C("lab200",m.labs>=200);C("lab500",m.labs>=500);C("lab2000",m.labs>=2000);
+C("lab50x85",m.f85>=50);C("lab200x85",m.f85>=200);
+C("fil50",m.deds>=50);C("fil250",m.deds>=250);C("fil1000",m.deds>=1000);C("fil3000",m.deds>=3000);
+C("filAll5",m.fullDeds>=5);C("filAll25",m.fullDeds>=25);C("filAll100",m.fullDeds>=100);
+C("blind10",m.blinds>=10);C("blind50",m.blinds>=50);
+C("dead100",m.deadFils>=100);C("dead500",m.deadFils>=500);
+C("typer",m.links>=1000);
+var tc=m.typeCount||{};
+C("corro50",tc.corrobore>=50);C("contr50",tc.contredit>=50);C("ident50",tc.identifie>=50);C("situ50",tc.situe>=50);
+C("corro500",tc.corrobore>=500);C("contr500",tc.contredit>=500);C("ident500",tc.identifie>=500);C("situ500",tc.situe>=500);
+C("all4x500",tc.corrobore>=500&&tc.contredit>=500&&tc.identifie>=500&&tc.situe>=500);
+C("mord10",m.mordokus>=10);C("mord50",m.mordokus>=50);C("mord200",m.mordokus>=200);
+C("req10",m.reqFirsts>=10);C("req50",m.reqFirsts>=50);C("req200",m.reqFirsts>=200);
+C("req3streak",m.reqStreak>=3);C("req10streak",m.reqStreak>=10);
+C("req1s",m.fastReq>=1);C("accuse",m.accuses>=1);C("wrong10",m.wrongs>=10);C("wrong50",m.wrongs>=50);
+C("m500",m.merit>=500||ACHS.merit>=500);C("m1500",m.merit>=1500||ACHS.merit>=1500);
+C("m5000",m.merit>=5000||ACHS.merit>=5000);C("m15k",m.merit>=15000||ACHS.merit>=15000);
+C("m50k",m.merit>=50000||ACHS.merit>=50000);C("m150k",m.merit>=150000||ACHS.merit>=150000);
+C("pts10k",m.totalScore>=10000);C("pts100k",m.totalScore>=100000);C("pts500k",m.totalScore>=500000);C("pts1m",m.totalScore>=1000000);
+C("bon50",m.bonuses>=50);C("bon200",m.bonuses>=200);
+C("zero",m.zeroScore>=1);C("zero3",m.zeroScore>=3);C("neg",m.negScore>=1);
+C("call1",m.calls>=1);C("call50",m.calls>=50);C("call500",m.calls>=500);C("call2000",m.calls>=2000);
+C("vasseur",m.vasseur>=10);C("vasseur50",m.vasseur>=50);
+C("allTalk",m.fullTalks>=1);C("allTalk10",m.fullTalks>=10);
+C("allSus",m.talkedAll>=1);C("allSus25",m.talkedAll>=25);
+C("hash50",m.hashOK>=50);C("que500",m.questions>=500);
+C("baton",m.ach15run>=1);C("lucky",m.lucky3>=1);
+C("nofault",m.perfectCases>=1);C("nofault10",m.perfectCases>=10);C("nofault50",m.perfectCases>=50);
+C("coffee",m.morningTrain>=1);C("insomniac",m.deepNight>=1);C("insomniac30",m.deepNight>=30);
+C("friday",m.fri13>=1);C("newyear",m.jan1>=1);C("hallow",m.oct31>=1);C("valentine",m.feb14>=1);C("bastille",m.jul14>=1);C("xmas",m.dec25>=1);
+C("nosleep",m.hours>=12);C("nosleep100",m.hours>=100);C("nosleep500",m.hours>=500);C("nosleep2000",m.hours>=2000);
+C("click10k",m.clicks>=10000);C("click100k",m.clicks>=100000);C("click1m",m.clicks>=1000000);
+C("hint0",m.noHint20>=20);C("hint100",m.hints>=100);C("hint1000",m.hints>=1000);
+C("prec100",m.precise>=100);C("prec1000",m.precise>=1000);
+C("farfelu1",m.exact3prec>=1);C("farfelu2",m.sameDecor10>=1);C("farfelu3",m.skeptic>=1);C("farfelu4",m.callEverything3>=3);
+C("farfelu5",m.idle2min>=1);C("farfelu6",m.wrongStreak10>=1);C("farfelu7",m.tripleFast>=1);
+C("farfelu8",m.grandSlam>=1);C("farfelu9",m.grandSlam>=5);C("farfelu10",m.grandSlam>=20);
+C("farfelu11",m.decorsIn22>=1);C("farfelu12",m.archOpens>=100);C("farfelu13",m.helpOpens>=50);
+C("farfelu14",m.firstWeigh>=1);C("farfelu15",m.fastLights>=1);C("farfelu16",m.fastMordoku>=1);
+C("farfelu17",m.waveFirst>=1);C("farfelu18",m.firstTryBox>=1);C("farfelu19",m.palace10>=10);
+C("farfelu20",m.uniqueDecors>=22);C("farfelu21",m.readNoUse>=1);C("farfelu22",m.ghost10>=1);
+C("farfelu23",m.tenInDay>=1);C("farfelu24",m.fiftyWeek>=1);
+C("farfelu25",m.st3Streak5>=1);C("farfelu26",m.st3Streak10>=1);
+C("farfelu27",m.helpAlways>=1);C("farfelu28",m.fastEmpreinte>=1);C("farfelu29",m.twoFast>=1);
+C("farfelu30",m.a4am>=1);C("farfelu31",m.blindAccuse>=1);C("farfelu32",m.comeback>=1);
+C("farfelu33",Object.keys(ACHS.got).length>=200);
+}catch(x){}}
 function sceneImg(kind,r){var c=document.createElement("canvas");c.width=340;c.height=340;var x=c.getContext("2d");
 function sky(a,b){var g=x.createLinearGradient(0,0,0,340);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,340,340);}
 function rain(n,al){x.strokeStyle="rgba(180,210,255,"+al+")";x.lineWidth=1;for(var i=0;i<n;i++){var u=r()*340,v=r()*340;x.beginPath();x.moveTo(u,v);x.lineTo(u-4,v+11);x.stroke();}}
@@ -1632,7 +1894,7 @@ x.strokeStyle="rgba(93,82,54,.55)";x.lineWidth=3;x.strokeRect(2,2,156,196);
 PORTS[id]=c.toDataURL();return PORTS[id];}
 var VIEW=$("#view");
 function renderTop(){$("#scoreVal").textContent=fN(RUN.score);$("#archBadge").textContent=ARCH.length||"";
-$("#caseLabel").textContent=RUN.daily?"Dossier du jour":"Nuit "+META.plays;$("#caseDate").textContent=" · "+D().name;soundBtn();achBadge();}
+$("#caseLabel").textContent=RUN.daily?"Dossier du jour":"Nuit "+META.plays;$("#caseDate").textContent="";soundBtn();achBadge();}
 function soundBtn(){var b=$("#soundBtn");if(!b)return;
 b.innerHTML='<span class="ic" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(SET.sound?ICON.sound:ICON.mute)+"</svg></span>";
 b.classList.toggle("on",!!SET.sound);b.classList.toggle("off",!SET.sound);
@@ -1652,16 +1914,16 @@ function setTab(t){RUN.tab=t;saveRun();renderDock();renderView();window.scrollTo
 (function(){var bs=document.querySelectorAll(".db");for(var i=0;i<bs.length;i++)(function(b){b.addEventListener("click",function(){setTab(b.dataset.t);});})(bs[i]);})();
 function stars(n,s){var o=h("span",{class:"stars"});for(var i=0;i<3;i++){var e=ic("star",s||14);e.classList.add("star");if(i<n)e.classList.add("on");o.append(e);}return o;}
 function pStars(n){var o=h("span",{class:"rstars"});for(var i=0;i<3;i++){var e=ic("star",11);if(i<n)e.classList.add("on");o.append(e);}return o;}
-function vDossier(){var c=CASE,d=D(),dp=c.pieces.filter(function(p){return pState(p)==="done";}).length;
+function vDossier(){var c=CASE,dp=c.pieces.filter(function(p){return pState(p)==="done";}).length;
 var q=qProg(),tt=q.total,tg=q.got;c.docs.forEach(function(x){var p=dProg(x);tt+=p.total;tg+=p.got;});
 var ar=RUN.ded.length===c.deductions.length&&RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done;
 var prog=Math.round((dp/4*.28+tg/Math.max(1,tt)*.24+RUN.ded.length/c.deductions.length*.3+(RUN.mDone?.08:0)+(RUN.closed?.1:0))*100);
 var rep=h("article",{class:"paper rep"},
 h("div",{style:"display:flex;justify-content:space-between;align-items:flex-start;gap:11px;flex-wrap:wrap"},
-h("div",{class:"kick",style:"color:#8a5c00;flex:1;min-width:170px"},"Dossier "+c.code+" · "+(RUN.daily?"du jour":"libre")+" · "+d.name),
+h("div",{class:"kick",style:"color:#8a5c00;flex:1;min-width:170px"},"Dossier "+c.code+" · "+(RUN.daily?"du jour":"libre")),
 h("span",{class:"rstamp"},"B.A.N.R.")),
 h("h1",{class:"rtitle"},c.title),h("p",{class:"rtag"},c.tag),
-h("div",{class:"rmeta"},h("span",{class:"rchip"},ic("clock",10),c.date),h("span",{class:"rchip"},ic("pin",10),c.place),h("span",{class:"rchip"},ic("star",10),"Difficulté",pStars(c.diff))),
+h("div",{class:"rmeta"},h("span",{class:"rchip"},ic("clock",10),c.date),h("span",{class:"rchip"},ic("pin",10),c.place)),
 h("div",{class:"rrule"}),c.brief.map(function(p){return h("p",{class:"rbody"},p);}),
 h("div",{class:"rnote"},h("b",{},"Note de méthode"),h("span",{},c.note)),
 h("div",{class:"rsign"},h("span",{},"MINUIT — B.A.N.R."),h("span",{},c.clues.length+" indices · "+c.deductions.length+" déductions")));
@@ -1690,8 +1952,8 @@ var tr=h("div",{class:"card note"},h("div",{class:"kick"},ic("flask",12),"Salle 
 h("p",{},"Les douze épreuves du laboratoire et le Matoku, jouables hors enquête pour s'exercer et les tester une par une."),
 h("button",{class:"btn bh",onclick:vPractice},ic("grid",14),"Ouvrir les mini-jeux"));
 var rl=h("div",{class:"card note"},h("div",{class:"kick"},ic("gauge",12),"Ce qui coûte des points"),
-h("p",{},"Extrait creux −"+Math.round(d.ext*d.pen)+" · fil infondé −"+Math.round(PEN_NONE*d.pen)+" · bonne paire mal qualifiée −"+Math.round(PEN_TYPE*d.pen)+" pts."),
-h("p",{},"Cryptographe −"+Math.round(CRY_COST*d.pen)+" · Matoku refusé −60 · réquisition rejetée −375 pts."),
+h("p",{},"Extrait creux −"+Math.round(D().ext*D().pen)+" · fil infondé −"+Math.round(PEN_NONE*D().pen)+" · bonne paire mal qualifiée −"+Math.round(PEN_TYPE*D().pen)+" pts."),
+h("p",{},"Cryptographe −"+Math.round(CRY_COST*D().pen)+" · Matoku refusé −60 · réquisition rejetée −375 pts."),
 h("p",{style:"font-family:var(--mo);font-size:9.5px;color:#ff8d99;margin-top:6px;line-height:1.5"},"Le bureau ne pardonne plus le tâtonnement : chaque erreur coûte cinq fois plus cher qu'avant. Lis, croise, vérifie — puis clique. Une enquête réfléchie s'écrit avant de se jouer."),
 h("span",{style:"font-family:var(--mo);font-size:10px;color:#ff8d99;display:block;margin-top:8px"},RUN.dead+" fil(s) mort(s) · "+fN(RUN.pts.pen||0)+" pts de pénalité"));
 var bn=null;
@@ -1721,6 +1983,7 @@ b.classList.add("got");b.dataset.code=c.code;addScore(BASE_TXT,"txt");
 logLine("extrait","Extrait relevé — « "+c.title+" » (+"+BASE_TXT+" pts).");
 SND.fx("mark");bAt(b,16);toast("Extrait épinglé : "+c.code+" — "+c.title,"ok","mark");
 unlock("ex1");
+var hr=new Date().getHours();if(hr===0)bump("nightOwl",1);
 if(s.c.charAt(0)==="T"&&s.c.indexOf("meth")>=0)unlock("interro");
 if(docId){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===docId)d=CASE.docs[i];
 if(d){var p=dProg(d);if(p.total>0&&p.got===p.total){unlock("docFull");grayDoc(docId);}}}
@@ -1728,6 +1991,7 @@ var q=qProg(),tt=q.total,tg=q.got;CASE.docs.forEach(function(x){var pp=dProg(x);
 if(tt>0&&tg===tt)unlock("allRead");
 scanAch();renderTop();renderDock();refProg();}
 else{b.disabled=true;RUN.read["n:"+hash(s.x)]=true;RUN.stats.creux++;saveRun();b.classList.add("no");
+bump("creux",1);
 var co=Math.round(D().ext*D().pen);addScore(-co,"pen");logLine("faute","Extrait non probant (−"+co+" pts).");
 SND.fx("pen");toast((s.n||"Extrait sans valeur probante.")+" (−"+co+" pts)","warn","alert");}}
 function refProg(){var ns=document.querySelectorAll("[data-dp]");
@@ -1872,7 +2136,7 @@ if(!nodes[id])return;if(sel===id){des();return;}
 if(!sel){sel=id;nodes[id].classList.add("sel");SND.fx("pin");setS("« "+CL(id).title+" » — choisis le second indice.",true);
 markTries(id);pend=document.createElementNS("http://www.w3.org/2000/svg","path");pend.setAttribute("class","pend");redraw();}
 else{markTries(null);var a=sel,b=id;openLink(CL(a),CL(b),function(t){des();apply(a,b,t);},des);}}
-function penalty(a,b,amt,m,kind){RUN.dead++;RUN.stats.dead++;addScore(-amt,"pen");logLine("faute","Fil mort (−"+amt+" pts).");SND.fx("pen");toast(m+" (−"+amt+" pts)","err","x");
+function penalty(a,b,amt,m,kind){RUN.dead++;RUN.stats.dead++;addScore(-amt,"pen");bump("deadFils",1);logLine("faute","Fil mort (−"+amt+" pts).");SND.fx("pen");toast(m+" (−"+amt+" pts)","err","x");
 if(kind){if(!RUN.tries)RUN.tries={};var k=a<b?a+"|"+b:b+"|"+a;RUN.tries[k]=kind;saveRun();}}
 function apply(a,b,type){var d=null;
 for(var i=0;i<c.deductions.length;i++){var x=c.deductions[i];if((x.a===a&&x.b===b)||(x.a===b&&x.b===a))d=x;}
@@ -1882,6 +2146,8 @@ if(!d){penalty(a,b,Math.round(PEN_NONE*D().pen),"Ce fil ne mène nulle part.","n
 if(RUN.tries){var tk=a<b?a+"|"+b:b+"|"+a;delete RUN.tries[tk];saveRun();}
 RUN.ded.push(d.id);saveRun();addScore(150,"ded");logLine("fil","Déduction : « "+d.title+" » (+150).");
 if(d.unlockPiece)logLine("sys","Pièce déscellée : "+PC(d.unlockPiece).name+".");
+bump("deds",1);bump("links",1);
+META.typeCount[d.type]=(META.typeCount[d.type]||0)+1;
 META.types[d.type]=true;saveMeta();unlock("fil1");
 if(RUN.ded.length===c.deductions.length){unlock("filFull");if(RUN.stats.dead===0)unlock("blind");}
 scanAch();SND.fx("tie");setTimeout(function(){SND.fx("ded");},180);
@@ -2088,7 +2354,7 @@ var cs=msg.querySelectorAll(".gcell");for(var k=0;k<cs.length;k++)if(bad[cs[k].d
 cb.addEventListener("click",function(){if(calls>=2)return;
 var wrong=letters.filter(function(L){return !lock[map[L]]&&as[map[L]]!==L;});
 if(!wrong.length){toast("Vasseur raccroche : tout ce qu'il pouvait dire est déjà juste.","info","phone");return;}
-calls++;api.charge(CRY_COST*calls,"Appel au cryptographe Vasseur ("+calls+"/2)");SND.fx("phone");
+calls++;api.charge(CRY_COST*calls,"Appel au cryptographe Vasseur ("+calls+"/2)");SND.fx("phone");bump("vasseur",1);
 var got=shuf(api.r,wrong).slice(0,3);
 got.forEach(function(L){var g=map[L];for(var k in as)if(as[k]===L)delete as[k];as[g]=L;lock[g]=true;});
 sel=null;api.say("Vasseur épelle : "+got.join(", ")+".");toast("Vasseur : « "+got.join(" · ")+" ». Il facture.","warn","phone");after();});
@@ -2402,7 +2668,7 @@ if(g.every(function(v){return v;})){done=true;SND.fx("unlock");api.to(function()
 cs.push(c);gd.append(c);})(k);
 draw();b.append(gd);b.append(h("div",{class:"mgCenter"},h("span",{class:"mgNote"},"Solution en "+min+" bascules minimum. Un bon électricien compte deux fois.")));
 api.say(g.filter(function(v){return v;}).length+"/16 allumées.");
-return{hint:function(){var s=solveFrom(g);if(!s.length)return false;var c=cs[s[0]];
+return{clicks:function(){return mv;},hint:function(){var s=solveFrom(g);if(!s.length)return false;var c=cs[s[0]];
 c.classList.add("hi");api.to(function(){c.classList.remove("hi");},1200);
 api.say("Le labo pointe un interrupteur ("+s.length+" bascules dans son plan).");return true;}};}};
 GAMES.memory={title:"Les microfiches",icon:"copy",par:{c:26,t:0,s:115},
@@ -3002,6 +3268,11 @@ function finish(base,assisted){if(solved)return;solved=true;
 var b=calc(clamp(base,.25,1)),f=b.f;if(assisted)f=Math.min(f,.5);
 cln.forEach(function(z){try{z();}catch(x){}});cln.length=0;
 var pts=noRew||practice?0:Math.round(BASE_LAB*f/5)*5;
+/* — Épreuve manquée de finesse : le dossier trinque aussi — */
+var loss=0;
+if(!noRew&&!practice&&piece&&f<1){loss=Math.round(BASE_LAB*(1-f)/5)*5;
+addScore(-loss,"pen");saveRun();
+logLine("faute","Analyse bâclée — finesse "+Math.round(f*100)+" % (−"+loss+" pts sur l'enquête).");}
 body.innerHTML="";
 var rows=[h("div",{class:"brk hd"},h("span",{},"Détail de la finesse"),h("span",{},""))];
 function br(l,v,neg){return h("div",{class:"brk"+(neg?" neg":"")},h("span",{},l),h("span",{},v));}
@@ -3013,6 +3284,7 @@ if(pf.f)rows.push(br("Fautes lourdes "+pf.f,"−"+Math.round(pf.f*7)+" %",true))
 if(pf.a)rows.push(br("Assistance payante "+pf.a,"−"+Math.round(pf.a*8)+" %",true));
 if(pf.h)rows.push(br("Intuition "+pf.h,"−"+Math.round(pf.h*13)+" %",true));
 if(assisted)rows.push(br("Précise","plafond 50 %",true));
+if(loss)rows.push(br("Enquête pénalisée","−"+loss+" pts",true));
 var cards=[];
 if(!practice&&piece)cards=piece.unlocks.map(function(id){var c=CL(id);if(!c)return null;
 return h("div",{class:"paper clueCard",style:"display:flex;gap:11px;background:linear-gradient(158deg,#e8eef4,#c9d5e2);color:#12222f"},
@@ -3030,11 +3302,16 @@ scanAch();ov.close();if(opts.onDone)opts.onDone();return;}
 if(!noRew&&piece){RUN.pieces[piece.id]={done:true,q:f};
 piece.unlocks.forEach(function(id){if(RUN.found.indexOf(id)<0&&CL(id))RUN.found.push(id);});
 META.games[gameId]=true;saveMeta();saveRun();addScore(pts,"lab");
+bump("labs",1);if(f>=1)bump("f100",1);if(f>=.85)bump("f85",1);
+var dur=(Date.now()-pf.t0)/1000;bump("hoursPlayed",Math.round(dur/60));
 logLine("preuve",piece.name+" — finesse "+Math.round(f*100)+" % (+"+pts+" pts).");
 toast("Indice épinglé : "+piece.unlocks.map(function(id){var c=CL(id);return c?c.code:"?";}).join(" + "),"ok","pin");
 unlock("lab1");if(f>=.95)unlock("f95");
 if(gameId==="crypto"&&!(game&&game.calls&&game.calls()>0))unlock("cryptoSolo");
 if(gameId==="rings"&&game&&game.rolls&&game.rolls()===0)unlock("safecrack");
+if(gameId==="lights"&&game&&game.clicks&&game.clicks()<=20)bump("fastLights",1);
+if(gameId==="empreinte"&&dur<=20)bump("fastEmpreinte",1);
+if(dur<=10)bump("twoFast",1);
 if(CASE.pieces.every(function(q){return RUN.pieces[q.id]&&RUN.pieces[q.id].done&&RUN.pieces[q.id].q>=.85;}))unlock("labPerfect");
 scanAch();}
 ov.close();if(!practice)renderAll();if(opts.onDone)opts.onDone();}},ic("folder",14),practice?"Retour à la salle":(noRew?"Fermer":"Verser au dossier")));
@@ -3044,9 +3321,9 @@ hb.style.display="none";pb.style.display="none";
 SND.fx("unlock");setTimeout(function(){SND.fx(f>=.9&&!assisted?"perfect":"win");},200);bAt(sht,f>=.9?48:32);}
 var api={r:rng(opts.seed!=null?opts.seed:hash((RUN?RUN.seed:7)+":"+gameId+":"+Date.now())),piece:piece||{params:{}},rev:null,
 say:function(t){stat.textContent=t;},
-click:function(){if(!solved){pf.c++;upd();}},att:function(){if(!solved){pf.t++;upd();}},fault:function(){if(!solved){pf.f++;upd();}},
+click:function(){if(!solved){pf.c++;upd();bump("clicks",1);if(!practice&&RUN&&!RUN.closed)RUN.clicks=(RUN.clicks||0)+1;}},att:function(){if(!solved){pf.t++;upd();}},fault:function(){if(!solved){pf.f++;upd();}},
 charge:function(n,reason){if(solved)return;if(practice){pf.a++;upd();toast(reason+" (entraînement : sans pénalité)","info","phone");return;}
-var q=Math.round(n*D().pen);addScore(-q,"pen");pf.a++;RUN.stats.calls++;saveRun();logLine("faute",reason+" (−"+q+" pts).");upd();},
+var q=Math.round(n*D().pen);addScore(-q,"pen");pf.a++;RUN.stats.calls++;saveRun();bump("calls",1);logLine("faute",reason+" (−"+q+" pts).");upd();},
 iv:function(f,m){var id=setInterval(f,m);cln.push(function(){clearInterval(id);});return id;},
 to:function(f,m){var id=setTimeout(f,m);cln.push(function(){clearTimeout(id);});return id;},
 listen:function(t,e,f,o){t.addEventListener(e,f,o);cln.push(function(){t.removeEventListener(e,f,o);});},
@@ -3085,13 +3362,14 @@ if(gameId==="grille"){var gs=pick(r,GSETS);return{people:gs.p,places:gs.l,times:
 if(gameId==="chrono")return chronoP(r,{key:D0.key,obj:pick(r,UNI[D0.uni].objects)});
 if(gameId==="mordoku")return{gv:D().gv};
 return{};}
-function openPractice(gameId){unlock("trainer");launch(gameId,null,{practice:true,params:practiceParams(gameId),onDone:function(){vPractice();}});}
+function openPractice(gameId){unlock("trainer");var hr=new Date().getHours();if(hr>=5&&hr<7)bump("morningTrain",1);saveMeta();
+launch(gameId,null,{practice:true,params:practiceParams(gameId),onDone:function(){vPractice();}});}
 function vPractice(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"});
 var body=h("div",{class:"dwb"}),ids=Object.keys(GAMES);
 var trained=ids.filter(function(k){return META.trained[k];}).length;
 var stats=h("div",{class:"dstats"},h("div",{class:"dst"},h("b",{},String(ids.length)),h("span",{},"épreuves")),
 h("div",{class:"dst gold"},h("b",{},trained+"/"+ids.length),h("span",{},"réussies")),
-h("div",{class:"dst"},h("b",{},D().name),h("span",{},"difficulté")));
+h("div",{class:"dst"},h("b",{},String(META.plays)),h("span",{},"nuits")));
 body.append(h("div",{class:"hint",style:"margin-bottom:4px"},ic("info",13),
 h("span",{},"Chaque épreuve se lance hors enquête : aucune pénalité, aucun indice versé au dossier. Idéal pour s'exercer et vérifier chaque mini-jeu. Le Matoku final est aussi disponible.")));
 var grid=h("div",{class:"prGrid"});
@@ -3121,7 +3399,7 @@ var st=h("div",{class:"mStat"});
 foot.append(st,h("span",{class:"grow"}),
 h("button",{class:"btn bh sm",onclick:function(){SND.fx("paper");phaseA();}},ic("refresh",12),"Nouvelle grille"),
 h("button",{class:"btn bh",onclick:ov.close},"Se retirer"));
-var fails=0;
+var fails=0,mT0=Date.now();
 var api={r:rng((Date.now()^Math.floor(Math.random()*4294967295))>>>0),piece:{params:{gv:D().gv}},rev:null,
 say:function(t){st.textContent=t;},click:function(){},att:function(){},fault:function(){},
 charge:function(n,reason){fails++;RUN.stats.mFails++;var q=Math.round(n*D().pen);addScore(-q,"pen");saveRun();
@@ -3133,6 +3411,8 @@ raf:function(loop){var alive=true,id;function step(t){if(!alive)return;loop(t);i
 id=requestAnimationFrame(step);cln.push(function(){alive=false;cancelAnimationFrame(id);});},
 solve:function(){RUN.mDone=true;saveRun();addScore(180,"ded");logLine("fil","Matoku scellé par le greffier (+180 pts).");
 unlock("mordoku");if(fails===0)unlock("mordokuClean");
+bump("mordokus",1);
+if(fails===0&&(Date.now()-mT0)/1000<=240)bump("fastMordoku",1);
 SND.fx("stamp");bAt(sht,32);toast("Matoku scellé. Le procureur passe aux questions.","ok","gavel");
 setTimeout(phaseB,420);}};
 try{GAMES.mordoku.mount(host,api);}catch(e){host.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Le Matoku n'a pas pu être dressé. Utilise « Nouvelle grille »."));}}
@@ -3157,7 +3437,15 @@ pbs.push(b);pw.append(b);});
 var stat=h("div",{class:"accStat"});
 var go=h("button",{class:"btn bR",disabled:true,onclick:function(){var s=CASE.solution;
 var wrong=(sel.s!==s.suspect?1:0)+(sel.m!==s.motive?1:0)+(sel.p!==s.piece?1:0);
-if(wrong===0){ov.close();finalize(true);return;}
+if(wrong===0){bump("accuses",1);
+if(RUN.att===0)bump("reqFirsts",1);
+META.reqStreak=(META.reqStreak||0)+1;
+if(RUN.att>0)bump("comeback",RUN.att>=2?1:0);
+bump("blindAccuse",(RUN.found.length===0&&RUN.ded.length===0)?1:0);
+saveMeta();scanAch();
+ov.close();finalize(true);return;}
+bump("wrongs",1);META.reqStreak=0;saveMeta();
+RUN.wrongsThisRun=(RUN.wrongsThisRun||0)+1;saveRun();
 RUN.att++;saveRun();addScore(-375,"acc");logLine("faute","Réquisition rejetée ("+RUN.att+") : "+wrong+" élément(s) faux. (−375)");
 stat.textContent="Le procureur refuse : "+wrong+" élément(s) sur trois ne tient pas. (−75 pts)";
 sht.classList.remove("shake");void sht.offsetWidth;sht.classList.add("shake");SND.fx("err");
@@ -3176,16 +3464,51 @@ foot.append(stat,h("button",{class:"btn bh",onclick:ov.close},"Se retirer"),go);
 if(RUN.mDone)phaseB();else phaseA();}
 function finalize(ok){var c=CASE;if(RUN.closed)return;
 if(ok)addScore(300,"acc");
-var bonus=RUN.tokens.intu*25+RUN.tokens.pre*50;if(ok&&bonus>0)addScore(bonus,"bonus");
+var bonus=RUN.tokens.intu*25+RUN.tokens.pre*50;if(ok&&bonus>0){addScore(bonus,"bonus");bump("bonuses",1);}
 var th=D().stars,st=ok?(RUN.score>=th[0]?3:(RUN.score>=th[1]?2:1)):0;
 RUN.closed=true;RUN.verdict={ok:ok,stars:st,score:RUN.score,pts:Object.assign({},RUN.pts),att:RUN.att,date:Date.now()};
 ARCH.unshift({title:c.title,decor:c.decor,score:RUN.score,stars:st,ok:ok,daily:RUN.daily,diff:RUN.diff,date:Date.now()});
 save("arch",ARCH);saveRun();played(c.decor);
+/* — stats cumulées pour succès — */
+bump("totalScore",Math.max(0,RUN.score));
+bump("stars",st);
+if(ok){bump("closedn",1);
+if(RUN.score>META.bestScore)META.bestScore=RUN.score;
+var dur=(Date.now()-(RUN.t0||Date.now()))/1000;
+if(ok&&dur<=360)bump("fastClose",1);
+if(st===3)META.st3Streak=(META.st3Streak||0)+1;else META.st3Streak=0;
+if(META.st3Streak>=5)META.st3Streak5=1;if(META.st3Streak>=10)META.st3Streak10=1;
+if(RUN.daily){var tk=todayKey();if(META.dailyLast!==tk){
+var yd=new Date(Date.now()-864e5),yTK=yd.getFullYear()+"-"+(yd.getMonth()+1)+"-"+yd.getDate();
+META.dailyStreak=(META.dailyLast===yTK)?(META.dailyStreak||0)+1:1;META.dailyLast=tk;saveMeta();}
+var now=new Date(),mo=now.getMonth(),da=now.getDate(),dw=now.getDay();
+if(dw===5&&da===13)bump("fri13",1);
+if(mo===0&&da===1)bump("jan1",1);
+if(mo===9&&da===31)bump("oct31",1);
+if(mo===1&&da===14)bump("feb14",1);
+if(mo===6&&da===14)bump("jul14",1);
+if(mo===11&&da===25)bump("dec25",1);}
+var nr=(RUN.newAch||[]).length;if(nr>=15)bump("ach15run",1);
+if(ok&&st===3&&(RUN.stats.mFails||0)>=6)bump("lucky3",1);
+if(ok&&st===3&&!(RUN.pts.pen||0)&&!(RUN.att||0)&&!(RUN.stats.hints||0)&&!(RUN.stats.precise||0)&&!(RUN.dead||0)&&!(RUN.stats.creux||0)){
+bump("grandSlam",1);bump("perfectCases",1);}
+if(ok&&st===3&&!(RUN.att||0)&&!(RUN.stats.hints||0)&&!(RUN.stats.precise||0)&&!(RUN.dead||0)&&!(RUN.stats.creux||0)&&!((RUN.pts.pen||0)<0))bump("perfectCases",1);
+if(RUN.score===0)bump("zeroScore",1);
+if(RUN.score<0)bump("negScore",1);
+if(ok&&RUN.hadIdle)bump("ghost10",1);
+var dk=todayKey();META.dayClose=META.dayClose||{};META.dayClose[dk]=(META.dayClose[dk]||0)+1;
+if(META.dayClose[dk]>=10)bump("tenInDay",1);}
+if(ok&&(RUN.wrongsThisRun||0)>=2)bump("comeback",1);
+saveMeta();
 logLine("sys",ok?"Affaire classée : "+c.title+".":"Affaire close sans résolution.");
 if(ok){unlock("first");if(RUN.dead===0)unlock("clean");if(st===3)unlock("three");
-if(RUN.diff==="commissaire")unlock("comm");if(RUN.daily)unlock("daily");
+if(RUN.daily)unlock("daily");
 if(RUN.stats.creux===0)unlock("noCreux");if(RUN.stats.hints===0&&RUN.stats.precise===0)unlock("noHelp");
-if(RUN.att===0)unlock("reqFirst");META.closed[c.decor]=true;saveMeta();}
+if(RUN.att===0)unlock("reqFirst");META.closed[c.decor]=true;
+if(RUN.ded.length===CASE.deductions.length)bump("fullDeds",1);
+if(RUN.dead===0)bump("blinds",1);
+if(RUN.stats.creux===0&&(RUN.stats.hints||0)===0&&(RUN.stats.precise||0)===0&&(RUN.att||0)===0&&st===3)bump("grandSlam",1);
+saveMeta();}
 else unlock("open");
 scanAch();saveRun();renderAll();vVerdict();SND.fx("stamp");setTimeout(function(){SND.fx(ok?"win":"err");},250);}
 function vVerdict(){var c=CASE,v=RUN.verdict;if(!v)return;
@@ -3211,34 +3534,45 @@ h("span",{class:"grow"}),h("button",{class:"btn bA",onclick:function(){ov.close(
 var cancel=tw(epi,(v.ok?"":"La vérité, plus tard : ")+c.epilogue,50);
 var g=setInterval(function(){if(!ov.el.isConnected){cancel();clearInterval(g);}},500);
 if(v.ok)setTimeout(function(){bAt(sht,44);},280);}
-var achFilter="all";
+var achFilter="all",achRarFilter="";
 function vAch(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer",onClose:function(){achRef=null;}});
 var body=h("div",{class:"dwb"}),stats=h("div",{class:"dstats"}),seg=h("div",{class:"seg",style:"margin-top:10px"});
 [["all","Tous"],["got","Débloqués"],["lock","Verrouillés"]].forEach(function(p){
 seg.append(h("button",{class:achFilter===p[0]?"on":"",onclick:function(){achFilter=p[0];
 var bs=seg.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",["all","got","lock"][i]===achFilter);
 fill();SND.fx("click");}},p[1]));});
+var rarSeg=h("div",{class:"seg",style:"margin-top:6px"});
+rarSeg.append(h("button",{class:!achRarFilter?"on":"",onclick:function(){achRarFilter="";
+var bs=rarSeg.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",i===0);
+fill();SND.fx("click");}},"Toutes raretés"));
+RORDER.forEach(function(rk,i){var rr=achRar(rk);
+rarSeg.append(h("button",{class:achRarFilter===rk?"on":"",style:achRarFilter===rk?"border-color:"+rr.col+";color:"+rr.col:"",
+onclick:function(){achRarFilter=achRarFilter===rk?"":rk;
+var bs=rarSeg.querySelectorAll("button");for(var j=0;j<bs.length;j++)bs[j].classList.toggle("on",(j===0&&!achRarFilter)||(achRarFilter===rk&&j===i+1));
+fill();SND.fx("click");}},rr.name));});
 function fill(){stats.innerHTML="";
 stats.append(h("div",{class:"dst gold"},h("b",{},achN()+"/"+ACH.length),h("span",{},"succès")));
 stats.append(h("div",{class:"dst gold"},h("b",{},fN(ACHS.merit)),h("span",{},"mérite")));
 stats.append(h("div",{class:"dst"},h("b",{},String(META.plays)),h("span",{},"nuits")));
-body.innerHTML="";var shown=0,cats=[];
-ACH.forEach(function(a){if(cats.indexOf(a.cat)<0)cats.push(a.cat);});
-cats.forEach(function(cat){var list=ACH.filter(function(a){return a.cat===cat;}).filter(function(a){
-return achFilter==="all"||(achFilter==="got"?!!ACHS.got[a.id]:!ACHS.got[a.id]);});
-if(!list.length)return;shown+=list.length;body.append(h("div",{class:"achCat"},cat));
+body.innerHTML="";var shown=0;
+RORDER.forEach(function(rk){
+var rr=achRar(rk),gotN=achNByRar(rk),totN=achTByRar(rk);
+var list=ACH.filter(function(a){return a.rar===rk&&(!achRarFilter||achRarFilter===rk);}).filter(function(a){
+return (achFilter==="all"||(achFilter==="got"?!!ACHS.got[a.id]:!ACHS.got[a.id]));});
+if(!list.length)return;shown+=list.length;
+body.append(h("div",{class:"achCat",style:"color:"+rr.col},h("b",{style:"font-family:var(--mo);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:"+rr.col},rr.name+" · "+gotN+"/"+totN)));
 list.forEach(function(a){var got=!!ACHS.got[a.id];
-body.append(h("div",{class:"achCard"+(got?" got":"")},h("span",{class:"achIco"},ic(got?a.icon:"lock",18)),
+body.append(h("div",{class:"achCard"+(got?" got":"")},h("span",{class:"achIco"+(got?"":" rk-"+rk)},ic(got?a.icon:"lock",18)),
 h("div",{class:"achTxt"},h("b",{},a.name),h("small",{},a.desc),
-h("div",{class:"achMeta"},h("span",{},got?"Débloqué le "+fD(ACHS.got[a.id]):"Verrouillé"),h("span",{class:"achPts"},"+"+a.pts)))));});});
-if(!shown)body.append(h("p",{class:"empty"},achFilter==="got"?"Aucun succès pour l'instant.":"Tout est débloqué."));}
+h("div",{class:"achMeta"},h("span",{style:"color:"+achRar(a.rar).col},achRar(a.rar).name),(got?" · débloqué le "+fD(ACHS.got[a.id]):" · verrouillé"),h("span",{class:"achPts"},"+"+a.pts)))));});});
+if(!shown)body.append(h("p",{class:"empty"},achFilter==="got"?"Aucun succès pour l'instant.":"Rien dans ce filtre."));}
 achRef=fill;fill();
-dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick",style:"color:var(--go)"},ic("trophy",12),"Palmarès"),h("h2",{class:"disp"},"Succès du bureau"),stats,seg),
+dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick",style:"color:var(--go)"},ic("trophy",12),"Palmarès"),h("h2",{class:"disp"},"Succès du bureau"),stats,seg,rarSeg),
 h("button",{class:"sx","aria-label":"Fermer",onclick:ov.close,html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.x+"</svg>"})));
 dw.append(body);
 dw.append(h("div",{class:"dwf"},h("button",{class:"btn bh sm",onclick:function(){ov.close();vPractice();}},ic("flask",12),"Entraînement"),
 h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:function(){ov.close();newCase();}},ic("shuffle",12),"Nouvelle enquête")));}
-function vArch(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"});
+function vArch(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"});bump("archOpens",1);saveMeta();scanAch();
 var total=ARCH.reduce(function(s,a){return s+a.score;},0),body=h("div",{class:"dwb"});
 function fill(){body.innerHTML="";
 body.append(h("button",{class:"mrow gold",onclick:function(){ov.close();vPractice();}},ic("flask",17),
@@ -3246,7 +3580,7 @@ h("span",{class:"grow"},h("b",{},"Salle d'entraînement"),h("small",{},"Les 12 m
 if(!ARCH.length)body.append(h("p",{class:"empty"},"Le bureau n'a encore rien classé."));
 ARCH.forEach(function(a){body.append(h("div",{class:"card arch"},
 h("div",{class:"archTop"},h("h4",{},a.title),h("span",{class:"tag "+(a.ok?"tD":"tS")},a.ok?"Classée":"Non résolue")),
-h("div",{class:"archMeta"},h("span",{},fD(a.date)+" · "+(DIFFS[a.diff]||DIFFS.inspecteur).name),stars(a.stars,11),h("span",{class:"archScore"},fN(a.score)+" pts")),
+h("div",{class:"archMeta"},h("span",{},fD(a.date)),stars(a.stars,11),h("span",{class:"archScore"},fN(a.score)+" pts")),
 h("div",{},h("button",{class:"btn bh sm",onclick:function(){ov.close();replay(a.decor);}},ic("refresh",12),"Rouvrir ce décor"))));});}
 fill();
 dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("archive",12),"Mémoire"),h("h2",{class:"disp"},"Archives"),
@@ -3255,7 +3589,7 @@ h("button",{class:"sx","aria-label":"Fermer",onclick:ov.close,html:'<svg viewBox
 dw.append(body);
 dw.append(h("div",{class:"dwf"},h("button",{class:"btn bA sm",onclick:function(){ov.close();newCase();}},ic("shuffle",12),"Nouvelle enquête"),
 h("span",{class:"grow"}),ARCH.length?h("button",{class:"btn bD sm",onclick:function(){confirmBox({title:"Effacer les archives ?",text:"Les dossiers classés seront perdus. Les succès sont conservés.",ok:"Effacer",danger:true,onOk:function(){ARCH=[];save("arch",ARCH);renderTop();fill();}});}},"Effacer"):null));}
-function vHelp(){var s=h("div",{class:"sheet"}),ov=sheet(s),body=h("div",{class:"sbody"});
+function vHelp(){var s=h("div",{class:"sheet"}),ov=sheet(s),body=h("div",{class:"sbody"});bump("helpOpens",1);saveMeta();scanAch();
 body.append(h("div",{class:"helpSec"},h("h3",{},"Une affaire tirée, pas écrite"),
 h("p",{},"Chaque nuit, le bureau tire un mobile, une méthode, trois alibis, un objet, un poste et un coupable dans des réserves indépendantes, puis assemble ",h("b",{},"quatre familles de déduction")," parmi neuf. Les quatre associations logiques du fil ne sont donc jamais les mêmes d'une affaire à l'autre : tantôt le vêtement et la frappe, tantôt la clé et la serrure, tantôt l'heure et le lieu, tantôt l'objet et son usure."),
 h("p",{style:"margin-top:7px"},"Les signes distinctifs et les références sont aussi rebattus entre les trois personnages : le châle gris n'appartient pas toujours à la même personne.")));
@@ -3283,10 +3617,6 @@ h("span",{class:"grow"}),h("button",{class:"btn bA",onclick:ov.close},ic("check"
 function vMenu(){var s=h("div",{class:"sheet sSm"}),ov=sheet(s);
 function row(i,t,x,fn,badge,gold){return h("button",{class:"mrow"+(gold?" gold":""),onclick:function(){ov.close();fn();}},
 ic(i,17),h("span",{class:"grow"},h("b",{},t),h("small",{},x)),badge?h("span",{class:"badge"+(gold?" gold":"")},String(badge)):null);}
-var dr=h("div",{class:"diffRow"}),keys=Object.keys(DIFFS);
-keys.forEach(function(k){dr.append(h("button",{class:SET.diff===k?"on":"",onclick:function(){SET.diff=k;save("set",SET);
-var bs=dr.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",keys[i]===k);
-renderTop();toast("Difficulté « "+DIFFS[k].name+" » à la prochaine enquête.","info","gauge");}},DIFFS[k].name));});
 s.append(sHead("Bureau · menu","MINUIT",ov.close));
 s.append(h("div",{class:"sbody"},
 row("shuffle","Nouvelle enquête","Tout est retiré : mobile, méthode, alibis, logique.",newCase),
@@ -3294,8 +3624,7 @@ row("moon","Dossier du jour",new Intl.DateTimeFormat("fr-FR",{weekday:"long",day
 row("flask","Salle d'entraînement","Les 12 mini-jeux + le Matoku, hors enquête.",vPractice),
 row("trophy","Succès",achN()+"/"+ACH.length+" · "+fN(ACHS.merit)+" mérite",vAch,achN(),true),
 row("archive","Archives","Dossiers classés, points, nuits.",vArch,ARCH.length),
-row("help","Aide","La boucle, les liens, le Matoku.",vHelp),
-h("div",{class:"kick",style:"margin:13px 0 5px"},ic("gauge",12),"Difficulté"),dr));
+row("help","Aide","La boucle, les liens, le Matoku.",vHelp)));
 s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn bh",onclick:ov.close},"Fermer")));}
 function onboarding(){var steps=[
 {i:"shuffle",t:"L'affaire est tirée, pas écrite.",x:"Mobile, méthode, alibis, objet, poste et coupable sortent de réserves indépendantes. Surtout, les quatre associations logiques du fil sont tirées parmi neuf familles : la structure de l'enquête change vraiment d'une nuit à l'autre."},
@@ -3320,7 +3649,7 @@ function newCase(){busyThen(function(){newRun(nextDecor());toast("Nouvelle enqu�
 function dailyCase(){var id=DECORS[hash("minuit"+todayKey())%DECORS.length].id;
 if(RUN.daily&&RUN.decor===id&&!RUN.closed){toast("Le dossier du jour est déjà sur ton bureau.","info","moon");setTab("dossier");return;}
 busyThen(function(){played(id);newRun(id,{daily:true,seed:hash("minuit"+todayKey())});setTab("dossier");});}
-function replay(id){busyThen(function(){played(id);newRun(id);toast("Décor rouvert — tout est rebattu.","ok","refresh");setTab("dossier");});}
+function replay(id){busyThen(function(){played(id);bump("replays",1);saveMeta();newRun(id);toast("Décor rouvert — tout est rebattu.","ok","refresh");setTab("dossier");});}
 $("#brandBtn").addEventListener("click",function(){setTab("dossier");});
 $("#caseChip").addEventListener("click",function(){setTab("dossier");});
 $("#achBtn").addEventListener("click",vAch);
