@@ -506,28 +506,34 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .stp{width:25px;height:25px;flex:none;border-radius:6px;border:1px solid var(--ln);background:var(--i3);color:var(--am2);font-family:var(--mo);font-weight:700;display:flex;align-items:center;justify-content:center}
 .stp:hover{border-color:var(--am)}
 .mdWrap{display:flex;flex-direction:column;align-items:center;gap:11px;width:100%}
-.mdPal{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:min(408px,96vw)}
-.mdPalBtn{flex:1 1 52px;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 5px;border-radius:9px;border:1.5px solid var(--ln);background:linear-gradient(180deg,var(--i2),var(--i1));position:relative}
-.mdPalBtn b{font-family:var(--dp);font-size:18px;line-height:1}
+.mdPal{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:min(408px,96vw)}
+.mdPalBtn{flex:1 1 52px;min-width:52px;max-width:64px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border-radius:12px;border:2px solid var(--pc,#2a3f68);background:linear-gradient(160deg,var(--i3),var(--i2));position:relative;transition:.09s}
+.mdPalBtn b{font-family:var(--dp);font-size:27px;line-height:1;color:var(--pc,#a9b4ca)}
 .mdPalBtn small{font-family:var(--mo);font-size:6.5px;text-transform:uppercase;color:var(--ft);text-align:center;line-height:1.1}
-.mdPalBtn i{position:absolute;top:-6px;right:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:linear-gradient(180deg,#ffcb63,#ff9c07);color:#241503;font-family:var(--mo);font-size:10px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #0a1020;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.mdPalBtn.on{border-color:var(--am);background:rgba(255,176,32,.15)}
-.mdPalBtn.on small{color:var(--am2)}
-.mdPalBtn.er b{color:#ff8d99}.mdPalBtn.er.on{border-color:var(--rd);background:rgba(255,77,95,.13)}
+.mdPalBtn.on{background:var(--pc);border-color:#fff;box-shadow:0 0 20px var(--pc)}
+.mdPalBtn.on b{color:#0a1020}
+.mdPalBtn.er{border-color:#5f2a36}
+.mdPalBtn.er b{color:#ff8d99;font-size:22px}
+.mdPalBtn.er.on{background:rgba(255,77,95,.25);border-color:var(--rd);box-shadow:none}
+.mdPalBtn.er.on b{color:#ffb3bb}
 .mdBoard{position:relative;width:min(408px,96vw)}
 .mdGrid{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid #5878b4;border-radius:8px;overflow:hidden;background:#0a1120}
-.mdCell{position:relative;aspect-ratio:1;min-height:48px;border-right:1px solid #223354;border-bottom:1px solid #223354;background:var(--i3);display:flex;align-items:center;justify-content:center;font-family:var(--dp);font-size:20px}
+.mdCell{position:relative;aspect-ratio:1;min-height:48px;border-right:1px solid #223354;border-bottom:1px solid #223354;background:var(--i3);display:flex;align-items:center;justify-content:center;font-family:var(--dp);font-size:20px;overflow:hidden}
 .mdCell.br{border-right:2px solid #5878b4}.mdCell.bb{border-bottom:2px solid #5878b4}
 .mdCell:nth-child(6n){border-right:none}.mdCell:nth-child(n+31){border-bottom:none}
-.mdCell.given{background:linear-gradient(160deg,#2b4478,#1a2f52)}
+.mdCell.given{background:linear-gradient(160deg,rgba(255,176,32,.20),rgba(190,120,20,.14))}
 .mdCell.blank{background:rgba(21,36,66,.5)}
 .mdCell.blank:hover{background:rgba(255,176,32,.14)}
-.mdCell.conf{background:rgba(255,77,95,.2);box-shadow:inset 0 0 0 2px rgba(255,77,95,.6)}
+.mdCell.set .mdVal{color:#0a1020;text-shadow:none}
+.mdCell.conf .mdFill{opacity:.5;filter:hue-rotate(-45deg)}
 .mdCell.pop{animation:mdp .24s}
 @keyframes mdp{0%{transform:scale(.85)}}
+.mdFill{position:absolute;inset:9%;border-radius:9px;pointer-events:none;z-index:0;opacity:0;transition:opacity .12s;background:var(--mc)}
+.mdCell.set .mdFill{opacity:.85}
 .mdVal{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.85)}
-.mdNum{position:absolute;bottom:1px;right:3px;font-family:var(--mo);font-size:9px;font-weight:700;color:rgba(255,255,255,.62);pointer-events:none;z-index:2;text-shadow:0 1px 3px #000}
-.mdEdge{position:absolute;inset:3px;pointer-events:none;border-style:dashed;border-width:0;z-index:1;opacity:.95}
+.mdCell.set .mdVal{font-size:30px;font-weight:700;line-height:1}
+.mdCell.given .mdVal{font-size:26px;font-weight:700;line-height:1;color:var(--mc)}
+.mdEdge{position:absolute;inset:3px;pointer-events:none;border-style:dashed;border-width:0;z-index:2;opacity:.95}
 .mdSum{position:absolute;top:-1px;left:-1px;font-family:var(--mo);font-size:10.5px;font-weight:700;pointer-events:none;z-index:4;line-height:1;padding:2.5px 4px;border-radius:5px 0 6px 0;background:#050a14;border:1.5px solid currentColor;box-shadow:0 2px 6px rgba(0,0,0,.75)}
 .mdSum.ok{background:#0b2e20;color:#7df0b6!important;border-color:#3ee08f!important}
 .mdSum.over{background:#33101a;color:#ffb0b8!important;border-color:#ff4d5f!important}
@@ -857,8 +863,8 @@ var ACH=[
 {id:"fourTypes",cat:"Le fil",icon:"thread",pts:100,name:"Les quatre natures",desc:"Employer avec justesse les quatre natures de lien."},
 {id:"filFull",cat:"Le fil",icon:"check",pts:70,name:"Le fil se resserre",desc:"Établir toutes les déductions d'une affaire."},
 {id:"blind",cat:"Le fil",icon:"eye",pts:130,name:"Sans une erreur de fil",desc:"Quatre déductions sans aucun fil mort."},
-{id:"mordoku",cat:"Procureur",icon:"grid",pts:80,name:"Mordoku scellé",desc:"Sceller le Mordoku du procureur."},
-{id:"mordokuClean",cat:"Procureur",icon:"medal",pts:110,name:"Greffier satisfait",desc:"Sceller le Mordoku sans tentative refusée."},
+{id:"mordoku",cat:"Procureur",icon:"grid",pts:80,name:"Matoku scellé",desc:"Sceller le Matoku du procureur."},
+{id:"mordokuClean",cat:"Procureur",icon:"medal",pts:110,name:"Greffier satisfait",desc:"Sceller le Matoku sans tentative refusée."},
 {id:"reqFirst",cat:"Procureur",icon:"gavel",pts:100,name:"Réquisition acceptée",desc:"Faire accepter la réquisition du premier coup."},
 {id:"m500",cat:"Mérite",icon:"trophy",pts:60,name:"Mérite 500",desc:"Cumuler cinq cents points de mérite."},
 {id:"m1500",cat:"Mérite",icon:"trophy",pts:120,name:"Mérite 1500",desc:"Cumuler mille cinq cents points de mérite."}];
@@ -1648,7 +1654,7 @@ var obj=h("div",{class:"card"},h("div",{class:"kick"},ic("target",12),"Objectifs
 orow("doc","Lire et relever","Aucun passage n'est étiqueté preuve.",tg+"/"+tt,tg===tt),
 orow("flask","Analyser au laboratoire","Chaque épreuve crée un indice matériel.",dp+"/4",dp===4),
 orow("thread","Croiser texte et labo","Les titres sont neutres : relis les textes.",RUN.ded.length+"/"+c.deductions.length,RUN.ded.length===c.deductions.length),
-orow("gavel","Le réquisitoire","Coffre scellé, Mordoku du procureur, puis trois questions.",RUN.closed&&RUN.verdict&&RUN.verdict.ok?"✓":(RUN.mDone?"mordoku ✓":(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"coffre ✓":"—")),!!(RUN.closed&&RUN.verdict&&RUN.verdict.ok)),
+orow("gavel","Le réquisitoire","Coffre scellé, Matoku du procureur, puis trois questions.",RUN.closed&&RUN.verdict&&RUN.verdict.ok?"✓":(RUN.mDone?"matoku ✓":(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"coffre ✓":"—")),!!(RUN.closed&&RUN.verdict&&RUN.verdict.ok)),
 h("div",{class:"bar"},h("i",{style:"width:"+prog+"%"})));
 var tok=h("div",{class:"card"},h("div",{class:"kick"},ic("spark",12),"Jetons du bureau"),
 h("div",{class:"obj"},h("span",{class:"objI",style:"color:var(--mg);border-color:rgba(242,107,245,.45)"},ic("spark",15)),h("div",{class:"objT"},"Intuition",h("small",{},"Un indice décisif, en épreuve ou au fil.")),h("span",{class:"objV","data-tok":"intu"},"×"+RUN.tokens.intu)),
@@ -1656,7 +1662,7 @@ h("div",{class:"obj"},h("span",{class:"objI",style:"color:var(--bl);border-color
 var acc;
 if(RUN.closed)acc=h("div",{class:"card note"},h("div",{class:"kick"},ic("gavel",12),"Réquisition"),h("p",{},"L'affaire est close. Le fil reste consultable."),h("button",{class:"btn bh",onclick:vVerdict},ic("journal",14),"Voir le rapport"));
 else acc=h("div",{class:"card note"},h("div",{class:"kick"},ic("gavel",12),"Réquisitoire"),
-ar?h("p",{},"Le fil est complet et le coffre a cédé. Le procureur vous reçoit : un Mordoku à sceller, puis trois questions."):h("p",{},"Établis les "+c.deductions.length+" déductions et fais céder le coffre scellé pour ouvrir le réquisitoire. ("+RUN.ded.length+"/"+c.deductions.length+" · coffre "+(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"ouvert":"scellé")+")"),
+ar?h("p",{},"Le fil est complet et le coffre a cédé. Le procureur vous reçoit : un Matoku à sceller, puis trois questions."):h("p",{},"Établis les "+c.deductions.length+" déductions et fais céder le coffre scellé pour ouvrir le réquisitoire. ("+RUN.ded.length+"/"+c.deductions.length+" · coffre "+(RUN.pieces[c.pieces[3].id]&&RUN.pieces[c.pieces[3].id].done?"ouvert":"scellé")+")"),
 h("button",{class:"btn bR"+(ar?" pulse":""),disabled:!ar,onclick:vReq},ic("gavel",14),RUN.mDone?"Reprendre":"Entrer chez le procureur"),
 h("div",{style:"margin-top:10px"},h("button",{class:"btn bD sm",onclick:function(){confirmBox({title:"Clore sans résoudre ?",text:"La vérité sera versée aux archives, sans gloire ni points de réquisition.",ok:"Clore",onOk:function(){finalize(false);}});}},"Clore sans résoudre")));
 var ac=h("div",{class:"card"},h("div",{class:"kick",style:"color:var(--go)"},ic("trophy",12),"Succès du bureau"),
@@ -1665,11 +1671,11 @@ h("span",{style:"font-family:var(--mo);font-size:9.5px;color:var(--ft);line-heig
 h("div",{class:"bar gold"},h("i",{style:"width:"+Math.round(achN()/ACH.length*100)+"%"})),
 h("div",{style:"margin-top:11px"},h("button",{class:"btn bG sm",onclick:vAch},ic("trophy",13),"Voir les succès")));
 var tr=h("div",{class:"card note"},h("div",{class:"kick"},ic("flask",12),"Salle d'entraînement"),
-h("p",{},"Les douze épreuves du laboratoire et le Mordoku, jouables hors enquête pour s'exercer et les tester une par une."),
+h("p",{},"Les douze épreuves du laboratoire et le Matoku, jouables hors enquête pour s'exercer et les tester une par une."),
 h("button",{class:"btn bh",onclick:vPractice},ic("grid",14),"Ouvrir les mini-jeux"));
 var rl=h("div",{class:"card note"},h("div",{class:"kick"},ic("gauge",12),"Ce qui coûte des points"),
 h("p",{},"Extrait creux −"+Math.round(d.ext*d.pen)+" · fil infondé −"+Math.round(PEN_NONE*d.pen)+" · bonne paire mal qualifiée −"+Math.round(PEN_TYPE*d.pen)+" pts."),
-h("p",{},"Cryptographe −"+Math.round(CRY_COST*d.pen)+" · Mordoku refusé −60 · réquisition rejetée −375 pts."),
+h("p",{},"Cryptographe −"+Math.round(CRY_COST*d.pen)+" · Matoku refusé −60 · réquisition rejetée −375 pts."),
 h("p",{style:"font-family:var(--mo);font-size:9.5px;color:#ff8d99;margin-top:6px;line-height:1.5"},"Le bureau ne pardonne plus le tâtonnement : chaque erreur coûte cinq fois plus cher qu'avant. Lis, croise, vérifie — puis clique. Une enquête réfléchie s'écrit avant de se jouer."),
 h("span",{style:"font-family:var(--mo);font-size:10px;color:#ff8d99;display:block;margin-top:8px"},RUN.dead+" fil(s) mort(s) · "+fN(RUN.pts.pen||0)+" pts de pénalité"));
 var bn=null;
@@ -2812,8 +2818,8 @@ for(var oi=0;oi<order.length;oi++){var count=0;for(var g=0;g<36;g++)if(givens[g]
 if(count<=target)break;var cell=order[oi],keep=givens[cell];givens[cell]=0;
 if(mdCount(givens.slice(),cages,marks,2,5500)!==1)givens[cell]=keep;}
 return{sol:sol,cages:cages,marks:marks,givens:givens};}
-GAMES.mordoku={title:"Le Mordoku du procureur",icon:"grid",finale:true,par:{c:40,t:3,s:300},
-ob:"Chaque chef porte une valeur de 1 à 6, rappelée sur la palette et dans chaque case. Six chefs par ligne, colonne et bloc de 2×3. Les cages en pointillé additionnent leurs valeurs jusqu'au total affiché, sans deux chefs identiques. Point blanc : valeurs consécutives. Point noir : l'une vaut le double de l'autre. Chevron : pointe vers la plus petite valeur.",
+GAMES.mordoku={title:"Le Matoku du procureur",icon:"grid",finale:true,par:{c:40,t:3,s:300},
+ob:"Chaque case vaut de 1 à 6. Six valeurs différentes par ligne, colonne et bloc de 2×3. Les cages en pointillé additionnent leurs valeurs jusqu'au total affiché, sans doublon. Point blanc : valeurs consécutives. Point noir : l'une vaut le double de l'autre. Chevron : pointe vers la plus petite valeur.",
 mount:function(b,api){var r=api.r,target=(api.piece.params&&api.piece.params.gv)||17,P=null;
 try{P=mdMake(r,target);}catch(e){P=null;}
 if(!P||!P.sol.every(function(v){return v>0;})){
@@ -2824,9 +2830,10 @@ var sol=P.sol,cages=P.cages,marks=P.marks,given=P.givens.slice(),grid=given.slic
 var cageOf=[];for(var i=0;i<36;i++)cageOf.push(-1);
 cages.forEach(function(cg,ci){cg.cells.forEach(function(x){cageOf[x]=ci;});});
 var CC=["#3ee08f","#ff6b7a","#4fc8ff","#ffb020","#f26bf5","#2ad4c4","#9b7bff","#ff8a5c","#f5c542"];
+var MDFQ=[261.6,329.6,440,523.3,659.3,784];
 var pal=h("div",{class:"mdPal"}),pbs=[];
-CHEFS.forEach(function(c,ci){var btn=h("button",{class:"mdPalBtn"+(ci===0?" on":""),onclick:function(){tool=ci+1;sync();SND.fx("tick");}},
-h("i",{},String(c.v)),h("b",{style:"color:"+c.c},c.g),h("small",{},c.l));pbs.push(btn);pal.append(btn);});
+CHEFS.forEach(function(c,ci){var btn=h("button",{class:"mdPalBtn"+(ci===0?" on":""),style:"--pc:"+c.c,onclick:function(){tool=ci+1;sync();SND.fx("tick");}},
+h("b",{},String(c.v)));pbs.push(btn);pal.append(btn);});
 var er=h("button",{class:"mdPalBtn er",onclick:function(){tool=0;sync();SND.fx("tick");}},h("b",{},"⌫"),h("small",{},"Effacer"));
 pbs.push(er);pal.append(er);
 function sync(){pbs.forEach(function(x,i){x.classList.toggle("on",i===(tool===0?6:tool-1));});}
@@ -2842,19 +2849,20 @@ if(full&&sum!==cg.sum)cg.cells.forEach(function(x){bad[x]=1;});});
 marks.forEach(function(m){var a=grid[m.a],b2=grid[m.b];if(a&&b2&&!markOK(m.k,a,b2)){bad[m.a]=1;bad[m.b]=1;}});
 return bad;}
 var info=h("div",{class:"mdInfo"});
-var vb=gBtn("Sceller le Mordoku","check",function(){api.att();
+var vb=gBtn("Sceller le Matoku","check",function(){api.att();
 if(grid.some(function(v){return !v;}))return;
 if(Object.keys(conflicts()).length===0){done=true;paint();SND.fx("stamp");
-api.rev="Mordoku scellé — le procureur peut entendre la réquisition.";api.to(function(){api.solve(1);},380);return;}
+api.rev="Matoku scellé — le procureur peut entendre la réquisition.";api.to(function(){api.solve(1);},380);return;}
 SND.fx("err");api.say("Le carré ne tient pas : lignes, colonnes, blocs, cages, points et chevrons doivent tous être justes.");
 gd.classList.remove("shake");void gd.offsetWidth;gd.classList.add("shake");
-if(api.charge)api.charge(60,"Mordoku refusé par le greffier");});
+if(api.charge)api.charge(60,"Matoku refusé par le greffier");});
 function paint(){var bad=conflicts();
 cells.forEach(function(c,i){var v=grid[i],gv=given[i]>0,cls="mdCell";
 if(i%6===2)cls+=" br";var rr=Math.floor(i/6);if(rr===1||rr===3)cls+=" bb";
-cls+=gv?" given":(v?"":" blank");if(bad[i])cls+=" conf";c.className=cls;
+cls+=gv?" given":(v?" set":" blank");if(bad[i])cls+=" conf";c.className=cls;
+c.style.setProperty("--mc",v?CHEFS[v-1].c:"transparent");
 var val=c.querySelector(".mdVal"),num=c.querySelector(".mdNum");
-if(val){val.textContent=v?CHEFS[v-1].g:"";val.style.color=v?CHEFS[v-1].c:"";}
+if(val){val.textContent=v?String(v):"";}
 if(num)num.textContent=v?String(v):"";
 c.disabled=done;});
 cages.forEach(function(cg,ci){var sum=0,filled=0;
@@ -2880,10 +2888,12 @@ if(!(cc<5&&cageOf[i2+1]===ci2))edge.style.borderRightWidth="2px";
 cell.append(edge);
 var sorted=cg.cells.slice().sort(function(a,c){return a-c;});
 if(sorted[0]===i2){var se=h("span",{class:"mdSum",style:"color:"+col},"0/"+cg.sum);sumEls[ci2]=se;cell.append(se);}}
-cell.append(h("span",{class:"mdVal"}));cell.append(h("span",{class:"mdNum"}));
+cell.append(h("span",{class:"mdFill"}));cell.append(h("span",{class:"mdVal"}));
 (function(idx,el){el.addEventListener("click",function(){if(done)return;
 if(given[idx]>0){SND.fx("err");api.say("Case scellée par le greffier : elle ne se change pas.");return;}
-grid[idx]=tool===0?0:(grid[idx]===tool?0:tool);SND.fx("tick");paint();
+grid[idx]=tool===0?0:(grid[idx]===tool?0:tool);
+if(tool&&grid[idx])SND.tone("triangle",MDFQ[grid[idx]-1],.28,.09),SND.tone("sine",MDFQ[grid[idx]-1]*2,.16,.03);
+SND.fx("tick");paint();
 el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
 api.say(grid.filter(function(v){return !v;}).length+" cases restantes.");});})(i2,cell);
 cells.push(cell);gd.append(cell);}
@@ -2903,10 +2913,9 @@ cageRows.push(row);cageList.append(row);});
 cageBox.append(cageList);
 var rb=h("button",{class:"btn bh sm",onclick:function(){for(var i3=0;i3<36;i3++)if(!given[i3])grid[i3]=0;paint();SND.fx("paper");api.say("Grille effacée.");}},ic("refresh",12),"Tout effacer");
 var rules=h("div",{class:"mdRules"},
-h("b",{},"Valeur de chaque chef : "),CHEFS.map(function(c){return h("span",{},h("em",{style:"font-style:normal;color:"+c.c+";font-family:var(--dp);font-size:13px"},c.g)," = "+c.v);}),
-h("div",{style:"margin-top:6px"},h("span",{},h("i",{class:"w"}),"valeurs consécutives"),h("span",{},h("i",{class:"b"}),"l'une = double de l'autre"),h("span",{},"‹ ∧ vers la plus petite"),h("span",{},"cage : total imposé, sans doublon")));
+h("div",{},h("span",{},h("i",{class:"w"}),"valeurs consécutives"),h("span",{},h("i",{class:"b"}),"l'une = double de l'autre"),h("span",{},"‹ ∧ vers la plus petite"),h("span",{},"cage : total imposé, sans doublon")));
 b.append(h("div",{class:"mdWrap"},pal,board,info,h("div",{class:"mgTools"},vb,rb),cages.length?cageBox:null,rules));
-paint();api.say(grid.filter(function(v){return !v;}).length+" cases à remplir. Choisis un chef, puis touche une case.");
+paint();api.say(grid.filter(function(v){return !v;}).length+" cases à remplir. Choisis une valeur, puis touche une case.");
 return{hint:function(){var idx=-1;for(var k=0;k<36;k++)if(!given[k]&&grid[k]!==sol[k]){idx=k;break;}
 if(idx<0)return false;grid[idx]=sol[idx];given[idx]=sol[idx];SND.fx("pin");paint();
 api.say("Le greffier scelle une case.");
@@ -3024,7 +3033,7 @@ var stats=h("div",{class:"dstats"},h("div",{class:"dst"},h("b",{},String(ids.len
 h("div",{class:"dst gold"},h("b",{},trained+"/"+ids.length),h("span",{},"réussies")),
 h("div",{class:"dst"},h("b",{},D().name),h("span",{},"difficulté")));
 body.append(h("div",{class:"hint",style:"margin-bottom:4px"},ic("info",13),
-h("span",{},"Chaque épreuve se lance hors enquête : aucune pénalité, aucun indice versé au dossier. Idéal pour s'exercer et vérifier chaque mini-jeu. Le Mordoku final est aussi disponible.")));
+h("span",{},"Chaque épreuve se lance hors enquête : aucune pénalité, aucun indice versé au dossier. Idéal pour s'exercer et vérifier chaque mini-jeu. Le Matoku final est aussi disponible.")));
 var grid=h("div",{class:"prGrid"});
 ids.forEach(function(k,i){var g=GAMES[k],done=!!META.trained[k];
 grid.append(h("button",{class:"prCard",onclick:function(){ov.close();setTimeout(function(){openPractice(k);},120);}},
@@ -3047,7 +3056,7 @@ var ov=sheet(sht,{onClose:function(){cln.forEach(function(f){try{f();}catch(x){}
 sht.append(sHead("Réquisition · dossier "+c.code,"Le procureur vous reçoit",ov.close));sht.append(body);sht.append(foot);
 function phaseA(){body.innerHTML="";foot.innerHTML="";
 var host=h("div",{class:"mgBody"});
-body.append(h("div",{class:"reqIntro"},h("b",{},"Première exigence — le Mordoku.")," Le greffier ne reçoit pas une accusation : il reçoit un carré scellé. Chaque chef vaut de 1 à 6 ; six par ligne, colonne et bloc, plus les cages qui additionnent ces valeurs, les points et les chevrons. Les cases à point ambre viennent de ton enquête et ne se changent pas."),host);
+body.append(h("div",{class:"reqIntro"},h("b",{},"Première exigence — le Matoku.")," Après l'enquête, la réflexion : c'est ici que l'enquête assemble ce qu'elle sait, croise les affirmations et mesure ce qui tient, pour transformer des relevés épars en certitudes — le socle du réquisitoire. Chaque case vaut de 1 à 6 ; six par ligne, colonne et bloc, plus les cages qui additionnent ces valeurs, les points et les chevrons. Les cases à fond ambré viennent de ton enquête et ne se changent pas."),host);
 var st=h("div",{class:"mStat"});
 foot.append(st,h("span",{class:"grow"}),
 h("button",{class:"btn bh sm",onclick:function(){SND.fx("paper");phaseA();}},ic("refresh",12),"Nouvelle grille"),
@@ -3062,11 +3071,11 @@ iv:function(f,m){var id=setInterval(f,m);cln.push(function(){clearInterval(id);}
 listen:function(t,e,f,o){t.addEventListener(e,f,o);cln.push(function(){t.removeEventListener(e,f,o);});},
 raf:function(loop){var alive=true,id;function step(t){if(!alive)return;loop(t);id=requestAnimationFrame(step);}
 id=requestAnimationFrame(step);cln.push(function(){alive=false;cancelAnimationFrame(id);});},
-solve:function(){RUN.mDone=true;saveRun();addScore(180,"ded");logLine("fil","Mordoku scellé par le greffier (+180 pts).");
+solve:function(){RUN.mDone=true;saveRun();addScore(180,"ded");logLine("fil","Matoku scellé par le greffier (+180 pts).");
 unlock("mordoku");if(fails===0)unlock("mordokuClean");
-SND.fx("stamp");bAt(sht,32);toast("Mordoku scellé. Le procureur passe aux questions.","ok","gavel");
+SND.fx("stamp");bAt(sht,32);toast("Matoku scellé. Le procureur passe aux questions.","ok","gavel");
 setTimeout(phaseB,420);}};
-try{GAMES.mordoku.mount(host,api);}catch(e){host.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Le Mordoku n'a pas pu être dressé. Utilise « Nouvelle grille »."));}}
+try{GAMES.mordoku.mount(host,api);}catch(e){host.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Le Matoku n'a pas pu être dressé. Utilise « Nouvelle grille »."));}}
 function phaseB(){body.innerHTML="";foot.innerHTML="";
 var sel={s:null,m:null,p:null},cd=DD(CASE.solution.criterion);
 var rc=h("div",{class:"recapWrap"},h("table",{class:"recap"},
@@ -3132,7 +3141,7 @@ sht.append(sHead("Rapport final · "+c.code,c.title,ov.close));
 sht.append(h("div",{class:"sbody"},
 h("div",{class:"vTop"},h("span",{class:"stamp "+(v.ok?"sR":"sG"),style:"font-size:22px"},v.ok?"Affaire classée":"Non résolu"),st,
 h("span",{class:"truth"},"Coupable : ",h("b",{},cn)," · Mobile : ",h("b",{},c.motives[s.motive].v)," · Pièce : ",h("b",{},PC(s.piece).name))),
-h("table",{class:"vTable"},row("Extraits relevés",v.pts.txt||0),row("Épreuves (finesse)",v.pts.lab||0),row("Déductions & Mordoku",v.pts.ded||0),
+h("table",{class:"vTable"},row("Extraits relevés",v.pts.txt||0),row("Épreuves (finesse)",v.pts.lab||0),row("Déductions & Matoku",v.pts.ded||0),
 row("Pénalités",v.pts.pen||0,(v.pts.pen||0)<0),row("Réquisition"+(v.att?" ("+v.att+" rejet)":""),v.pts.acc||0,(v.pts.acc||0)<0),
 row("Jetons gardés",v.pts.bonus||0),h("tr",{class:"total"},h("td",{},"Total"),h("td",{},fN(v.score)+" pts"))),
 ac,epi));
@@ -3173,7 +3182,7 @@ function vArch(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"});
 var total=ARCH.reduce(function(s,a){return s+a.score;},0),body=h("div",{class:"dwb"});
 function fill(){body.innerHTML="";
 body.append(h("button",{class:"mrow gold",onclick:function(){ov.close();vPractice();}},ic("flask",17),
-h("span",{class:"grow"},h("b",{},"Salle d'entraînement"),h("small",{},"Les 12 mini-jeux + le Mordoku, hors enquête"))));
+h("span",{class:"grow"},h("b",{},"Salle d'entraînement"),h("small",{},"Les 12 mini-jeux + le Matoku, hors enquête"))));
 if(!ARCH.length)body.append(h("p",{class:"empty"},"Le bureau n'a encore rien classé."));
 ARCH.forEach(function(a){body.append(h("div",{class:"card arch"},
 h("div",{class:"archTop"},h("h4",{},a.title),h("span",{class:"tag "+(a.ok?"tD":"tS")},a.ok?"Classée":"Non résolue")),
@@ -3200,9 +3209,9 @@ tb.append(h("div",{class:"helpGame"},h("span",{class:"typeDot",style:"background
 body.append(tb);
 body.append(h("div",{class:"helpSec"},h("h3",{},"Les heures, et leur absence"),
 h("p",{},"Beaucoup de suspects ne donnent plus aucune heure à l'oral. Seule la déposition écrite la consigne — et pas toujours. Le coupable, lui, a toujours une heure quelque part dans les textes : c'est ce qui permet de faire tomber son alibi.")));
-body.append(h("div",{class:"helpSec"},h("h3",{},"Le Mordoku du procureur"),
-h("p",{},"Chaque chef porte une valeur : ● 1, ✕ 2, ◆ 3, ▲ 4, ■ 5, ✚ 6. Elle est rappelée sur la palette, en petit dans chaque case, et dans le tableau des cages sous la grille."),
-h("p",{style:"margin-top:6px"},"Six chefs par ligne, colonne et bloc de 2×3. Chaque cage en pointillé affiche « total courant / total à atteindre » : additionnez les valeurs des chefs de la cage, sans deux chefs identiques. Le badge passe au vert quand le compte est bon, au rouge en cas de dépassement. Point blanc : valeurs consécutives. Point noir : l'une vaut le double de l'autre. Chevron : pointe vers la plus petite valeur.")));
+body.append(h("div",{class:"helpSec"},h("h3",{},"Le Matoku du procureur"),
+h("p",{},"Chaque case vaut de 1 à 6, dans sa couleur. Six valeurs différentes par ligne, colonne et bloc de 2×3, sans doublon dans une cage. La valeur s'écrit en grand au centre de la case ; les cases à fond ambré viennent de l'enquête et ne se changent pas."),
+h("p",{style:"margin-top:6px"},"Six valeurs par ligne, colonne et bloc de 2×3. Chaque cage en pointillé affiche « total courant / total à atteindre » : additionnez les valeurs de la cage, sans doublon. Le badge passe au vert quand le compte est bon, au rouge en cas de dépassement. Point blanc : valeurs consécutives. Point noir : l'une vaut le double de l'autre. Chevron : pointe vers la plus petite valeur.")));
 var gb=h("div",{class:"helpSec"},h("h3",{},"Les "+Object.keys(GAMES).length+" épreuves"));
 Object.keys(GAMES).forEach(function(k,i){var g=GAMES[k];
 gb.append(h("div",{class:"helpGame"},ic(g.icon,15),h("div",{},h("b",{},"nº "+(i+1)+" — "+g.title+(g.finale?" (finale)":"")),
@@ -3222,10 +3231,10 @@ s.append(sHead("Bureau · menu","MINUIT",ov.close));
 s.append(h("div",{class:"sbody"},
 row("shuffle","Nouvelle enquête","Tout est retiré : mobile, méthode, alibis, logique.",newCase),
 row("moon","Dossier du jour",new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date()),dailyCase),
-row("flask","Salle d'entraînement","Les 12 mini-jeux + le Mordoku, hors enquête.",vPractice),
+row("flask","Salle d'entraînement","Les 12 mini-jeux + le Matoku, hors enquête.",vPractice),
 row("trophy","Succès",achN()+"/"+ACH.length+" · "+fN(ACHS.merit)+" mérite",vAch,achN(),true),
 row("archive","Archives","Dossiers classés, points, nuits.",vArch,ARCH.length),
-row("help","Aide","La boucle, les liens, le Mordoku.",vHelp),
+row("help","Aide","La boucle, les liens, le Matoku.",vHelp),
 h("div",{class:"kick",style:"margin:13px 0 5px"},ic("gauge",12),"Difficulté"),dr));
 s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn bh",onclick:ov.close},"Fermer")));}
 function onboarding(){var steps=[
