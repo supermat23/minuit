@@ -356,14 +356,14 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .pcWrap{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto;width:fit-content}
 .pcColsRow{display:flex;align-items:flex-end}
 .pcCorner{width:48px;flex:none}
-.pcColClues{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(300px,calc(100vw - 92px))}
+.pcColClues{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:2px;width:min(300px,calc(100vw - 92px))}
 .pcColClues .cc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:var(--mo);font-size:10px;color:var(--dm);line-height:1.15;min-height:34px;padding-bottom:3px}
 .pcColClues .cc b{color:var(--am2);font-weight:700}
 .pcMainRow{display:flex;align-items:stretch}
-.pcRowClues{display:grid;grid-template-rows:repeat(10,1fr);gap:2px;width:48px;flex:none}
+.pcRowClues{display:grid;grid-template-rows:repeat(var(--n,8),1fr);gap:2px;width:48px;flex:none}
 .pcRowClues .cc{display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-right:6px;font-family:var(--mo);font-size:10px;color:var(--dm)}
 .pcRowClues .cc b{color:var(--am2);font-weight:700}
-.pcGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(300px,calc(100vw - 92px))}
+.pcGrid{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:2px;width:min(300px,calc(100vw - 92px))}
 .pcCell{aspect-ratio:1;border-radius:12px;border:2px solid var(--pc,#2a3f68);background:linear-gradient(160deg,var(--i3),var(--i2));display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ft);cursor:pointer;transition:.09s;padding:0}
 .pcCell:hover{border-color:var(--pc,#a9b4ca)}
 .pcCell.on{background:radial-gradient(circle at 50% 38%,#fff,var(--pc));border-color:#fff;box-shadow:0 0 14px var(--pc)}
@@ -747,6 +747,18 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 #toasts{top:62px;right:6px}
 .rvImg{width:min(150px,38vw)}
 }
+.stTable{width:100%;border-collapse:collapse;font-family:var(--mo);font-size:11px;margin:4px 0 0}
+.stTable th{text-align:left;color:var(--ft);font-weight:600;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:6px 4px;border-bottom:1px solid var(--ln);white-space:nowrap}.stTable td{padding:7px 4px}
+.stTable td{padding:7px 6px;border-bottom:1px dashed var(--ln);color:var(--dm);vertical-align:middle}
+.stTable td.rec{color:var(--am2);font-weight:700}.stTable tr:last-child td{border-bottom:none}
+.stSec{margin-top:16px}.stSec h4{font-family:var(--dp);font-weight:400;font-size:16px;color:var(--am2);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.stSec h4 .ic{width:15px;height:15px;color:var(--am)}
+.diffOpt{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:11px 13px;border-radius:11px;border:1px solid var(--ln);background:var(--i2);margin-bottom:8px;transition:.15s}
+.diffOpt:hover{border-color:var(--am)}.diffOpt.on{border-color:var(--am);background:linear-gradient(180deg,rgba(255,176,32,.14),rgba(255,176,32,.04));box-shadow:inset 0 0 0 1px rgba(255,176,32,.35)}
+.diffOpt b{font-family:var(--dp);font-weight:400;font-size:16px;color:var(--tx);display:flex;align-items:center;gap:8px}.diffOpt.on b{color:var(--am2)}
+.diffOpt small{font-family:var(--sf);font-size:13.5px;color:var(--dm);line-height:1.5}
+.diffOpt .dm{font-family:var(--mo);font-size:9.5px;color:var(--ft);margin-top:3px;letter-spacing:.03em;line-height:1.5}
+.tag.dS{color:#3ee08f;border-color:rgba(62,224,143,.5)}.tag.dI{color:#ffb020;border-color:rgba(255,176,32,.5)}.tag.dC{color:#ff8a3d;border-color:rgba(255,138,61,.5)}.tag.dO{color:#ff4d5f;border-color:rgba(255,77,95,.5)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
 </head>
@@ -810,7 +822,7 @@ function load(k,f){try{var v=localStorage.getItem("minuit."+k);return v?JSON.par
 function save(k,v){try{localStorage.setItem("minuit."+k,JSON.stringify(v));}catch(e){}}
 function hourShift(x,plus){var p=String(x).split("h");var t=(Number(p[0])||0)*60+(Number(p[1])||0)+(plus||0);t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,"0")+"h"+String(t%60).padStart(2,"0");}
 function fillS(s,c){return String(s).replace(/\{(\w+)\}/g,function(m,k){return c[k]!==undefined&&c[k]!==null?c[k]:m;});}
-var ICON={folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',doc:'<path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/>',flask:'<path d="M9 3h6M10 3v5l-5.2 9.2A2 2 0 0 0 6.6 20h10.8a2 2 0 0 0 1.8-2.8L14 8V3M7.5 14h9"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.6-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.4.3 3.9 1.7 4.4 4.4"/>',thread:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 5.4l10 1.3M5.4 7l.5 9M8 18h8M18.7 9l-.6 7"/>',journal:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM9 6h6M9 10h6"/>',archive:'<path d="M3 4h18v4H3zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',sound:'<path d="M4 10v4h4l5 4V6l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',mute:'<path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6M22 9l-5 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.6 2.4c-.9.35-1 1-1 1.7M12 17h.01"/>',spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M5 19l5-5 3 3 4-4 4 4"/>',wave:'<path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"/>',bolt:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10.5 13.5L21 3M16 8l3 3"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM8 3v18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',scale:'<path d="M12 4v16M8 20h8M4 7h16M6 7l-2.8 5.5a3 3 0 0 0 5.6 0zM18 7l-2.8 5.5a3 3 0 0 0 5.6 0z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/>',receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',moon:'<path d="M20 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10 10.5z"/>',star:'<path d="M12 3.6L14.3 9.7L20.9 10L15.7 14.1L17.5 20.5L12 16.8L6.5 20.5L8.3 14.1L3.1 10L9.7 9.7z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',gavel:'<path d="M9 7l8 8M12 4l8 8M10.5 5.5l-6 6 3 3 6-6M3 21h10"/>',pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L13 16.6M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11 7.4"/>',shuffle:'<path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4.5-5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.8c-.8.6-1.5 1.3-1.5 2.2h-4c0-.9-.7-1.6-1.5-2.2A6 6 0 0 1 12 3z"/>',quote:'<path d="M9 7H5v6h4c0 3-1.5 4-3 4.5M19 7h-4v6h4c0 3-1.5 4-3 4.5"/>',mark:'<path d="M4 20h16M6 15l8-8 3 3-8 8H6z"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>',medal:'<circle cx="12" cy="15" r="5"/><path d="M9 3l3 6 3-6M8 3h8"/>',anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M4 13c0 5 4 8 8 8s8-3 8-8"/>',feather:'<path d="M20 4c-6 0-12 4-13 12l-3 4M7 16h6c4 0 7-5 7-12"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-3 4M15 17l3 4"/>',mask:'<path d="M4 5c4 2 12 2 16 0v6c0 6-4 9-8 9s-8-3-8-9z"/>',ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z"/>',safe:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M12 8V4"/>',aperture:'<circle cx="12" cy="12" r="9"/><path d="M12 3v6l5 8M3.5 8.5h12l3 7M6 20l3-5.5L20 16"/>',finger:'<path d="M12 11c0 3.5-.5 6-1.5 8M8.5 10a3.5 3.5 0 0 1 7 0c0 2-.2 4-.6 6M5.5 8a6.5 6.5 0 0 1 13 0c0 1.5-.1 3-.3 4.5M12 3a9 9 0 0 0-9 9"/>',sigma:'<path d="M17 5H7l6 7-6 7h10"/>',wrench:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7 6.3 21l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-3 3-3-3z"/>'};
+var ICON={folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',doc:'<path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/>',flask:'<path d="M9 3h6M10 3v5l-5.2 9.2A2 2 0 0 0 6.6 20h10.8a2 2 0 0 0 1.8-2.8L14 8V3M7.5 14h9"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.6-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.4.3 3.9 1.7 4.4 4.4"/>',thread:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 5.4l10 1.3M5.4 7l.5 9M8 18h8M18.7 9l-.6 7"/>',journal:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM9 6h6M9 10h6"/>',archive:'<path d="M3 4h18v4H3zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',sound:'<path d="M4 10v4h4l5 4V6l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',mute:'<path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6M22 9l-5 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.6 2.4c-.9.35-1 1-1 1.7M12 17h.01"/>',spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M5 19l5-5 3 3 4-4 4 4"/>',wave:'<path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"/>',bolt:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10.5 13.5L21 3M16 8l3 3"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM8 3v18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',scale:'<path d="M12 4v16M8 20h8M4 7h16M6 7l-2.8 5.5a3 3 0 0 0 5.6 0zM18 7l-2.8 5.5a3 3 0 0 0 5.6 0z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/>',receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',moon:'<path d="M20 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10 10.5z"/>',coffee:'<path d="M4 9h12v5.5A4.5 4.5 0 0 1 11.5 19h-3A4.5 4.5 0 0 1 4 14.5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M7.5 3v2.5M10.5 2.5V5M13.5 3v2.5"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.4A3.6 3.6 0 1 0 14.8 14.6M8.2 10.9h4.6M8.2 13.1h4.6"/>',heart:'<path d="M12 20.2C7.2 16.6 3.8 13.5 3.8 9.9A4 4 0 0 1 12 8.6a4 4 0 0 1 8.2 1.3c0 3.6-3.4 6.7-8.2 10.3z"/>',star:'<path d="M12 3.6L14.3 9.7L20.9 10L15.7 14.1L17.5 20.5L12 16.8L6.5 20.5L8.3 14.1L3.1 10L9.7 9.7z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',gavel:'<path d="M9 7l8 8M12 4l8 8M10.5 5.5l-6 6 3 3 6-6M3 21h10"/>',pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L13 16.6M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11 7.4"/>',shuffle:'<path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4.5-5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.8c-.8.6-1.5 1.3-1.5 2.2h-4c0-.9-.7-1.6-1.5-2.2A6 6 0 0 1 12 3z"/>',quote:'<path d="M9 7H5v6h4c0 3-1.5 4-3 4.5M19 7h-4v6h4c0 3-1.5 4-3 4.5"/>',mark:'<path d="M4 20h16M6 15l8-8 3 3-8 8H6z"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>',medal:'<circle cx="12" cy="15" r="5"/><path d="M9 3l3 6 3-6M8 3h8"/>',anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M4 13c0 5 4 8 8 8s8-3 8-8"/>',feather:'<path d="M20 4c-6 0-12 4-13 12l-3 4M7 16h6c4 0 7-5 7-12"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-3 4M15 17l3 4"/>',mask:'<path d="M4 5c4 2 12 2 16 0v6c0 6-4 9-8 9s-8-3-8-9z"/>',ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z"/>',safe:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M12 8V4"/>',aperture:'<circle cx="12" cy="12" r="9"/><path d="M12 3v6l5 8M3.5 8.5h12l3 7M6 20l3-5.5L20 16"/>',finger:'<path d="M12 11c0 3.5-.5 6-1.5 8M8.5 10a3.5 3.5 0 0 1 7 0c0 2-.2 4-.6 6M5.5 8a6.5 6.5 0 0 1 13 0c0 1.5-.1 3-.3 4.5M12 3a9 9 0 0 0-9 9"/>',sigma:'<path d="M17 5H7l6 7-6 7h10"/>',wrench:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7 6.3 21l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-3 3-3-3z"/>'};
 function ic(n,s){var sz=s||18;var e=h("span",{class:"ic",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[n]||ICON.info)+"</svg>"});e.style.width=sz+"px";e.style.height=sz+"px";return e;}
 (function(){var ns=document.querySelectorAll("[data-i]");for(var i=0;i<ns.length;i++)ns[i].innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[ns[i].dataset.i]||ICON.info)+"</svg>";})();
 var SND={ctx:null,g:null,muted:false,
@@ -856,7 +868,11 @@ case"close":this.tone("triangle",330,.1,.04,{to:180});break;}}};
 var TYPES={corrobore:{label:"Corrobore",color:"#3ee08f",glyph:"●",desc:"Deux sources indépendantes confirment le même fait, sans rien situer de nouveau."},contredit:{label:"Contredit",color:"#ff4d5f",glyph:"✕",desc:"Un fait rend l'autre impossible : deux heures ou deux lieux incompatibles."},identifie:{label:"Identifie",color:"#4fc8ff",glyph:"◆",desc:"Une trace matérielle et un signalement désignent la même personne."},situe:{label:"Situe",color:"#ffb020",glyph:"▲",desc:"Les deux éléments fixent ensemble une heure et un lieu précis."}};
 var TKEYS=Object.keys(TYPES);
 var CHEFS=[{g:"●",c:"#3ee08f",l:"Corrobore",v:1},{g:"✕",c:"#ff4d5f",l:"Contredit",v:2},{g:"◆",c:"#4fc8ff",l:"Identifie",v:3},{g:"▲",c:"#ffb020",l:"Situe",v:4},{g:"■",c:"#f26bf5",l:"Mobile",v:5},{g:"✚",c:"#2ad4c4",l:"Alibi",v:6}];
-var DIFFS={inspecteur:{name:"Inspecteur",pen:1,par:1,intu:3,pre:1,ext:25,stars:[1400,1000],gv:17}};
+var DIFFS={
+stagiaire:{name:"Stagiaire",pen:.5,par:1.15,intu:5,pre:3,ext:15,stars:[1200,850],gv:19,sais:4,desc:"Pour prendre ses marques : pénalités divisées par deux, objectifs de finesse détendus, cinq Intuitions et trois Précise."},
+inspecteur:{name:"Inspecteur",pen:1,par:1,intu:3,pre:1,ext:25,stars:[1400,1000],gv:17,sais:4,desc:"Le régime normal du bureau : pénalités nominales, trois Intuitions, une Précise."},
+commissaire:{name:"Commissaire",pen:1.5,par:.85,intu:2,pre:1,ext:40,stars:[1600,1150],gv:15,sais:3,desc:"Pénalités multipliées par 1,5, objectifs de finesse serrés, une saisie de labo en moins à l'interrogatoire, Matoku plus dépouillé."},
+ombre:{name:"Ombre",pen:2,par:.7,intu:1,pre:0,ext:60,stars:[1800,1300],gv:14,sais:2,desc:"Pour les routiers : pénalités doublées, plus de Précise, une seule Intuition, deux saisies seulement, Matoku nu."}};
 var PEN_NONE=75,PEN_TYPE=50,BASE_LAB=130,BASE_TXT=45,CRY_COST=150;
 var ACH=[
 {id:"first",cat:"Affaires",icon:"gavel",pts:50,rar:"b",name:"Première affaire classée",desc:"Mener une enquête jusqu'à la réquisition acceptée."},
@@ -878,7 +894,7 @@ var ACH=[
 {id:"st30",cat:"Affaires",icon:"star",pts:150,rar:"g",name:"Trente étoiles",desc:"Cumuler trente étoiles de dossiers."},
 {id:"st90",cat:"Affaires",icon:"star",pts:250,rar:"p",name:"Quatre-vingt-dix étoiles",desc:"Cumuler quatre-vingt-dix étoiles de dossiers."},
 {id:"st200",cat:"Affaires",icon:"star",pts:450,rar:"l",name:"Constellation",desc:"Cumuler deux cents étoiles de dossiers."},
-{id:"close1s",cat:"Affaires",icon:"clock",pts:100,rar:"s",name:"Bolt",desc:"Clore une affaire en moins de six minutes."},
+{id:"close1s",cat:"Affaires",icon:"clock",pts:100,rar:"s",name:"L'éclair",desc:"Clore une affaire en moins de six minutes."},
 {id:"night5",cat:"Affaires",icon:"moon",pts:110,rar:"s",name:"Cinq nuits",desc:"Passer cinq nuits au bureau."},
 {id:"night50",cat:"Affaires",icon:"moon",pts:200,rar:"g",name:"Cinquante nuits",desc:"Passer cinquante nuits au bureau."},
 {id:"night150",cat:"Affaires",icon:"moon",pts:350,rar:"p",name:"Cent cinquante nuits",desc:"Passer cent cinquante nuits au bureau."},
@@ -916,12 +932,12 @@ var ACH=[
 {id:"f100x10",cat:"Laboratoire",icon:"medal",pts:250,rar:"p",name:"Dix fois parfait",desc:"Réussir dix épreuves à 100 % de finesse."},
 {id:"f100x50",cat:"Laboratoire",icon:"medal",pts:450,rar:"l",name:"Perfectionniste",desc:"Réussir cinquante épreuves à 100 % de finesse."},
 {id:"noHelp",cat:"Laboratoire",icon:"target",pts:120,rar:"g",name:"Sans filet",desc:"Clore sans Intuition ni Précise."},
-{id:"allGames",cat:"Laboratoire",icon:"grid",pts:200,rar:"g",name:"Polyvalent",desc:"Réussir les treize épreuves du laboratoire."},
+{id:"allGames",cat:"Laboratoire",icon:"grid",pts:200,rar:"g",name:"Polyvalent",desc:"Réussir les quinze épreuves du laboratoire."},
 {id:"labPerfect",cat:"Laboratoire",icon:"medal",pts:120,rar:"g",name:"Laboratoire exemplaire",desc:"Quatre pièces à 85 % de finesse minimum."},
 {id:"cryptoSolo",cat:"Laboratoire",icon:"pen",pts:60,rar:"s",name:"Sans Vasseur",desc:"Déchiffrer sans appeler le cryptographe."},
 {id:"safecrack",cat:"Laboratoire",icon:"safe",pts:110,rar:"g",name:"Main de serrurier",desc:"Ouvrir le comparateur sans un seul rebattement."},
 {id:"trainer",cat:"Laboratoire",icon:"flask",pts:20,rar:"b",name:"Salle d'entraînement",desc:"Lancer une épreuve hors enquête."},
-{id:"trainAll",cat:"Laboratoire",icon:"trophy",pts:150,rar:"g",name:"Treize sur treize",desc:"Réussir chaque épreuve en entraînement."},
+{id:"trainAll",cat:"Laboratoire",icon:"trophy",pts:150,rar:"g",name:"Quinze sur quinze",desc:"Réussir chaque épreuve en entraînement."},
 {id:"lab50",cat:"Laboratoire",icon:"flask",pts:120,rar:"s",name:"Mesure et remesure",desc:"Réussir cinquante épreuves."},
 {id:"lab200",cat:"Laboratoire",icon:"flask",pts:220,rar:"g",name:"Deux cents analyses",desc:"Réussir deux cents épreuves."},
 {id:"lab500",cat:"Laboratoire",icon:"flask",pts:400,rar:"p",name:"Cinq cents analyses",desc:"Réussir cinq cents épreuves."},
@@ -977,7 +993,7 @@ var ACH=[
 {id:"req3streak",cat:"Procureur",icon:"gavel",pts:170,rar:"g",name:"Sur la lancée",desc:"Trois réquisitions acceptées de suite."},
 {id:"req10streak",cat:"Procureur",icon:"gavel",pts:300,rar:"p",name:"Série noire",desc:"Dix réquisitions acceptées de suite."},
 {id:"req1s",cat:"Procureur",icon:"clock",pts:140,rar:"s",name:"Verdict éclair",desc:"Réquisition acceptée en moins de trente secondes."},
-{id:"accuse",cat:"Procureur",icon:"user",pts:80,rar:"b",name:"Le doigt sur l' coupable",desc:"Accuser le bon suspect."},
+{id:"accuse",cat:"Procureur",icon:"user",pts:80,rar:"b",name:"Le doigt sur le coupable",desc:"Accuser le bon suspect."},
 {id:"wrong10",cat:"Procureur",icon:"x",pts:90,rar:"b",name:"Acharné",desc:"Se tromper dix fois avant de trouver."},
 {id:"wrong50",cat:"Procureur",icon:"x",pts:180,rar:"s",name:"Brouillon du procès",desc:"Se tromper cinquante fois avant de trouver."},
 {id:"m500",cat:"Mérite",icon:"trophy",pts:60,rar:"b",name:"Mérite 500",desc:"Cumuler cinq cents points de mérite."},
@@ -1014,7 +1030,7 @@ var ACH=[
 {id:"nofault50",cat:"Farfelus",icon:"target",pts:450,rar:"l",name:"Zéro absolu",desc:"Clore cinquante enquêtes sans une seule faute."},
 {id:"coffee",cat:"Farfelus",icon:"coffee",pts:70,rar:"b",name:"Café du tiers",desc:"Lancer une épreuve d'entraînement à l'aube (entre 5h et 7h)."},
 {id:"insomniac",cat:"Farfelus",icon:"moon",pts:130,rar:"s",name:"Insomniaque",desc:"Jouer entre 3h et 4h du matin."},
-{id:"insomniac30",cat:"Farfelus",icon:"moon",pts:250,rar:"p",name:"Bouffee d'insomnie",desc:"Jouer trente fois entre 3h et 4h du matin."},
+{id:"insomniac30",cat:"Farfelus",icon:"moon",pts:250,rar:"p",name:"Bouffée d'insomnie",desc:"Jouer trente fois entre 3h et 4h du matin."},
 {id:"friday",cat:"Farfelus",icon:"moon",pts:90,rar:"s",name:"Vendredi 13",desc:"Clore une affaire un vendredi 13."},
 {id:"newyear",cat:"Farfelus",icon:"spark",pts:200,rar:"p",name:"Nouvel an au bureau",desc:"Clore une affaire le premier janvier."},
 {id:"hallow",cat:"Farfelus",icon:"mask",pts:150,rar:"p",name:"Nuit des masques",desc:"Clore une affaire le 31 octobre."},
@@ -1028,7 +1044,7 @@ var ACH=[
 {id:"click10k",cat:"Farfelus",icon:"gauge",pts:100,rar:"s",name:"Dix mille clics",desc:"Cliquer dix mille fois."},
 {id:"click100k",cat:"Farfelus",icon:"gauge",pts:250,rar:"g",name:"Clictaire",desc:"Cliquer cent mille fois."},
 {id:"click1m",cat:"Farfelus",icon:"gauge",pts:450,rar:"p",name:"Million de clics",desc:"Cliquer un million de fois."},
-{id:"hint0",cat:"Farfelus",icon:"spark",pts:110,rar:"s",name:" intuition refusée",desc:"N'utiliser aucune intuition sur vingt affaires."},
+{id:"hint0",cat:"Farfelus",icon:"spark",pts:110,rar:"s",name:"Intuition refusée",desc:"N'utiliser aucune intuition sur vingt affaires."},
 {id:"hint100",cat:"Farfelus",icon:"spark",pts:120,rar:"s",name:"Bonne poche",desc:"Utiliser cent intuitions."},
 {id:"hint1000",cat:"Farfelus",icon:"spark",pts:260,rar:"g",name:"Mille intuitions",desc:"Utiliser mille intuitions."},
 {id:"prec100",cat:"Farfelus",icon:"target",pts:120,rar:"s",name:"Précision payante",desc:"Utiliser cent Précise."},
@@ -1166,7 +1182,7 @@ epi:"{c} a parlé le troisième jour, quand on a posé la presse à dorer à cô
 {id:"mouffetard",uni:"presse",title:"Les presses de la rue Mouffetard",tag:"Une page fraîche, un typographe parti sans son manteau.",place:"Rue Mouffetard, Paris",night:"Nuit du 21 mars",diff:3,key:"l'établi du fond",alt:"le marbre de l'entrée",
 brief:["02h40. Les presses tournaient encore. Ferrand est parti sans son manteau, laissant une page fraîche et une machine réglée sur un chiffre que personne ne reconnaît.","On imprimait là des choses qui n'existent pas : des actes, des tampons, des noms. Le titre sans auteur est un aveu.","Trois personnes avaient la clé. Une seule savait régler ce chiffre-là."],
 cast:[{name:"Odile Ferrand",role:"L'épouse",hat:"bun",look:"Un châle noir, les mains noires d'encre, le calme de ceux qui ont tout perdu.",sign:"un châle de laine noire",mark:"O.F.-2"},
-{name:"Gustave Lemer",role:"Le contremaitre",hat:"fedora",look:"Une chevalière à l'annulaire droit, l'assurance de celui qui règle les machines.",sign:"une chevalière gravée",mark:"G.L.-8"},
+{name:"Gustave Lemer",role:"Le contremaître",hat:"fedora",look:"Une chevalière à l'annulaire droit, l'assurance de celui qui règle les machines.",sign:"une chevalière gravée",mark:"G.L.-8"},
 {name:"Yannick Sorel",role:"Le livreur",hat:"cap",look:"Un blouson trempé, un carnet de bons, la peur honnête.",sign:"un blouson ciré noir",mark:"Y.S.-6"}],
 docTitle:"Bon de commande griffonné",docSrc:"Cloué au mur de l'atelier",
 epi:"{c} a nié trois jours, puis la gravure a parlé. {mot} Ferrand avait compris et était parti sans manteau parce qu'il avait peur. On l'a retrouvé le lendemain, vivant."},
@@ -1184,7 +1200,7 @@ cast:[{name:"Armelle Guivarch",role:"La serveuse de nuit",hat:"bun",look:"Un car
 {name:"Édith Pan",role:"La comptable du port",hat:"none",look:"Des lunettes à demi-lunes, un classeur sous le bras, des chiffres dans la voix.",sign:"un foulard à pois",mark:"E.P.-8"}],
 docTitle:"Carnet de ventes taché",docSrc:"Retiré de la caisse encore chaude",
 epi:"{c} a avoué au petit matin, devant les deux pages et leur encre. {mot} Le patron a été retrouvé endormi dans la remise, saoul de cidre, vivant et confus."},
-{id:"bal",uni:"scene",title:"La valse interrompue",tag:"Un danseur-effeuille s'effondre sous les orangers, la salle continue de tourner.",place:"Bal des Gouverneurs, Hôtel de la Pine",night:"Nuit du 12 juillet",diff:2,key:"la rotonde des orangers",alt:"la loge des musiciens",
+{id:"bal",uni:"scene",title:"La valse interrompue",tag:"Un danseur étoile s'effondre sous les orangers, la salle continue de tourner.",place:"Bal des Gouverneurs, Hôtel de la Pine",night:"Nuit du 12 juillet",diff:2,key:"la rotonde des orangers",alt:"la loge des musiciens",
 brief:["00h15. Le meilleur danseur de la saison s'effondre en pleine valse, les souliers vernis tachés de boue du parterre.","Sous les orangers, un verre brisé que personne ne revendique, une odeur de poussière d'ombre.","La foule tournait : chacun n'a vu que son voisin de quadrille."],
 cast:[{name:"Violette Aubry",role:"Fleuriste du bal",hat:"bun",look:"Des brassées d'œillets, des ciseaux au corset, la tige d'une rose entre les dents.",sign:"un tablier de dentelle noire",mark:"V.A.-21"},
 {name:"Horace Delcourt",role:"Maître de danse",hat:"fedora",look:"Des gants de chevreau, un sifflet d'argent, le panache de celui qui compte les temps.",sign:"des gants de chevreau blancs",mark:"H.D.-13"},
@@ -1200,11 +1216,11 @@ docTitle:"Registre des consignes",docSrc:"Fermé d'une main, ouvert d'une autre"
 epi:"{c} a avoué devant le double registre, l'encre des deux mains ne mentant pas. {mot} Le sac dormait dans le local à balai ; il contenait la recette du jour, en liasses comptées."},
 {id:"pont",uni:"livre",title:"Le pont des Arts à l'aube",tag:"Un sculpteur de sable renversé sous la passerelle, son œuvre déjà balayée.",place:"Quai des Orfèvres, Paris",night:"Nuit du 5 mai",diff:3,key:"la plateforme des bateaux-lavoirs",alt:"l'escalier de pierre",
 brief:["06h10. Le sculpteur de sable qui dormait sous la passerelle a été renversé ; au matin, la marée avait emporté son œuvre et la moitié des traces.","Sa poche contenait une lettre de refus signée d'un jury, pliée et repliée dix fois.","Trois personnes ont passé le pont cette nuit-là : les relevées de péage disent lesquelles."],
-cast:[{name:"Évariste Quinquenau",role:"Le brother de la victime",hat:"cap",look:"Les mêmes mains creusées par le même sable, une colère lente à voix basse.",sign:"un blouson de toile délavée",mark:"E.Q.-9"},
+cast:[{name:"Évariste Quinquenau",role:"Le frère de la victime",hat:"cap",look:"Les mêmes mains creusées par le même sable, une colère lente à voix basse.",sign:"un blouson de toile délavée",mark:"E.Q.-9"},
 {name:"Mme de Brézolles",role:"Présidente du salon",hat:"bun",look:"Une ombrelle même la nuit, un carton d'invitation dupliqué, une voix d'évêché.",sign:"une ombrelle à manche courbé",mark:"J.B.-3"},
 {name:"Tancrède Vasl",role:"Le balayeur de quais",hat:"fedora",look:"Un balai et une pousse, des godillons de toile, le mal de dos des aubes.",sign:"une lanterne à clé de voûte",mark:"T.V.-15"}],
 docTitle:"Lettre de refus pliée en dix",docSrc:"Sortie de la poche déchirée",
-epi:"{c} a plié devant la lettre repliée, sauvée de la marée. {mot} Le sculpteur s'en sort : deux côtes et l'organe desかり, l'œuvre est perdue, refaite au printemps."},
+epi:"{c} a plié devant la lettre repliée, sauvée de la marée. {mot} Le sculpteur s'en sort : deux côtes fêlées, l'œuvre est perdue, refaite au printemps."},
 {id:"rotative",uni:"presse",title:"Le tirage de minuit",tag:"Le standard ne répond plus, la rotative tourne, un rédacteur de folio manquant.",place:"Imprimerie de la Dépêche de l'Est",night:"Nuit du 30 novembre",diff:3,key:"la salle des linotypes",alt:"le service des corrections",
 brief:["00h55. Le standard du journal ne répond plus depuis vingt-deux minutes, la une est bouclée, la rotative attend.","Le rédacteur de la page 3 a disparu avec son folio, laissant la place à un texte déjà composé.","L'encre des corrections porte deux mains : celle du service et une autre, plus appuyée."],
 cast:[{name:"Ghislaine Aubertin",role:"La correctrice en chef",hat:"bun",look:"Un stylo rouge derrière l'oreille, des lunettes à chaînette, la crainte des coquilles.",sign:"une chaînette de lunettes en poils",mark:"G.A.-12"},
@@ -1213,20 +1229,20 @@ cast:[{name:"Ghislaine Aubertin",role:"La correctrice en chef",hat:"bun",look:"U
 docTitle:"Folio de la page 3",docSrc:"Composé d'une main, signé d'une autre",
 epi:"{c} a reconnu son encre, plus appuyée que la sienne. {mot} Le rédacteur a été retrouvé endormi dans les bobines, vivant, la une est sortie à l'heure."},
 {id:"pav",uni:"autre",title:"La guérite du vétérinaire",tag:"Une pension canine saccagée, un chien d'aveugle disparu, une fenêtre ouverte du dedans.",place:"Pension des Trois-Loups, Croissy",night:"Nuit du 2 décembre",diff:3,key:"la chatterie du fond",alt:"la salle de gymnastique",
-brief:["03h20. Le gardien de la pension a été retrouvé sanglé dans sa propre laisse ; les seize box sont vides sauf un.","Le chien d'aveugle d'un voisin a disparu, mais sa laisse a été retrouvée bouclée à l'intérieur du box.","La fenêtre du fond s'ouvre du dedans : le jas de fer est intact, repeint récemment."],
+brief:["03h20. Le gardien de la pension a été retrouvé endormi dans la remise, un flacon de chloroforme vide à ses pieds ; les seize box sont vides sauf un.","Le chien d'aveugle d'un voisin a disparu, mais sa laisse a été retrouvée bouclée à l'intérieur du box.","La fenêtre du fond s'ouvre du dedans : le jas de fer est intact, repeint récemment."],
 cast:[{name:"Berthe Saguet",role:"La gérante de la pension",hat:"bun",look:"Un trousseau de sifflets, des croquettes dans les poches, la peur des courants d'air.",sign:"un trousseau de sifflets argentés",mark:"B.S.-10"},
 {name:"Firmin Deletang",role:"Le garçon de nuit",hat:"cap",look:"Des bottes cirées, une laisse double à l'épaule, le sommeil des jeunes gens.",sign:"une laisse double de cuir tressé",mark:"F.D.-14"},
 {name:"Mme Louvier",role:"La cliente du lévrier",hat:"none",look:"Des gants de daim, un compte d'écurie ouvert, l'inquiétude feinte des riches.",sign:"des gants de daim beurre",mark:"H.L.-7"}],
 docTitle:"Cahier de pension de la nuit",docSrc:"Tenu d'une main dérapée",
 epi:"{c} a avoué devant le jas repeint, la fenêtre qui mentait. {mot} Les seize bêtes ont été retrouvées au petit matin dans le gymnase, décontenancées mais rondes."},
-{id:"morgue",uni:"autre",title:"Le tiroir 12 de la morgue",tag:"Un inscription effacée à l'acide, un diaphragme de piano, un veuf somnambule.",place:"Morgue municipale, salle des diaphragmes",night:"Nuit du 7 janvier",diff:3,key:"la salle des tiroirs",alt:"la chapelle ardente",
-brief:["04h45. Un corps a changé de tiroil sans que le registre ne change de main ; l'étiquette du tiroir 12 porte un nom brûlé à l'acide.","Le veuf du corps voisin jure qu'on vient lui parler la nuit, mais ne se réveille jamais au bon moment.","Le piano mécanique de la chapelle joue depuis deux nuits un air que personne n'a demandé."],
+{id:"morgue",uni:"autre",title:"Le tiroir 12 de la morgue",tag:"Une inscription effacée à l'acide, un diaphragme de piano, un veuf somnambule.",place:"Morgue municipale, salle des diaphragmes",night:"Nuit du 7 janvier",diff:3,key:"la salle des tiroirs",alt:"la chapelle ardente",
+brief:["04h45. Un corps a changé de tiroir sans que le registre ne change de main ; l'étiquette du tiroir 12 porte un nom brûlé à l'acide.","Le veuf du corps voisin jure qu'on vient lui parler la nuit, mais ne se réveille jamais au bon moment.","Le piano mécanique de la chapelle joue depuis deux nuits un air que personne n'a demandé."],
 cast:[{name:"Odile Fauquembergue",role:"La garde de nuit",hat:"bun",look:"Un trousseau de clés comptées deux fois, une lanterne sourde, la toux des salles froides.",sign:"une lanterne sourde de laiton",mark:"O.F.-16"},
 {name:"Pertinax Lefranc",role:"L'embaumeur",hat:"fedora",look:"Des mains de cire, un tablier de toile cirée, l'odeur du formol.",sign:"un tablier de toile cirée",mark:"P.L.-1"},
 {name:"Bérangère Hout",role:"L'organiste de la chapelle",hat:"none",look:"Des doigts gantés de noir, un métronome de poche, la vue basse des partitions.",sign:"des gants de fil noir",mark:"B.H.-20"}],
 docTitle:"Feuille de service des tiroirs",docSrc:"Rongée sur un seul nom",
 epi:"{c} a avoué devant la cire des mains. {mot} Le corps est restitué à sa famille, le piano démonté, l'acide retrouvé dans le carnet du veuf."},
-{id:"canyon",uni:"mer",title:"Le fanal de la pointe",tag:"Un feu de signalisation déréglé, une barque échouée, un saumon sans étiquette.",place:"Pointe du Van, encre de Golfe",night:"Nuit du 28 février",diff:3,key:"la table des fanals",alt:"la vigne du gardien",
+{id:"canyon",uni:"mer",title:"Le fanal de la pointe",tag:"Un feu de signalisation déréglé, une barque échouée, un saumon sans étiquette.",place:"Pointe du Van, ancre de Golfe",night:"Nuit du 28 février",diff:3,key:"la table des fanals",alt:"la vigne du gardien",
 brief:["23h05. Le fanal rouge de la pointe a clignoté trois fois au lieu d'une, un chaland s'est échoué sur les roches neuves.","Le gardien jure n'avoir touché ni la lampe ni la manivelle, ses sabots étaient sur la table.","Dans la barque, un saumon argenté et étiqueté d'un nom d'hôtel de la côte."],
 cast:[{name:"Yves Tréguer",role:"Le gardien du fanal",hat:"cap",look:"Des sabots de bois, une pipe éteinte, cinquante ans de falaises dans les yeux.",sign:"une pipe de bruyère noire",mark:"Y.T.-22"},
 {name:"Gwenaëla Priou",role:"La gérante de l'hôtel",hat:"bun",look:"Un tablier de soie sur une robe de laine, un livre de comptes d'huîtres, la voix mielleuse.",sign:"un tablier de soie marine",mark:"G.P.-23"},
@@ -1240,7 +1256,7 @@ cast:[{name:"Frisette Delorme",role:"Ombrelle du cabaret",hat:"bun",look:"Des fa
 {name:"Ninon Sabran",role:"La loupiote du vestiaire",hat:"none",look:"Des bagues à tous les doigts, un châle de dentelle, la mémoire des paletots.",sign:"des bagues superposées",mark:"N.S.-27"}],
 docTitle:"Feuille de réservations pliée",docSrc:"Dépliée sous la table bleue",
 epi:"{c} a plaidé l'accident, mais l'œillet était dans sa poche. {mot} Le chansonnier retrouve sa voix en trois semaines, le cabaret change de propriétaire."},
-{id:"rame",uni:"rail",title:"Le fourgon postal 608",tag:"Un sac de lettres scellé, une ampoule grillée, un agent parti à l'arrêt fantôme.",place:"Ligne Paris-Belfort, fourgon 608",night:"Nuit du 11 octobre",diff:3,key:"le fourgon postal",alt:"le poste de aiguillage",
+{id:"rame",uni:"rail",title:"Le fourgon postal 608",tag:"Un sac de lettres scellé, une ampoule grillée, un agent parti à l'arrêt fantôme.",place:"Ligne Paris-Belfort, fourgon 608",night:"Nuit du 11 octobre",diff:3,key:"le fourgon postal",alt:"le poste d'aiguillage",
 brief:["02h15. Le fourgon postal 608 s'est arrêté sept minutes à un arrêt fermé depuis dix ans, sans ordre de marche.","À la reprise, un sac de lettres scellées manquait ; l'ampoule du plafond était grillée, l'huile du signal brûlée.","Trois agents accompagnaient le fourgon ; un seul connaissait l'arrêt fantôme et son aiguilleur de garde."],
 cast:[{name:"Anatole Bricole",role:"Le chef de train",hat:"fedora",look:"Une lorgnette de service, un carnet de marche, la barbe fleurie des anciens.",sign:"une lorgnette de service",mark:"A.B.-28"},
 {name:"Hortense Bouillaud",role:"L'agent des postes",hat:"bun",look:"Des doigts de cire à cacheter, un tablier de tri, la peur des lettres mortes.",sign:"un tablier de tri beige",mark:"H.B.-29"},
@@ -1251,11 +1267,11 @@ epi:"{c} a rendu le sac au matin, scellé neuf et vide. {mot} Les lettres dormai
 brief:["01h50. Le clerc de l'étude a surpris une lumière au coffre ; la minute d'un legs grattée d'un stylet chauffé.","Le stylet a été retrouvé nettoyé, encore tiède, dans l'encrier de la salle des clients.","La clientèle du soir tenait sur trois noms : un frère, une nièce, un créancier."],
 cast:[{name:"Maître Achille Pontois",role:"Le notaire",hat:"fedora",look:"Une robe de chambre repassée, une tabatière d'écaille, la peur des responsabilités.",sign:"une tabatière d'écaille",mark:"A.P.-31"},
 {name:"Marthe Pontois",role:"Sa sœur cadette",hat:"bun",look:"Un chapelet au poignet, un livre de comptes ménagères, la douceur des crochets.",sign:"un chapelet au poignet",mark:"M.P.-32"},
-{name:"Japhet Colomb",role:"Le créancier patients",hat:"none",look:"Des bottines vernies, une chemise de papier marbré, le sourire des intérêts composés.",sign:"une chemise marbrée sous le bras",mark:"J.C.-33"}],
+{name:"Japhet Colomb",role:"Le créancier patient",hat:"none",look:"Des bottines vernies, une chemise de papier marbré, le sourire des intérêts composés.",sign:"une chemise marbrée sous le bras",mark:"J.C.-33"}],
 docTitle:"Minute du legs grattée",docSrc:"Tirée du coffre au matin",
 epi:"{c} a avoué devant le stylet tiède. {mot} La minute a été rétablie sur le double, le legs tient, l'étude change de clerc."},
 {id:"estaminet",uni:"presse",title:"La carte de l'estaminet",tag:"Une affiche promettant un faux concours, un chien dressé, des fermiers en grève.",place:"Estaminet du Village, Flandre",night:"Nuit du 25 février",diff:2,key:"la carte gourmande encadrée",alt:"la salle des fumeurs",
-brief:["21h30. L'affiche du grand concours de tartes promise à l'estaminet promettait un prix qui n'existait pas, et les fermiers l'ont su.","Sur la carte encadrée, une Addition de prix à la craie grasse, corrigée trois fois dans la nuit.","Le chien de l'estaminet a aboyé sans discontinuer de 21h à 21h40, puis plus rien."],
+brief:["21h30. L'affiche du grand concours de tartes promise à l'estaminet promettait un prix qui n'existait pas, et les fermiers l'ont su.","Sur la carte encadrée, une addition de prix à la craie grasse, corrigée trois fois dans la nuit.","Le chien de l'estaminet a aboyé sans discontinuer de 21h à 21h40, puis plus rien."],
 cast:[{name:"Philomène Caudron",role:"La patronne",hat:"bun",look:"Un torchon sur l'épaule, des mains à alliance d'or, la peur des fuitements.",sign:"un torchon à carreaux",mark:"P.C.-34"},
 {name:"Alidor Bracq",role:"Le beau-frère brasseur",hat:"cap",look:"Un gilet de velours côtelé, un bonnet de nuit, la rancune des banquets.",sign:"un gilet de velours côtelé",mark:"A.B.-35"},
 {name:"Mme Vermeulen",role:"La fermière modèle",hat:"none",look:"Un châle de laine épaisse, un panier d'œufs, la force des femmes debout depuis 4 h.",sign:"un panier d'osier tressé",mark:"C.V.-36"}],
@@ -1267,8 +1283,8 @@ cast:[{name:"Baptiste Lestage",role:"Le patron de la péniche",hat:"cap",look:"U
 {name:"Angèle Lestage",role:"Sa femme de bord",hat:"bun",look:"Un foulard de soie pilée, des bottines à talon bas, les comptes du lest dans la tête.",sign:"un foulard de soie pilée",mark:"A.L.-38"},
 {name:"Walter Grunwald",role:"L'acheteur de gravillon",hat:"fedora",look:"Des chaussures trop propres, un agenda de cuir, l'accent du Nord mélangé de fleuve.",sign:"un agenda de cuir brun",mark:"W.G.-39"}],
 docTitle:"Carnet de lest et d'escale",docSrc:"Écrit à genoux dans la cale",
-epi:"{c} a avoué devant la plaque de cuivre. {mot} Le lest est revenu à son bord, l'Adège file droit, la chatte a gardé ses chatons dans le coffre."},
-{id:"aquarium",uni:"mer",title:"Le bassin des hippocampes",tag:"Un gardien de nuit garrotté, un garde-robe d'institutrice, une otarie coquine.",place:"Aquarium de la porte Dorée",night:"Nuit du 4 avril",diff:2,key:"la salle des hippocampes",alt:"la réserve du vétérinaire",
+epi:"{c} a avoué devant la plaque de cuivre. {mot} Le lest est revenu à son bord, l'Adèle file droit, la chatte a gardé ses chatons dans le coffre."},
+{id:"aquarium",uni:"mer",title:"Le bassin des hippocampes",tag:"Un gardien de nuit garrotté, un tablier d'institutrice, une otarie qui siffle trois airs.",place:"Aquarium de la porte Dorée",night:"Nuit du 4 avril",diff:2,key:"la salle des hippocampes",alt:"la réserve du vétérinaire",
 brief:["02h35. Le gardien de nuit a été retrouvé garrotté au tuyau d'arrosage ; il a vu une ombre à tablier de toile grise.","L'otarie du bassin central a appris à siffler trois airs, elle ne sifflait pas deux jours avant.","La réserve du vétérinaire manque d'un flacon marqué d'une croix verte, vidé et rincé."],
 cast:[{name:"Mlle Corbrion",role:"L'institutrice de dessin",hat:"bun",look:"Un tablier de toile grise, des craies de couleur, l'autorité des salles de classe.",sign:"un tablier de toile grise",mark:"R.C.-40"},
 {name:"Falco Nuñez",role:"Le soigneur d'otaries",hat:"cap",look:"Des bottes de caoutchouc, un sifflet d'appoint, des poissons dans la poche.",sign:"des bottes de caoutchouc vertes",mark:"F.N.-41"},
@@ -1279,14 +1295,14 @@ epi:"{c} a avoué devant le flacon rincé. {mot} Le gardien s'est remis de sa pe
 brief:["23h50. La modèle s'est endormie pendant la pose longue ; au réveil, le paravent renversé et trois esquisses brûlées dans le poêle.","Dans les cendres, un coin de papier portant une signature contresignée, et l'odeur d'huile de lin.","Le modèle dormait sous bonne garde d'un chien qui n'a pas aboyé, et le chien connaissait le coupable."],
 cast:[{name:"Marceline Heurteloup",role:"La modèle au chien",hat:"none",look:"Un peignoir de basin, un chien d'arrêt couché aux pieds, des mains de duchesse fatiguée.",sign:"un peignoir de basin blanc",mark:"M.H.-43"},
 {name:"Émile Zibeline",role:"Le maître de l'atelier",hat:"fedora",look:"Une blouse de peintre tachée de rose, une toile à demi tournée, des dettes au fournisseur.",sign:"une blouse tachée de rose",mark:"E.Z.-44"},
-{name:"Louise Bécamel",role:"La marchande de couleurs",hat:"bun",look:"Un tablier d'épicerie fine, un carnet de fournisseurs, le flair des toiles volées.",sign:"un carnet de fournisseurs relietoile",mark:"L.B.-45"}],
+{name:"Louise Bécamel",role:"La marchande de couleurs",hat:"bun",look:"Un tablier d'épicerie fine, un carnet de fournisseurs, le flair des toiles volées.",sign:"un carnet de fournisseurs relié toile",mark:"L.B.-45"}],
 docTitle:"Esquisse brûlée au coin signé",docSrc:"Pêchée des cendres du poêle",
 epi:"{c} a avoué devant la signature contresignée. {mot} Les esquisses sont refaites de mémoire, le chien n'aboie plus la nuit, l'atelier tourne."},
 {id:"brise",uni:"rail",title:"La rame 402 non déraillée",tag:"Un aiguillage bloqué à la fourchette, une brise-glace de locomotive, un mécano poète.",place:"Triage de Villeneuve, poste B",night:"Nuit du 8 novembre",diff:3,key:"la voie de garage 7",alt:"le poste d'aiguillage B",
 brief:["03h15. L'aiguillage de la fourchette a été trouvé bloqué sur la voie morte ; la rame 402 est passée en freinant sans savoir.","Le nez de la locomotive porte un coup de brise-glace, et la fourchette a été forcée à la pince-monseigneur.","Un mécano dormant dans la voie 7 jure avoir écrit un poème sur la rame 402, la nuit même."],
 cast:[{name:"Dieudonné Marchal",role:"L'aiguilleur du poste B",hat:"cap",look:"Un chandail à col roulé, une lampe de poche à main, l'oreille des aiguillages.",sign:"une lampe de poche nickelée",mark:"D.M.-46"},
-{name:"Adrienne Gommé",role:"La conductrice de la rame",hat:"none",look:"Une vareuse de service, des gants de fil, la fatigue des Heures de nuit comptées.",sign:"une écharpe de laine des rails",mark:"A.G.-47"},
-{name:"Tanios Kefalas",role:"Le mécano poète",hat:"fedora",look:"Une salopette lavée de frais, un carnet de vers de septAns, des mains bleues de graisse.",sign:"un carnet de vers relié corde",mark:"T.K.-48"}],
+{name:"Adrienne Gommé",role:"La conductrice de la rame",hat:"none",look:"Une vareuse de service, des gants de fil, la fatigue des heures de nuit comptées.",sign:"une écharpe de laine des rails",mark:"A.G.-47"},
+{name:"Tanios Kefalas",role:"Le mécano poète",hat:"fedora",look:"Une salopette lavée de frais, un carnet de vers de sept ans, des mains bleues de graisse.",sign:"un carnet de vers relié corde",mark:"T.K.-48"}],
 docTitle:"Feuille d'aiguillage de la nuit",docSrc:"Épinglée au poste B",
 epi:"{c} a avoué devant la pince retrouvée sous le bordereau. {mot} La rame est repartie au matin, le poème a paru dans la gazette de la gare, personne n'a déraillé."}];
 var CRY={
@@ -1300,7 +1316,7 @@ var GLYPHS=[["▲","▼","◆","●","■","★","✚","✦","♠","♦","✖","
 var GSETS=[{p:["Léonie","Camille","Auguste"],l:["Loge 2","Coulisse","Caisse"],t:["20h42","20h46","20h49"]},{p:["Aubry","Nina","Radek"],l:["Cabine 4","Quai","Dépôt"],t:["23h30","23h55","00h20"]},{p:["Piero","Camille","Viktor"],l:["Couchette 12","Cabine tête","Machine"],t:["23h20","00h40","01h30"]},{p:["Irène","Simon","Hélène"],l:["Réserve","Atelier","Salon"],t:["21h40","22h15","22h50"]}];
 var SCENES=["quai","phare","metro","atelier","theatre","train","biblio","ruelle"];
 var POOL=["taquin","chrono","lights","memory","balance","grille","rings","scelles","revelateur","empreinte","onde"];
-var PMETA={taquin:{n:"Photographie déchirée",k:"image",d:"Un cliché retrouvé en neuf morceaux. Quelqu'un a voulu qu'on ne le regarde pas."},chrono:{n:"Main courante déchirée",k:"book",d:"Cinq fragments de registre arrachés et mélangés. Les heures ont été effacées."},lights:{n:"Tableau électrique",k:"bolt",d:"Seize veilleuses éteintes. Chaque interrupteur bascule aussi ses voisines."},memory:{n:"Microfiches du bureau",k:"copy",d:"Huit paires de tampons colorés, mélangées par les premiers secours."},balance:{n:"Jetons de consigne",k:"scale",d:"Huit jetons, un contrefait plus léger. Trois pesées au maximum."},grille:{n:"Registre des présences",k:"users",d:"Trois personnes, trois postes, trois heures. Les témoignages se croisent."},rings:{n:"Le comparateur",k:"safe",d:"Trois molettes, trois degrés secrets. Dix secondes par molette."},scelles:{n:"Les scellés",k:"lock",d:"Quatre goupilles visibles, une seule active à la fois."},revelateur:{n:"Le révélateur",k:"aperture",d:"Trois bains, trois réglages. Le cliché doit apparaître juste."},empreinte:{n:"L'empreinte",k:"finger",d:"Neuf tampons colorés et sonores. Quatre manches à reproduire."},onde:{n:"L'onde spectrale",k:"wave",d:"Cale fréquence, amplitude et phase sur la cible. Accord à tenir une seconde."},crypto:{n:"Note chiffrée",k:"pen",d:"Un message en symboles. Le labo offre une lettre ; Vasseur facture le reste."},mastermind:{n:"Coffret scellé",k:"lock",d:"Un casier à quatre chiffres distincts protège ce qu'on n'a pas jeté."},picross:{n:"Picross du coffre",k:"grid",d:"Dix sur dix : une image cachée que seuls les chiffres révèlent."},pipes:{n:"Canalisations scellées",k:"shuffle",d:"Fais tourner les conduits : l'eau doit joindre l'entrée à la sortie."}};
+var PMETA={taquin:{n:"Photographie déchirée",k:"image",d:"Un cliché retrouvé en neuf morceaux. Quelqu'un a voulu qu'on ne le regarde pas."},chrono:{n:"Main courante déchirée",k:"book",d:"Cinq fragments de registre arrachés et mélangés. Les heures ont été effacées."},lights:{n:"Tableau électrique",k:"bolt",d:"Seize veilleuses éteintes. Chaque interrupteur bascule aussi ses voisines."},memory:{n:"Microfiches du bureau",k:"copy",d:"Huit paires de tampons colorés, mélangées par les premiers secours."},balance:{n:"Jetons de consigne",k:"scale",d:"Huit jetons, un contrefait plus léger. Trois pesées au maximum."},grille:{n:"Registre des présences",k:"users",d:"Trois personnes, trois postes, trois heures. Les témoignages se croisent."},rings:{n:"Le comparateur",k:"safe",d:"Trois molettes, trois degrés secrets. Dix secondes par molette."},scelles:{n:"Les scellés",k:"lock",d:"Quatre goupilles visibles, une seule active à la fois."},revelateur:{n:"Le révélateur",k:"aperture",d:"Trois bains, trois réglages. Le cliché doit apparaître juste."},empreinte:{n:"L'empreinte",k:"finger",d:"Neuf tampons colorés et sonores. Quatre manches à reproduire."},onde:{n:"L'onde spectrale",k:"wave",d:"Cale fréquence, amplitude et phase sur la cible. Accord à tenir une seconde."},crypto:{n:"Note chiffrée",k:"pen",d:"Un message en symboles. Le labo offre une lettre ; Vasseur facture le reste."},mastermind:{n:"Coffret scellé",k:"lock",d:"Un casier à quatre chiffres distincts protège ce qu'on n'a pas jeté."},picross:{n:"Picross du coffre",k:"grid",d:"Huit sur huit : une image cachée que seuls les chiffres révèlent."},pipes:{n:"Canalisations scellées",k:"shuffle",d:"Fais tourner les conduits : l'eau doit joindre l'entrée à la sortie."}};
 var NEUTRAL_TITLES=["Feuille volante","Pièce annexe","Copie carbone","Feuillet corné","Note de service","Bordereau","Extrait du jour","Fiche de suivi","Annexe au procès-verbal","Feuille de garde","Cahier ouvert","Bloc-notes","Chemise bleue","Sous-chemise","Feuille froissée","Papier pelure","Double exemplaire","Note agrafée","Feuille d'angle","Carnet de poche","Feuillet détaché","Note au crayon","Feuille quadrillée","Bande de papier"];
 var LEAD_INS=["Sur le feuillet, on lit encore : ","Le document porte, d'une main sûre : ","Une ligne ressort du gris du papier : ","À mi-hauteur, cette mention, tracée à la hâte : ","En marge, quelqu'un a noté de travers : ","Le papier porte, d'une autre main que la sienne : ","Au recto, on distingue à peine : ","Sous la rature, il reste, tenace : "];
 var TAIL_INS=[" C'est tracé d'une main pressée, qui tremblait en fin de ligne."," Le reste de la ligne est illisible — ou l'on a voulu qu'il le soit."," Rien d'autre ne suit, et ce rien même pèse."," L'encre a bavé sur la fin, comme si la main s'était levée vite."," La suite du feuillet est blanche, d'un blanc qui n'apaise rien."," Personne n'a contresigné, et chacun avait sa raison."," Le papier est corné à cet endroit : on y est revenu souvent."," Une tache masque la fin de la phrase — elle s'arrête net."];
@@ -1556,7 +1572,7 @@ var docs=[{id:"dA",title:fillS(D.docTitle,ctx),source:D.docSrc,style:"serif",par
 {id:"dC",title:"Recueil des dépositions",source:"Trois dépositions écrites",style:"serif",paras:shuf(r,dC)}];
 /* saisies du laboratoire : preuves versées en interrogatoire, une seule fois chacune, 4 au maximum */
 var saisiePool=shuf(r,clues.filter(function(c){return c.kind==="lab";})).filter(function(c){return c.id!=="L"+spine.k;});
-var saisies=[],saisieCount=0,saisieMax=4;
+var saisies=[],saisieCount=0,saisieMax=(DIFFS[dk]&&DIFFS[dk].sais)||4;
 cast.forEach(function(s,k){
 var n=Math.min(ri(r,1,2),saisieMax-saisieCount),mine=[];
 while(mine.length<n&&saisiePool.length)mine.push(saisiePool.shift());
@@ -1587,7 +1603,6 @@ qa.push({q:"Que pensez-vous de ce relevé du labo ?",a:parts});}
 else qa.push({q:"Que pensez-vous de ce relevé du labo ?",a:["On ne m'a soumis aucun relevé."," Revenez quand vous aurez quelque chose à me montrer."]});
 return{id:"s"+k,name:s.name,role:s.role,hat:s.hat,look:s.look,sign:s.sign,mark:s.mark,alibi:s._oral,hourHidden:s._hidden,motive:motives[k],qa:qa};});
 /* réparer les ids texte des déductions method (interrogatoire) */
-ded.forEach(function(d){if(byId[d.a]&&!byId[d.a])d.a=d.a;});
 var crit=ded.filter(function(d){return d.tpl===spine.k;})[0],critPiece=pieces[3];
 for(var pi=0;pi<pieces.length;pi++)if(pieces[pi].unlocks.indexOf(crit.b)>=0)critPiece=pieces[pi];
 var mo=shuf(r,motives.concat(shuf(r,MOTIVES.filter(function(m){return motives.indexOf(m)<0;})).slice(0,3)));var mi=mo.indexOf(motives[ci]);if(mi<0)mi=0;
@@ -1604,16 +1619,16 @@ var ARCH=load("arch",[]);if(!Array.isArray(ARCH))ARCH=[];
 var META=load("meta",{deck:[],recent:[],plays:0,cases:0,games:{},types:{},closed:{},extracts:0,trained:{}});
 if(!META||typeof META!=="object")META={deck:[],recent:[],plays:0,cases:0,games:{},types:{},closed:{},extracts:0,trained:{}};
 ["deck","recent"].forEach(function(k){if(!Array.isArray(META[k]))META[k]=[];});
-["games","types","closed","trained"].forEach(function(k){if(!META[k]||typeof META[k]!=="object")META[k]={};});
+["games","types","closed","trained","records","recordsTrain","recF","gamePlays","decorSet","docDecorSet"].forEach(function(k){if(!META[k]||typeof META[k]!=="object"||Array.isArray(META[k]))META[k]={};});
 ["plays","cases","extracts","playsTotal","days"].forEach(function(k){if(typeof META[k]!=="number")META[k]=0;});
-var MNUM=["closedn","stars","bestScore","fastClose","dailyStreak","dailyLast","replays","creux","fullReads","docsRead","nightOwl","grayed","docDecors","perfectDocs","streakPerfectDocs","fastDoc","noWastedOpen","f100","f85","labs","deds","fullDeds","blinds","deadFils","links","mordokus","reqFirsts","reqStreak","fastReq","accuses","wrongs","merit","totalScore","bonuses","zeroScore","negScore","calls","vasseur","fullTalks","talkedAll","hashOK","questions","ach15run","lucky3","perfectCases","morningTrain","deepNight","fri13","jan1","oct31","feb14","jul14","dec25","hours","clicks","hints","noHint20","precise","exact3prec","sameDecor10","skeptic","callEverything3","idle2min","wrongStreak10","tripleFast","grandSlam","decorsIn22","archOpens","helpOpens","firstWeigh","fastLights","fastMordoku","waveFirst","firstTryBox","palace10","uniqueDecors","readNoUse","ghost10","tenInDay","fiftyWeek","st3Streak5","st3Streak10","helpAlways","fastEmpreinte","twoFast","a4am","blindAccuse","comeback","got200","intuBought","precBought","tokensUsed","trainings","days","hoursPlayed"];
+var MNUM=["closedn","stars","bestScore","fastClose","dailyStreak","dailyLast","replays","creux","fullReads","docsRead","nightOwl","grayed","docDecors","perfectDocs","streakPerfectDocs","fastDoc","noWastedOpen","f100","f85","labs","deds","fullDeds","blinds","deadFils","links","mordokus","reqFirsts","reqStreak","fastReq","accuses","wrongs","merit","totalScore","bonuses","zeroScore","negScore","calls","vasseur","fullTalks","talkedAll","hashOK","questions","ach15run","lucky3","perfectCases","morningTrain","deepNight","fri13","jan1","oct31","feb14","jul14","dec25","hours","clicks","hints","noHint20","precise","exact3prec","sameDecor10","skeptic","callEverything3","idle2min","wrongStreak10","tripleFast","grandSlam","decorsIn22","archOpens","helpOpens","firstWeigh","fastLights","fastMordoku","waveFirst","firstTryBox","palace10","uniqueDecors","readNoUse","ghost10","tenInDay","fiftyWeek","st3Streak5","st3Streak10","helpAlways","fastEmpreinte","twoFast","a4am","blindAccuse","comeback","got200","intuBought","precBought","tokensUsed","trainings","days","hoursPlayed","fastestClose","bestSt3Streak","bestReqStreak","okStreak","bestOkStreak"];
 MNUM.forEach(function(k){if(typeof META[k]!=="number")META[k]=0;});
 if(!META.typeCount||typeof META.typeCount!=="object")META.typeCount={};
 var ACHS=load("ach",{got:{},merit:0});if(!ACHS||typeof ACHS!=="object")ACHS={got:{},merit:0};
 if(!ACHS.got||typeof ACHS.got!=="object")ACHS.got={};if(typeof ACHS.merit!=="number")ACHS.merit=0;
 var RUN=null,CASE=null,labTab="pieces",BA=null,CV=[],achRef=null,logFilter="all";
 SND.muted=!SET.sound;
-function D(){return DIFFS[SET.diff]||DIFFS.inspecteur;}
+function D(){return DIFFS[(RUN&&RUN.diff)||SET.diff]||DIFFS.inspecteur;}
 function saveMeta(){save("meta",META);}function saveRun(){save("run",RUN);}function achN(){return Object.keys(ACHS.got).length;}
 function refill(){var d=shuf(rng((Date.now()^Math.floor(Math.random()*4294967295))>>>0),DECORS.map(function(x){return x.id;}));
 if(META.recent.length&&d[0]===META.recent[0]&&d.length>1){var j=1+Math.floor(Math.random()*(d.length-1)),t=d[0];d[0]=d[j];d[j]=t;}META.deck=d;}
@@ -1633,16 +1648,21 @@ function notesFor(s){return CASE.deductions.filter(function(d){return RUN.ded.in
 function dProg(d){var t=0,g=0;(d.paras||[]).forEach(function(p){p.forEach(function(s){if(s&&typeof s==="object"&&s.c){t++;if(RUN.found.indexOf(s.c)>=0)g++;}});});return{total:t,got:g};}
 function qProg(){var t=0,g=0;CASE.suspects.forEach(function(s){s.qa.forEach(function(q){q.a.forEach(function(x){if(x&&typeof x==="object"&&x.c){t++;if(RUN.found.indexOf(x.c)>=0)g++;}});});});return{total:t,got:g};}
 function logLine(k,t){if(!RUN)return;RUN.log.unshift({t:Date.now(),k:k,x:t});if(RUN.log.length>170)RUN.log.length=170;saveRun();if(RUN.tab==="carnet")renderView();}
-function addScore(n,c){RUN.score=Math.max(0,RUN.score+n);RUN.pts[c]=(RUN.pts[c]||0)+n;saveRun();renderTop();}
+function addScore(n,c){RUN.raw=(RUN.raw||0)+n;RUN.score=Math.max(0,RUN.score+n);RUN.pts[c]=(RUN.pts[c]||0)+n;saveRun();renderTop();}
 function addPen(n,c,reason){RUN.pts[c]=(RUN.pts[c]||0)-n;RUN.penalties=(RUN.penalties||0)+1;saveRun();renderTop();}
 function fPts(){return{lab:0,txt:0,ded:0,acc:0,bonus:0,pen:0};}
 function fStats(){return{extracts:0,creux:0,hints:0,precise:0,calls:0,mFails:0,dead:0,rolls:0};}
 function newRun(did,o){o=o||{};var seed=o.seed!=null?o.seed:(Date.now()^Math.floor(Math.random()*4294967295))>>>0;var seq;
 if(o.daily)seq=hash("minuit"+todayKey())%997;else{META.cases++;seq=META.cases;saveMeta();}
-CASE=buildCase(did,seed,SET.diff,seq);
+CASE=buildCase(did,seed,SET.diff,seq);var nd=DIFFS[SET.diff]||DIFFS.inspecteur;
+/* décors visités, décor répété, Palace, vingt-deux décors en vingt-deux nuits consécutives */
+META.decorSet=META.decorSet||{};META.decorSet[did]=1;META.uniqueDecors=Object.keys(META.decorSet).length;
+var dr=META.decorRepeat||{id:"",n:0};if(dr.id===did)dr.n++;else dr={id:did,n:1};META.decorRepeat=dr;if(dr.n>=10)bump("sameDecor10",1);
+if(did==="palace")bump("palace10",1);
+var tkD=todayKey(),ds=META.decorRun||{d:"",list:[]};if(ds.d!==tkD){var ydD=new Date(Date.now()-864e5),yTK=ydD.getFullYear()+"-"+(ydD.getMonth()+1)+"-"+ydD.getDate();if(ds.d!==yTK)ds={d:tkD,list:[]};ds.d=tkD;if(ds.list.length&&ds.list[ds.list.length-1]===did)ds.list=[];ds.list.push(did);if(ds.list.length>=22)bump("decorsIn22",1);}META.decorRun=ds;
 if(o.daily)bump("days",1);bump("playsTotal",1);
 var h=new Date().getHours();if(h===3)bump("deepNight",1);if(h>=4&&h<5)bump("a4am",1);
-RUN={v:2,decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},contextRead:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[],t0:Date.now()};
+RUN={v:2,decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:nd.intu,pre:nd.pre},pieces:{},raw:0,docCreux:{},readDocs:{},grayedDocs:{},flags:{},helpSec:0,labDurs:[],extTimes:[],lastAct:Date.now(),found:[],ded:[],pos:{},log:[],asked:{},read:{},contextRead:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[],t0:Date.now()};
 logLine("sys","Ouverture du dossier « "+CASE.title+" » ("+CASE.code+").");saveRun();renderAll();scanAch();}
 function resume(){var r=load("run",null);
 if(!r||r.v!==2||!DECORS.some(function(d){return d.id===r.decor;})){newRun(nextDecor());return;}
@@ -1651,6 +1671,8 @@ RUN.tokens=Object.assign({intu:3,pre:1},RUN.tokens||{});if(!RUN.contextRead||typ
 ["newAch","found","ded","log"].forEach(function(k){if(!Array.isArray(RUN[k]))RUN[k]=[];});
 ["pieces","pos","asked","read"].forEach(function(k){if(!RUN[k]||typeof RUN[k]!=="object")RUN[k]={};});
 if(typeof RUN.dead!=="number")RUN.dead=0;if(typeof RUN.att!=="number")RUN.att=0;
+["docCreux","readDocs","grayedDocs","flags"].forEach(function(k){if(!RUN[k]||typeof RUN[k]!=="object")RUN[k]={};});
+["raw","helpSec"].forEach(function(k){if(typeof RUN[k]!=="number")RUN[k]=0;});["labDurs","extTimes"].forEach(function(k){if(!Array.isArray(RUN[k]))RUN[k]=[];});
 if(typeof RUN.score!=="number")RUN.score=0;if(!RUN.tab)RUN.tab="dossier";
 CASE=buildCase(RUN.decor,RUN.seed,RUN.diff||SET.diff,RUN.seq||0);
 RUN.found=RUN.found.filter(function(id){return !!CL(id);});RUN.ded=RUN.ded.filter(function(id){return !!DD(id);});
@@ -1992,14 +2014,15 @@ var ac=h("div",{class:"card"},h("div",{class:"kick",style:"color:var(--go)"},ic(
 h("div",{style:"display:flex;align-items:center;gap:11px;margin-top:9px"},h("b",{style:"font-family:var(--mo);font-size:22px;color:var(--go)"},achN()+"/"+ACH.length),
 h("span",{style:"font-family:var(--mo);font-size:9.5px;color:var(--ft);line-height:1.5"},fN(ACHS.merit)+" points de mérite",h("br"),(RUN.newAch||[]).length+" débloqué(s) cette nuit")),
 h("div",{class:"bar gold"},h("i",{style:"width:"+Math.round(achN()/ACH.length*100)+"%"})),
-h("div",{style:"margin-top:11px"},h("button",{class:"btn bG sm",onclick:vAch},ic("trophy",13),"Voir les succès")));
+h("div",{style:"margin-top:11px;display:flex;gap:7px;flex-wrap:wrap"},h("button",{class:"btn bG sm",onclick:vAch},ic("trophy",13),"Voir les succès"),h("button",{class:"btn bh sm",onclick:vStats},ic("grid",13),"Statistiques")));
 var tr=h("div",{class:"card note"},h("div",{class:"kick"},ic("flask",12),"Salle d'entraînement"),
-h("p",{},"Les douze épreuves du laboratoire et le Matoku, jouables hors enquête pour s'exercer et les tester une par une."),
+h("p",{},"Les quinze épreuves du laboratoire et le Matoku, jouables hors enquête pour s'exercer et les tester une par une."),
 h("button",{class:"btn bh",onclick:vPractice},ic("grid",14),"Ouvrir les mini-jeux"));
 var rl=h("div",{class:"card note"},h("div",{class:"kick"},ic("gauge",12),"Ce qui coûte des points"),
 h("p",{},"Extrait creux −"+Math.round(D().ext*D().pen)+" · fil infondé −"+Math.round(PEN_NONE*D().pen)+" · bonne paire mal qualifiée −"+Math.round(PEN_TYPE*D().pen)+" pts."),
-h("p",{},"Cryptographe −"+Math.round(CRY_COST*D().pen)+" · Matoku refusé −60 · réquisition rejetée −375 pts."),
-h("p",{style:"font-family:var(--mo);font-size:9.5px;color:#ff8d99;margin-top:6px;line-height:1.5"},"Le bureau ne pardonne plus le tâtonnement : chaque erreur coûte cinq fois plus cher qu'avant. Lis, croise, vérifie — puis clique. Une enquête réfléchie s'écrit avant de se jouer."),
+h("p",{},"Cryptographe −"+Math.round(CRY_COST*D().pen)+" · Matoku refusé −"+Math.round(60*D().pen)+" · réquisition rejetée −375 pts."),
+h("p",{style:"font-family:var(--mo);font-size:10px;color:var(--dm);margin-top:6px;line-height:1.5"},"Niveau « "+D().name+" » de cette affaire : pénalités ×"+D().pen+" · "+D().intu+" Intuition · "+D().pre+" Précise. Les seuils d'étoiles et les par d'agilité suivent le niveau."),
+h("button",{class:"btn bh sm",style:"margin-top:6px",onclick:vDiff},ic("gauge",12),"Changer de niveau"),
 h("span",{style:"font-family:var(--mo);font-size:10px;color:#ff8d99;display:block;margin-top:8px"},RUN.dead+" fil(s) mort(s) · "+fN(RUN.pts.pen||0)+" pts de pénalité"));
 var bn=null;
 if(RUN.closed&&RUN.verdict)bn=h("div",{class:"paper",style:"display:flex;align-items:center;gap:13px;margin-top:13px;padding:13px 17px;flex-wrap:wrap"},
@@ -2008,7 +2031,7 @@ h("div",{style:"flex:1;min-width:110px;font-family:var(--mo);font-size:11px;colo
 VIEW.append(h("section",{class:"dossier"},h("div",{},rep,bn),h("aside",{class:"side"},obj,tok,acc,ac,tr,rl)));}
 function passNode(s,docId){if(typeof s==="string")return document.createTextNode(s);
 if(s.ctx){var seen=!!(RUN.contextRead&&RUN.contextRead[s.ctx]);var cb=h("button",{class:"pass contextPass"+(seen?" got":""),type:"button",disabled:seen});cb.textContent=s.x;
-if(!seen)cb.addEventListener("click",function(ev){ev.preventDefault();if(!RUN.contextRead)RUN.contextRead={};RUN.contextRead[s.ctx]=true;saveRun();cb.classList.add("got");cb.disabled=true;var item=(CASE.contexts||[]).filter(function(x){return x.id===s.ctx;})[0];if(item)logLine("context","Élément de contexte consulté — « "+item.source+" ». À rapprocher des témoignages.");SND.fx("paper");toast("Note de contexte versée au carnet. Aucun point : elle sert au recoupement.","ok","journal");});return cb;}
+if(!seen)cb.addEventListener("click",function(ev){ev.preventDefault();if(!RUN.contextRead)RUN.contextRead={};RUN.contextRead[s.ctx]=true;saveRun();checkRead();cb.classList.add("got");cb.disabled=true;var item=(CASE.contexts||[]).filter(function(x){return x.id===s.ctx;})[0];if(item)logLine("context","Élément de contexte consulté — « "+item.source+" ». À rapprocher des témoignages.");SND.fx("paper");toast("Note de contexte versée au carnet. Aucun point : elle sert au recoupement.","ok","journal");});return cb;}
 var key=s.c?"p:"+s.c:"n:"+hash(s.x),got=!!(s.c&&RUN.found.indexOf(s.c)>=0),dead=RUN.read[key]===true,auto=false;
 if(!s.c&&!got&&!dead&&docId){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===docId)d=CASE.docs[i];
 if(d){var p=dProg(d);auto=p.total>0&&p.got===p.total;}}
@@ -2017,7 +2040,13 @@ b.textContent=s.x;var c=s.c?CL(s.c):null;if(got&&c)b.dataset.code=c.code;
 if(got||dead||auto||!b.textContent){b.disabled=true;return b;}
 b.addEventListener("click",function(ev){ev.preventDefault();try{extract(s,b,docId);}catch(x){b.disabled=true;b.classList.add("no");toast("Cet extrait n'a pas pu être versé au dossier.","warn","alert");}});
 return b;}
+function docRead(d){return d.paras.every(function(par){return par.every(function(s){if(typeof s!=="object")return true;if(s.ctx)return !!(RUN.contextRead&&RUN.contextRead[s.ctx]);if(s.c)return RUN.found.indexOf(s.c)>=0;return RUN.read["n:"+hash(s.x)]===true||!!(RUN.grayedDocs&&RUN.grayedDocs[d.id]);});});}
+function checkRead(){var all=true;CASE.docs.forEach(function(d){if(RUN.readDocs&&RUN.readDocs[d.id])return;if(docRead(d)){if(!RUN.readDocs)RUN.readDocs={};RUN.readDocs[d.id]=1;bump("docsRead",1);logLine("extrait","Document lu en entier : « "+d.title+" ».");}else all=false;});if(all&&!(RUN.flags&&RUN.flags.fullRead)){if(!RUN.flags)RUN.flags={};RUN.flags.fullRead=1;bump("fullReads",1);saveRun();}saveMeta();scanAch();}
 function grayDoc(id){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===id)d=CASE.docs[i];if(!d)return;
+if(!(RUN.grayedDocs&&RUN.grayedDocs[id])){if(!RUN.grayedDocs)RUN.grayedDocs={};RUN.grayedDocs[id]=1;bump("grayed",1);bump("perfectDocs",1);
+if(!META.docDecorSet)META.docDecorSet={};META.docDecorSet[CASE.decor]=1;META.docDecors=Object.keys(META.docDecorSet).length;
+if((RUN.docCreux&&RUN.docCreux[id]||0)===0){unlock("docFirstTry");META.streakPerfectDocs=(META.streakPerfectDocs||0)+1;if(META.streakPerfectDocs>=10)unlock("excellence");}else META.streakPerfectDocs=0;
+if((Date.now()-RUN.t0)/1000<=120)bump("fastDoc",1);saveMeta();scanAch();checkRead();}
 var p=dProg(d);if(!(p.total>0&&p.got===p.total))return;
 var ns=document.querySelectorAll('[data-doc="'+id+'"] .pass:not(.contextPass)');
 for(var k=0;k<ns.length;k++)if(!ns[k].classList.contains("got")){ns[k].classList.add("no");ns[k].disabled=true;}}
@@ -2025,7 +2054,9 @@ function extract(s,b,docId){if(!RUN||b.disabled)return;
 if(s.c){var c=CL(s.c);
 if(!c){b.classList.add("no");b.disabled=true;RUN.read["n:"+hash(s.x)]=true;saveRun();toast("Extrait sans valeur probante.","warn","alert");return;}
 if(RUN.found.indexOf(s.c)>=0){b.classList.add("got");b.dataset.code=c.code;b.disabled=true;return;}
-b.disabled=true;RUN.found.push(s.c);RUN.read["p:"+s.c]=true;RUN.stats.extracts++;META.extracts++;saveMeta();saveRun();
+b.disabled=true;RUN.found.push(s.c);RUN.read["p:"+s.c]=true;RUN.stats.extracts++;META.extracts++;if(!docId)RUN.stats.askExtracts=(RUN.stats.askExtracts||0)+1;
+var nw=Date.now();RUN.extTimes=(RUN.extTimes||[]).filter(function(t){return nw-t<=30000;});RUN.extTimes.push(nw);if(RUN.extTimes.length>=5)unlock("ex5s");
+saveMeta();saveRun();
 b.classList.add("got");b.dataset.code=c.code;addScore(BASE_TXT,"txt");
 logLine("extrait","Extrait relevé — « "+c.title+" » (+"+BASE_TXT+" pts).");
 SND.fx("mark");bAt(b,16);toast("Extrait épinglé : "+c.code+" — "+c.title,"ok","mark");
@@ -2036,8 +2067,8 @@ if(docId){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===doc
 if(d){var p=dProg(d);if(p.total>0&&p.got===p.total){unlock("docFull");grayDoc(docId);}}}
 var q=qProg(),tt=q.total,tg=q.got;CASE.docs.forEach(function(x){var pp=dProg(x);tt+=pp.total;tg+=pp.got;});
 if(tt>0&&tg===tt)unlock("allRead");
-scanAch();renderTop();renderDock();refProg();}
-else{b.disabled=true;RUN.read["n:"+hash(s.x)]=true;RUN.stats.creux++;saveRun();b.classList.add("no");
+checkRead();scanAch();renderTop();renderDock();refProg();}
+else{b.disabled=true;RUN.read["n:"+hash(s.x)]=true;RUN.stats.creux++;if(docId)RUN.docCreux[docId]=(RUN.docCreux[docId]||0)+1;META.streakPerfectDocs=0;saveRun();b.classList.add("no");checkRead();
 bump("creux",1);
 var co=Math.round(D().ext*D().pen);addScore(-co,"pen");logLine("faute","Extrait non probant (−"+co+" pts).");
 SND.fx("pen");toast((s.n||"Extrait sans valeur probante.")+" (−"+co+" pts)","warn","alert");}}
@@ -2100,7 +2131,7 @@ s.qa.forEach(function(p,qi){var a=h("div",{class:"qans",style:ak.indexOf(qi)>=0?
 if(ak.indexOf(qi)>=0)p.a.forEach(function(x){a.append(passNode(x,null));});
 var b=h("button",{class:"qq"+(p.stake?" stake":"")+(ak.indexOf(qi)>=0?" asked":""),onclick:function(){
 var list=RUN.asked[s.id]||[];
-if(list.indexOf(qi)<0){RUN.asked[s.id]=list.concat(qi);saveRun();b.classList.add("asked");a.style.display="";a.innerHTML="";
+if(list.indexOf(qi)<0){RUN.asked[s.id]=list.concat(qi);bump("questions",1);saveMeta();saveRun();b.classList.add("asked");a.style.display="";a.innerHTML="";
 var pl=p.a.map(function(x){return typeof x==="string"?x:x.x;}).join("");
 var cancel=tw(a,pl,72);CV.push(cancel);
 var to=setTimeout(function(){if(!a.isConnected)return;a.innerHTML="";p.a.forEach(function(x){a.append(passNode(x,null));});renderDock();refProg();},Math.min(4200,pl.length*14+120)+Math.max(0,pl.length*14-4200));
@@ -2247,7 +2278,7 @@ BA={select:selectN,pulse:function(id){var n=nodes[id];if(!n)return;n.classList.a
 re:function(){place();SND.fx("paper");saveRun();},
 intu:function(){var d=possDed();if(!d){toast("Le fil attend de nouveaux indices.","info","thread");return;}
 if(RUN.tokens.intu<=0){toast("Plus d'intuition pour cette nuit.","warn","spark");return;}
-RUN.tokens.intu--;RUN.stats.hints++;saveRun();refTok();SND.fx("hint");BA.pulse(d.a);BA.pulse(d.b);
+RUN.tokens.intu--;RUN.stats.hints++;bump("hints",1);saveMeta();saveRun();refTok();SND.fx("hint");BA.pulse(d.a);BA.pulse(d.b);
 toast("Un extrait et une analyse se répondent… relie-les.","ok","spark");renderDock();}};}
 function refTok(){var a=document.querySelectorAll('[data-tok="intu"]');for(var i=0;i<a.length;i++)a[i].textContent="×"+RUN.tokens.intu;
 var b=document.querySelectorAll('[data-tok="pre"]');for(var j=0;j<b.length;j++)b[j].textContent="×"+RUN.tokens.pre;
@@ -2258,7 +2289,7 @@ function openClue(c){if(!c)return;var s=h("div",{class:"sheet sSm "+(c.kind==="l
 s.append(sHead("Indice "+c.code,c.title,v.close));
 s.append(h("div",{class:"sbody"},h("p",{style:"font-size:14px;line-height:1.75;color:"+(c.kind==="lab"?"var(--tx)":"#3a3122")},c.text),
 h("div",{class:"csrc",style:"margin-top:13px"},ic(c.icon,10),c.source),
-c.mentionedBy?h("div",{class:"csrc",style:"margin-top:7px;color:#c96a1e"},ic("quote",10),"Évoqué en interrogatoire par ",h("b",{},c.mentionedBy)," — demande-lui « Vos mains, vos affaires ».",null):null));
+c.mentionedBy?h("div",{class:"csrc",style:"margin-top:7px;color:#c96a1e"},ic("quote",10),"Évoqué en interrogatoire par ",h("b",{},c.mentionedBy),"."):null));
 var f=h("div",{class:"sfoot"},h("span",{class:"grow"}));
 if(!RUN.closed)f.append(h("button",{class:"btn "+(c.kind==="lab"?"bA":"bI"),onclick:function(){v.close();setTab("fil");setTimeout(function(){if(BA)BA.select(c.id);},130);}},ic("link",13),"Relier cet indice"));
 f.append(h("button",{class:"btn bh",style:c.kind==="lab"?"":"background:#f4ecd9;color:#241c10;border-color:rgba(36,28,16,.45)",onclick:v.close},"Fermer"));
@@ -2307,6 +2338,9 @@ seg.append(h("button",{class:logFilter===p[0]?"on":"",onclick:function(){logFilt
 VIEW.append(h("div",{class:"stitle"},h("div",{class:"grow"},h("div",{class:"kick"},ic("journal",12),"Registre"),h("h2",{class:"disp"},"Main courante")),seg));
 VIEW.append(list);}
 var GAMES={};
+var GAME_ACH={taquin:"taq1",chrono:"chrono1",lights:"light1",memory:"mem1",balance:"bal1",grille:"grille1",rings:"ring1",revelateur:"rev1",empreinte:"emp1",onde:"onde1",picross:"picr1",pipes:"pipe1"};
+function recordGame(g,dur,f,assisted,practice){META.gamePlays=META.gamePlays||{};META.gamePlays[g]=(META.gamePlays[g]||0)+1;var key=practice?"recordsTrain":"records";META[key]=META[key]||{};var rk=META[key][g],rec=!assisted&&(!rk||dur<rk.t);if(rec)META[key][g]={t:Math.round(dur*10)/10,f:f,d:Date.now()};
+if(!practice){META.recF=META.recF||{};if(!assisted&&f>(META.recF[g]||0))META.recF[g]=f;}return rec;}
 function gBtn(l,i,fn,cls){return h("button",{class:"btn "+(cls||"bA"),onclick:fn},ic(i,14),l);}
 GAMES.chrono={title:"La chronologie",icon:"clock",par:{c:14,t:2,s:100},
 ob:"Les heures ont été effacées : replace les cinq fragments à partir des seules contraintes. Chaque vérification ratée coûte de la finesse.",
@@ -2451,57 +2485,41 @@ b.append(sl);b.append(tr);b.append(pd);b.append(hi);draw();api.say("Le casier at
 return{hint:function(){var i=-1;for(var k=0;k<4;k++)if(lock[k]===undefined){i=k;break;}
 if(i<0)return false;lock[i]=code[i];gs[i]=null;SND.fx("pin");draw();
 if(Object.keys(lock).length===4){done=true;api.solve(1);}return true;}};}};
-GAMES.picross={title:"Le picross du coffre",icon:"grid",par:{c:70,t:0,s:420},
-ob:"Dix lignes, dix colonnes : chaque chiffre à gauche et en haut donne la suite des blocs pleins de sa ligne ou de sa colonne, dans l'ordre. Remplis la grille à l'identique — trop de cases pleines, et l'image se perd. Un clic remplit, reclic efface.",
-mount:function(b,api){var N=10;
+GAMES.picross={title:"Le picross du coffre",icon:"grid",par:{c:50,t:0,s:240},
+ob:"Huit lignes, huit colonnes : chaque chiffre à gauche et en haut donne la suite des blocs pleins de sa ligne ou de sa colonne, dans l'ordre. Remplis la grille à l'identique — trop de cases pleines, et l'image se perd. Un clic remplit, reclic efface.",
+mount:function(b,api){var N=8;
 var BANK=[
-{t:"La clé",g:"0011110000|0001000100|0001000100|0001111000|0000100000|0000100000|0000100000|0000100000|0000101000|0000100000"},
-{t:"L'anneau",g:"0000000000|0011111100|0010000100|0010000100|0010000100|0010000100|0010000100|0010000100|0011111100|0000000000"},
-{t:"Le losange",g:"0000110000|0001111000|0011111100|0111111110|1111111111|0111111110|0011111100|0001111000|0000110000|0000000000"},
-{t:"La croix",g:"0000110000|0000110000|0000110000|0000110000|1111111111|1111111111|0000110000|0000110000|0000110000|0000110000"},
-{t:"Les diagonales",g:"1000000001|0100000010|0010000100|0001001000|0000110000|0000110000|0001001000|0010000100|0100000010|1000000001"},
-{t:"Le sablier",g:"0111111110|0011111100|0001111000|0000110000|0000110000|0001111000|0011111100|0111111110|0000000000|0000000000"},
-{t:"La flèche",g:"0000000000|0000000000|0000000000|0000111000|1111111111|1111111111|0000111000|0000000000|0000000000|0000000000"},
-{t:"Le château",g:"1010101010|1010101010|1111111111|1000000001|1000000001|1000000001|1000110001|1000110001|1000000001|1000000001"},
-{t:"La maison",g:"0001100000|0011111100|0111111110|1111111111|1000000001|1000000001|1000000001|1000110001|1000110001|1000000001"},
-{t:"Le voilier",g:"0000100000|0000110000|0000111000|0000111100|0000111110|0000100000|0111111110|0011111100|0001111000|0000000000"},
-{t:"Le sapin",g:"0000110000|0011111100|0111111110|1111111111|0001100000|0001100000|0001100000|0001100000|0001100000|0000000000"},
-{t:"Le verre",g:"1111111111|0111111110|0011111100|0001111000|0000110000|0000110000|0000110000|0011111100|0011111100|0000000000"},
-{t:"La cible",g:"0000000000|0111111110|0100000010|0100000010|0100110010|0100110010|0100000010|0100000010|0111111110|0000000000"},
-{t:"Le damier",g:"1111000011|1111000011|1111000011|0000111100|0000111100|1111000011|1111000011|1111000011|0000111100|0000111100"},
-{t:"La cassette",g:"0000000000|0111111110|1000000010|1000000010|1001100010|1001100010|1000000010|1000000010|0111111110|0000000000"},
-{t:"La lettre C",g:"0000111000|0001000100|0010000000|0010000000|0010000000|0010000000|0010000000|0001000100|0000111000|0000000000"},
-{t:"La lettre E",g:"0011111000|0010000000|0010000000|0010000000|0011110000|0010000000|0010000000|0010000000|0011111000|0000000000"},
-{t:"La lettre F",g:"0011111000|0010000000|0010000000|0010000000|0011110000|0010000000|0010000000|0010000000|0010000000|0000000000"},
-{t:"La lettre H",g:"0010000100|0010000100|0010000100|0010000100|0011111000|0010000100|0010000100|0010000100|0010000100|0000000000"},
-{t:"La lettre K",g:"0010000100|0010001000|0010010000|0011100000|0010010000|0010001000|0010000100|0010000100|0010000100|0000000000"},
-{t:"La lettre N",g:"0010000100|0011000100|0010100100|0010010100|0010001100|0010000100|0010000100|0010000100|0010000100|0000000000"},
-{t:"La lettre S",g:"0001111000|0010000100|0010000000|0001110000|0000001000|0000000100|0010000100|0001111000|0000000000|0000000000"},
-{t:"La lettre T",g:"0011111000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000100000|0000000000"},
-{t:"La lettre Z",g:"0011111000|0000000100|0000010000|0000100000|0001000000|0010000000|0010000000|0010000000|0011111000|0000000000"},
-{t:"La loupe",g:"0011111100|0110000110|0100000010|0100000010|0100000010|0100000010|0110000110|0011111100|0001111100|0000110000"},
-{t:"L'empreinte",g:"0000111000|0001111100|0011111100|0011111100|0011111100|0011111100|0011011100|0011111100|0011111100|0011100000"},
-{t:"Le chapeau cloche",g:"0000110000|0001111000|0011111100|0111111110|1111111111|0001111000|0000110000|0000110000|0000000000|0000000000"},
-{t:"La pipe",g:"0000000000|0000011100|0000011110|0000011110|0000011100|0000000000|0000110000|0000110000|0000110000|0000000000"},
-{t:"Le revolver",g:"0000000000|0000000000|1111111000|1111111110|0000110000|0000100000|0000100000|0000000000|0000000000|0000000000"},
-{t:"Le menottage",g:"0011110000|0110011000|0110011000|0011110000|0011110000|0011110000|0110011000|0110011000|0011110000|0000000000"},
-{t:"L'inspecteur",g:"0000011000|0000111100|0001111110|0011111110|0111111110|1111111110|0111111110|0000110000|0001100000|0001100000"},
-{t:"Le barillet",g:"0011111100|0110000110|0101111010|0101111010|0110000110|0100000010|0100000010|0110000110|0011111100|0000000000"},
-{t:"Le sceau",g:"0001111000|0011101100|0110000110|0100000010|0100000010|0100000010|0100000010|0100000010|0011111100|0000110000"},
-{t:"La caméra",g:"0000000000|0011111100|0100000110|0110000110|0101111010|0101111010|0110000110|0100000110|0011111100|0000000000"},
-{t:"Le projecteur",g:"0000000000|0000011000|0000111100|0001111110|0011111110|0000111000|0000111000|0000000000|0000000000|0000000000"},
-{t:"Le mégaphone",g:"0000000000|0000001100|0000011110|0001111110|0011111110|0111111110|0011111100|0001111000|0000000000|0000000000"},
-{t:"La camionnette",g:"0000000000|0000000110|0000001110|0110110110|0111111110|1111111111|0000000000|0011000000|0011000000|0000000000"},
-{t:"La fiole d'expertise",g:"0000110000|0000110000|0000110000|0001111000|0011111100|0111111110|1111111111|1111111111|0000000000|0000000000"},
-{t:"Le microphone",g:"0000000000|0000110000|0001111000|0011111100|0011111100|0011111100|0001111000|0000000000|0011111100|0000000000"},
-{t:"Le Polaroid",g:"0000000000|0111111110|0111111110|0110000110|0110000110|0111111110|0111111110|0000000000|0000000000|0000000000"},
-{t:"L'agenda",g:"0000000000|0111111110|0111111110|0100000010|0100000010|0100000010|0100000010|0100000010|0111111110|0000000000"},
-{t:"Le stylo d'écriture",g:"0000000011|0000000110|0000001100|0000011000|0111111000|0011111000|0011111000|0011111000|0011111000|0000000000"},
-{t:"La clé de contact",g:"0011100000|0100100000|0100100000|0011100000|0001000000|0001100000|0000110000|0000111000|0000011100|0000000110"},
-{t:"Le badge d'accès",g:"0000000000|0111111110|0100000010|0101101010|0100000010|0100000010|0111111110|0011111100|0000110000|0000000000"},
-{t:"La main au doigt levé",g:"0000000000|0000100000|0001100000|0010100000|0100100000|0100100000|0100100000|0111100000|0000000000|0000000000"},
-{t:"Le collier",g:"0000000000|0000110000|0001111000|0011111100|0011111100|0001111000|0000110000|0000110000|0000110000|0000000000"},
-{t:"La trace de pas",g:"0000000000|0001110000|0011111000|0111111100|1111111110|0111111110|0011111100|0001111000|0000000000|0000000000"}];
+{t:"Le cœur",g:"01100110|11111111|11111111|11111111|01111110|00111100|00011000|00001000"},
+{t:"Le crâne",g:"00111100|01111110|11111111|11011011|11011011|11111111|10111101|01111110"},
+{t:"Le cadenas",g:"00111100|01100110|11000011|11111111|11111111|11101111|11101111|11111111"},
+{t:"Le revolver",g:"00011110|00111111|11111111|11111110|01111000|00110000|00110000|01100000"},
+{t:"La maison",g:"00011000|00111100|01111110|11111111|11011011|11011011|11011011|11111111"},
+{t:"Le calice",g:"00111100|01111110|01111111|01111111|01111111|01111110|00111100|00011000"},
+{t:"La lune",g:"00111110|01111110|11111100|11111000|11111000|11111100|01111110|00111110"},
+{t:"L'étoile",g:"00011000|00011000|11111111|01111110|00111100|01111110|01100110|11000011"},
+{t:"La locomotive",g:"00111100|01111110|11111111|11011011|11011011|11111111|11111111|01100110"},
+{t:"La voiture",g:"00011000|00111100|01111110|11111111|11111111|11111111|01111110|01100110"},
+{t:"Le portrait",g:"00111100|01111110|01111110|00111100|00011000|01111110|11111111|11111111"},
+{t:"Le voilier",g:"00011000|00111100|01111110|11111111|00011000|00111100|01111110|11111111"},
+{t:"Le losange",g:"00011000|00111100|01111110|11111111|11111111|01111110|00111100|00011000"},
+{t:"La flèche",g:"00011000|00111100|01111110|11111111|11111111|00111100|00111100|00111100"},
+{t:"Le sapin",g:"00011000|00111100|01111110|11111111|00111100|01111110|11111111|00111100"},
+{t:"Le sceau",g:"00111100|01111110|11111111|11100111|11111111|11100111|01111110|00111100"},
+{t:"Le nuage",g:"00011110|00111111|01111111|11111111|11111111|11111110|01111100|00111000"},
+{t:"Le bateau à vapeur",g:"00011000|00011000|00111100|01111110|11111111|11111111|01111110|00111100"},
+{t:"Le parapluie",g:"00011000|00111100|01111110|11111111|11111111|00011000|00011000|00011000"},
+{t:"Le barillet",g:"00111100|01111110|11011011|11111111|11011011|11111111|01111110|00111100"},
+{t:"Le masque",g:"00111100|01111110|11011011|11111111|11111111|01111110|00111100|00011000"},
+{t:"La clé",g:"00111100|01111110|01111110|00111100|00011000|00011000|00111110|01111111"},
+{t:"L'ampoule",g:"00111100|01111110|11111111|11111111|01111110|00111100|00011000|00111100"},
+{t:"Le microphone",g:"00111100|01111110|11111111|11111111|01111110|00111100|00011000|00111100"},
+{t:"L'ancre",g:"00111100|00111100|00011000|00011000|00011000|01111110|11111111|01111110"},
+{t:"Le damier",g:"11110000|11110000|11110000|00001111|00001111|00001111|11110000|11110000"},
+{t:"Le bateau",g:"00011000|00011000|00111100|01111110|11111111|11111111|11111111|01111110"},
+{t:"Le miroir",g:"00111100|01111110|11111111|11011011|11011011|11111111|01111110|00111100"},
+{t:"Le chien",g:"00011000|00111100|00111100|01111110|11111111|11111110|01111110|00111100"},
+{t:"La plume",g:"00000011|00000111|00001111|00011111|00111111|01111110|01111100|11111000"},
+{t:"Le canon",g:"00111111|01111111|01111110|11111100|11111000|11110000|01100000|01000000"}];
 var idx=ri(api.r,0,BANK.length-1),img=BANK[idx];
 var grid=img.g.split("|").map(function(rw){return rw.split("").map(Number);});
 function clues(arr){var out=[],run=0;
@@ -2513,7 +2531,7 @@ var st=[],done=false;
 for(var i=0;i<N;i++)st.push([0,0,0,0,0,0,0,0,0,0]);
 var EPCOLS=["#ff4d5f","#ffb020","#f5c542","#3ee08f","#2ad4c4","#4fc8ff","#9b7bff","#f26bf5","#ff8a5c"];
 var epc=EPCOLS[ri(api.r,0,EPCOLS.length-1)];
-var wrapC=h("div",{class:"pcWrap"});wrapC.style.setProperty("--pc",epc);
+var wrapC=h("div",{class:"pcWrap"});wrapC.style.setProperty("--pc",epc);wrapC.style.setProperty("--n",N);
 var lab=h("div",{class:"pcTitle"},"« "+img.t+" » — l'image que le coffre gardait, dit le labo.");
 var colClues=h("div",{class:"pcColClues"});
 for(var c2=0;c2<N;c2++){var cc=h("div",{class:"cc"});
@@ -2551,7 +2569,7 @@ b.append(note);
 b.append(h("div",{class:"mgCenter"},
 h("button",{class:"btn bh sm",onclick:function(){if(done)return;
 for(var i=0;i<N;i++)for(var j=0;j<N;j++)st[i][j]=0;SND.fx("paper");paint();}},ic("refresh",12),"Vider la grille")));
-paint();api.say("Dix sur dix — les chiffres du labo ne mentent jamais.");
+paint();api.say("Huit sur huit — les chiffres du labo ne mentent jamais.");
 return{hint:function(){if(done)return false;
 for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(grid[i][j]&&st[i][j]!==1){st[i][j]=1;SND.fx("pin");paint();return true;}
 return false;}};}};
@@ -2765,7 +2783,7 @@ rp.querySelector(".baList").textContent=pl.map(function(p,i2){return p===2?i2+1:
 mb.classList.toggle("bR",mode==="a");wb.disabled=mode!=="w"||count>=3;}
 function click(idx){if(known[idx])return;
 if(mode==="w"){pl[idx]=(pl[idx]+1)%3;SND.fx("tick");draw();return;}
-if(idx===fake){api.rev="Le jeton contrefait était le nº "+(fake+1)+".";api.solve(1);return;}
+if(idx===fake){if(count===1){bump("firstWeigh",1);saveMeta();scanAch();}api.rev="Le jeton contrefait était le nº "+(fake+1)+".";api.solve(1);return;}
 api.fault();known[idx]=true;SND.fx("err");api.say("Le jeton "+(idx+1)+" est authentique. Faute comptée.");draw();}
 function weigh(){var L=pl.filter(function(p){return p===1;}).length,R=pl.filter(function(p){return p===2;}).length;
 if(!L||!R||L!==R){api.say("Mets autant de jetons de chaque côté.");SND.fx("err");return;}
@@ -2811,7 +2829,7 @@ function good(){return as.p.every(function(v,i){return v===sol.p[i];})&&as.t.eve
 function solTxt(){return P.map(function(nm,i){return nm+" — "+L[sol.p[i]]+" · "+T[sol.t[i]];}).join("   |   ");}
 var vb=gBtn("Vérifier la grille","check",function(){api.att();var g=0;
 for(var i=0;i<n;i++){if(as.p[i]===sol.p[i])g++;if(as.t[i]===sol.t[i])g++;}
-if(g===6){api.rev=solTxt();api.solve(1);return;}
+bump("hashOK",g);saveMeta();if(g===6){api.rev=solTxt();api.solve(1);return;}
 SND.fx("err");api.say(g+"/6 placements justes. Recoupe les témoignages.");
 wrap.classList.remove("shake");void wrap.offsetWidth;wrap.classList.add("shake");});
 var rb=h("button",{class:"btn bh sm",onclick:function(){["p","t"].forEach(function(d){for(var i=0;i<n;i++)if(!lk[d][i])as[d][i]=-1;mk[d]={};});draw();SND.fx("paper");api.say("Grille effacée — placements scellés conservés.");}},ic("refresh",12),"Effacer");
@@ -2974,8 +2992,8 @@ if(p>=lo-0.004&&p<=hi+0.004){ln.done=true;ln.hit=clamp(p,lo,hi);SND.fx("clunk");
 active++;
 if(active>=4){done=true;api.rev="Les quatre goupilles sont tombées, l'une après l'autre.";SND.fx("unlock");paint();api.to(function(){api.solve(clamp(1-fails*.08,.45,1));},420);return;}
 api.say("Goupille "+active+" verrouillée. La suivante s'active.");}
-else{fails++;api.fault();SND.fx("err");els[active].box.classList.add("miss");
-api.to(function(){els[active].box.classList.remove("miss");},360);
+else{fails++;api.fault();SND.fx("err");var ca=active;els[ca].box.classList.add("miss");
+api.to(function(){els[ca].box.classList.remove("miss");},360);
 api.say("Raté — la goupille "+(active+1)+" reste en place.");}
 paint();}
 b.append(wrap);b.append(h("div",{class:"mgCenter"},btn,note));
@@ -3299,7 +3317,7 @@ opts=opts||{};var practice=!!opts.practice,def=GAMES[gameId];
 if(!def){toast("Épreuve indisponible.","warn","alert");return;}
 var noRew=!!opts.noRew,d=D();
 var par={c:Math.max(4,Math.round(def.par.c*(practice?1:d.par))),t:def.par.t,s:Math.round(def.par.s*(practice?1:d.par))};
-var cln=[],solved=false,game=null,pf={c:0,t:0,f:0,h:0,a:0,t0:Date.now()};
+var cln=[],solved=false,game=null,pf={c:0,t:0,f:0,h:0,a:0,t0:Date.now()},lastAct=Date.now();
 var body=h("div",{class:"mgBody"}),stat=h("div",{class:"mStat"}),bar=h("i",{style:"width:100%;background:linear-gradient(90deg,#177a4f,#3ee08f)"}),cnt=h("div",{class:"mCount"});
 var sht=h("div",{class:"sheet sLg"});
 var ov=sheet(sht,{onClose:function(){cln.forEach(function(f){try{f();}catch(x){}});cln.length=0;if(!solved&&!noRew&&!practice)toast("Épreuve interrompue.","info","flask");}});
@@ -3313,6 +3331,9 @@ cnt.append(" · "+pf.c+" clics (par "+par.c+") · "+pf.t+" essais (par "+par.t+"
 var foot=h("div",{class:"sfoot"});
 function finish(base,assisted){if(solved)return;solved=true;
 var b=calc(clamp(base,.25,1)),f=b.f;if(assisted)f=Math.min(f,.5);
+var newRec=noRew?false:recordGame(gameId,b.t,f,assisted,practice);if(GAME_ACH[gameId])unlock(GAME_ACH[gameId]);
+if(!practice&&!noRew&&!assisted){RUN.labDurs=RUN.labDurs||[];RUN.labDurs.push(b.t);if(RUN.labDurs.length>=3){var L3=RUN.labDurs.slice(-3);if(L3[0]+L3[1]+L3[2]<=180)bump("tripleFast",1);}
+if(gameId==="onde"&&pf.h===0&&pf.c<=3)bump("waveFirst",1);if(gameId==="mastermind"&&pf.t===1)bump("firstTryBox",1);}
 cln.forEach(function(z){try{z();}catch(x){}});cln.length=0;
 var pts=noRew||practice?0:Math.round(BASE_LAB*f/5)*5;
 /* — Épreuve manquée de finesse : le dossier trinque aussi — */
@@ -3332,6 +3353,7 @@ if(pf.a)rows.push(br("Assistance payante "+pf.a,"−"+Math.round(pf.a*8)+" %",tr
 if(pf.h)rows.push(br("Intuition "+pf.h,"−"+Math.round(pf.h*13)+" %",true));
 if(assisted)rows.push(br("Précise","plafond 50 %",true));
 if(loss)rows.push(br("Enquête pénalisée","−"+loss+" pts",true));
+if(newRec)rows.push(br("Record personnel",mmss(b.t)+" — nouveau meilleur temps",false));
 var cards=[];
 if(!practice&&piece)cards=piece.unlocks.map(function(id){var c=CL(id);if(!c)return null;
 return h("div",{class:"paper clueCard",style:"display:flex;gap:11px;background:linear-gradient(158deg,#e8eef4,#c9d5e2);color:#12222f"},
@@ -3368,7 +3390,7 @@ hb.style.display="none";pb.style.display="none";
 SND.fx("unlock");setTimeout(function(){SND.fx(f>=.9&&!assisted?"perfect":"win");},200);bAt(sht,f>=.9?48:32);}
 var api={r:rng(opts.seed!=null?opts.seed:hash((RUN?RUN.seed:7)+":"+gameId+":"+Date.now())),piece:piece||{params:{}},rev:null,
 say:function(t){stat.textContent=t;},
-click:function(){if(!solved){pf.c++;upd();bump("clicks",1);if(!practice&&RUN&&!RUN.closed)RUN.clicks=(RUN.clicks||0)+1;}},att:function(){if(!solved){pf.t++;upd();}},fault:function(){if(!solved){pf.f++;upd();}},
+click:function(){if(!solved){pf.c++;upd();bump("clicks",1);if(!practice&&RUN&&!RUN.closed)RUN.clicks=(RUN.clicks||0)+1;}},att:function(){if(!solved){pf.t++;lastAct=Date.now();upd();}},fault:function(){if(!solved){pf.f++;upd();}},
 charge:function(n,reason){if(solved)return;if(practice){pf.a++;upd();toast(reason+" (entraînement : sans pénalité)","info","phone");return;}
 var q=Math.round(n*D().pen);addScore(-q,"pen");pf.a++;RUN.stats.calls++;saveRun();bump("calls",1);logLine("faute",reason+" (−"+q+" pts).");upd();},
 iv:function(f,m){var id=setInterval(f,m);cln.push(function(){clearInterval(id);});return id;},
@@ -3381,11 +3403,11 @@ if(opts.params)api.piece={params:opts.params};
 var hb=h("button",{class:"btn bh sm","data-mi":"1",onclick:function(){if(solved)return;
 if(!practice&&RUN.tokens.intu<=0){toast("Plus d'intuition.","warn","spark");return;}
 var ok=game&&game.hint&&game.hint();
-if(ok){if(!practice){RUN.tokens.intu--;RUN.stats.hints++;saveRun();refTok();renderDock();}pf.h++;SND.fx("hint");upd();}
+if(ok){if(!practice){RUN.tokens.intu--;RUN.stats.hints++;bump("hints",1);saveMeta();saveRun();refTok();renderDock();}pf.h++;lastAct=Date.now();SND.fx("hint");upd();}
 else toast("Rien à déduire pour l'instant.","info","spark");}},ic("spark",12),practice?"Indice":"Intuition ×"+(RUN?RUN.tokens.intu:0));
 var pb=h("button",{class:"btn bh sm","data-mp":"1",onclick:function(){if(solved)return;
 if(!practice&&RUN.tokens.pre<=0){toast("La Précise a déjà servi.","warn","target");return;}
-if(!practice){RUN.tokens.pre--;RUN.stats.precise++;saveRun();refTok();}finish(1,true);}},ic("target",12),practice?"Résoudre":"Précise ×"+(RUN?RUN.tokens.pre:0));
+if(!practice){RUN.tokens.pre--;RUN.stats.precise++;bump("precise",1);saveMeta();saveRun();refTok();}lastAct=Date.now();finish(1,true);}},ic("target",12),practice?"Résoudre":"Précise ×"+(RUN?RUN.tokens.pre:0));
 if(!practice){hb.disabled=RUN.tokens.intu<=0;pb.disabled=RUN.tokens.pre<=0;}
 foot.append(h("div",{class:"meter"},stat,h("div",{class:"gauge"},bar),cnt));foot.append(hb);foot.append(pb);
 var info=h("div",{class:"mgInfo"},ic("info",14),h("span",{class:"grow"},typeof def.ob==="function"?def.ob():def.ob,
@@ -3393,9 +3415,10 @@ h("span",{class:"mgPar"},"Objectif ≤"+par.c+" clics · ≤"+par.t+" essais · 
 sht.append(sHead((practice?"Entraînement · ":"Épreuve · ")+def.title,piece?piece.name:def.title,ov.close));
 sht.append(h("div",{class:"sbody"},info,body));sht.append(foot);
 function cc(e){if(solved)return;var t=e.target;
-if(t&&t.closest&&t.closest("button,.tile,.gcell,.meCard,.baTok,.lgCell,.loCell,.mdCell,.epPad")){pf.c++;upd();}}
+if(t&&t.closest&&t.closest("button,.tile,.gcell,.meCard,.baTok,.lgCell,.loCell,.mdCell,.epPad")){pf.c++;lastAct=Date.now();upd();}}
 body.addEventListener("click",cc,true);cln.push(function(){body.removeEventListener("click",cc,true);});
 var iv=setInterval(upd,700);cln.push(function(){clearInterval(iv);});
+var idleIv=setInterval(function(){if(solved||!RUN)return;if(!pf.idle&&Date.now()-lastAct>=120000){pf.idle=true;if(!practice){bump("idle2min",1);saveMeta();scanAch();}}},15000);cln.push(function(){clearInterval(idleIv);});
 try{game=def.mount(body,api)||{};}catch(e){body.innerHTML="";body.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Épreuve indisponible ("+(e.message||"erreur")+")."));}
 upd();}
 function openGame(pid){var p=PC(pid);if(!p)return;var st=pState(p);
@@ -3407,7 +3430,7 @@ if(gameId==="onde")return{};
 if(gameId==="crypto")return{groups:CRY[D0.uni]||CRY.mer};
 if(gameId==="grille"){var gs=pick(r,GSETS);return{people:gs.p,places:gs.l,times:gs.t,fixed:[0,1,2]};}
 if(gameId==="chrono")return chronoP(r,{key:D0.key,obj:pick(r,UNI[D0.uni].objects)});
-if(gameId==="mordoku")return{gv:D().gv};
+if(gameId==="mordoku")return{gv:(DIFFS[SET.diff]||DIFFS.inspecteur).gv};
 return{};}
 function openPractice(gameId){unlock("trainer");var hr=new Date().getHours();if(hr>=5&&hr<7)bump("morningTrain",1);saveMeta();
 launch(gameId,null,{practice:true,params:practiceParams(gameId),onDone:function(){vPractice();}});}
@@ -3423,7 +3446,7 @@ var grid=h("div",{class:"prGrid"});
 ids.forEach(function(k,i){var g=GAMES[k],done=!!META.trained[k];
 grid.append(h("button",{class:"prCard",onclick:function(){ov.close();setTimeout(function(){openPractice(k);},120);}},
 ic(g.icon,20),h("span",{class:"grow"},h("b",{},g.title),h("small",{},typeof g.ob==="function"?"Quatre chiffres distincts, pastilles vert/jaune.":g.ob),
-h("span",{class:"prNum"},"nº "+(i+1)+(g.finale?" · finale":"")+(done?" · réussie":""))),
+h("span",{class:"prNum"},"nº "+(i+1)+(g.finale?" · finale":"")+(done?" · réussie":"")),(META.recordsTrain&&META.recordsTrain[k])?h("span",{class:"prNum",style:"color:var(--am2)"},"Record d'entraînement : "+mmss(META.recordsTrain[k].t)+" · "+Math.round((META.recordsTrain[k].f||0)*100)+" %"):null),
 done?h("span",{class:"prDone"},ic("check",15)):null));});
 body.append(grid);
 dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("flask",12),"Salle d'entraînement"),h("h2",{class:"disp"},"Les mini-jeux"),stats),
@@ -3456,14 +3479,14 @@ iv:function(f,m){var id=setInterval(f,m);cln.push(function(){clearInterval(id);}
 listen:function(t,e,f,o){t.addEventListener(e,f,o);cln.push(function(){t.removeEventListener(e,f,o);});},
 raf:function(loop){var alive=true,id;function step(t){if(!alive)return;loop(t);id=requestAnimationFrame(step);}
 id=requestAnimationFrame(step);cln.push(function(){alive=false;cancelAnimationFrame(id);});},
-solve:function(){RUN.mDone=true;saveRun();addScore(180,"ded");logLine("fil","Matoku scellé par le greffier (+180 pts).");
+solve:function(){RUN.mDone=true;recordGame("mordoku",(Date.now()-mT0)/1000,1,false,false);saveMeta();addScore(180,"ded");logLine("fil","Matoku scellé par le greffier (+180 pts).");
 unlock("mordoku");if(fails===0)unlock("mordokuClean");
 bump("mordokus",1);
 if(fails===0&&(Date.now()-mT0)/1000<=240)bump("fastMordoku",1);
 SND.fx("stamp");bAt(sht,32);toast("Matoku scellé. Le procureur passe aux questions.","ok","gavel");
 setTimeout(phaseB,420);}};
 try{GAMES.mordoku.mount(host,api);}catch(e){host.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Le Matoku n'a pas pu être dressé. Utilise « Nouvelle grille »."));}}
-function phaseB(){body.innerHTML="";foot.innerHTML="";
+function phaseB(){body.innerHTML="";foot.innerHTML="";RUN.reqT=Date.now();
 var sel={s:null,m:null,p:null};
 var rc=h("div",{class:"recapWrap"},h("table",{class:"recap"},
 h("tr",{},h("th",{},"Déduction"),h("th",{},"Nature"),h("th",{},"Extrait")),
@@ -3482,14 +3505,14 @@ pbs.push(b);pw.append(b);});
 var stat=h("div",{class:"accStat"});
 var go=h("button",{class:"btn bR",disabled:true,onclick:function(){var s=CASE.solution;
 var wrong=(sel.s!==s.suspect?1:0)+(sel.m!==s.motive?1:0)+(sel.p!==s.piece?1:0);
-if(wrong===0){bump("accuses",1);
+if(wrong===0){bump("accuses",1);META.wrongStreak=0;if(RUN.reqT&&(Date.now()-RUN.reqT)/1000<=30)bump("fastReq",1);
 if(RUN.att===0)bump("reqFirsts",1);
 META.reqStreak=(META.reqStreak||0)+1;
 if(RUN.att>0)bump("comeback",RUN.att>=2?1:0);
 bump("blindAccuse",(RUN.found.length===0&&RUN.ded.length===0)?1:0);
 saveMeta();scanAch();
 ov.close();finalize(true);return;}
-bump("wrongs",1);META.reqStreak=0;saveMeta();
+bump("wrongs",1);META.reqStreak=0;if(sel.s!==s.suspect){META.wrongStreak=(META.wrongStreak||0)+1;if(META.wrongStreak>=10)bump("wrongStreak10",1);}saveMeta();
 RUN.wrongsThisRun=(RUN.wrongsThisRun||0)+1;saveRun();
 RUN.att++;saveRun();addScore(-375,"acc");logLine("faute","Réquisition rejetée ("+RUN.att+") : "+wrong+" élément(s) faux. (−375)");
 stat.textContent="Le procureur refuse : "+wrong+" élément(s) sur trois ne tient pas. (−375 pts)";
@@ -3539,11 +3562,24 @@ if(ok&&st===3&&!(RUN.pts.pen||0)&&!(RUN.att||0)&&!(RUN.stats.hints||0)&&!(RUN.st
 bump("grandSlam",1);bump("perfectCases",1);}
 if(ok&&st===3&&!(RUN.att||0)&&!(RUN.stats.hints||0)&&!(RUN.stats.precise||0)&&!(RUN.dead||0)&&!(RUN.stats.creux||0)&&!((RUN.pts.pen||0)<0))bump("perfectCases",1);
 if(RUN.score===0)bump("zeroScore",1);
-if(RUN.score<0)bump("negScore",1);
+if(RUN.raw<0)bump("negScore",1);
 if(ok&&RUN.hadIdle)bump("ghost10",1);
 var dk=todayKey();META.dayClose=META.dayClose||{};META.dayClose[dk]=(META.dayClose[dk]||0)+1;
 if(META.dayClose[dk]>=10)bump("tenInDay",1);}
 if(ok&&(RUN.wrongsThisRun||0)>=2)bump("comeback",1);
+/* — compteurs de succès : interrogatoires, lecture, séries, aide — */
+var askedAll=CASE.suspects.every(function(su){return su.qa.every(function(q,qi){return (RUN.asked[su.id]||[]).indexOf(qi)>=0;});});
+var askedSus=CASE.suspects.every(function(su){return (RUN.asked[su.id]||[]).length>0;});
+if(askedAll){bump("fullTalks",1);bump("callEverything3",1);}if(askedSus)bump("talkedAll",1);
+if(ok){if((RUN.stats.hints||0)===0)bump("noHint20",1);if((RUN.stats.creux||0)===0)bump("noWastedOpen",1);
+if((RUN.stats.askExtracts||0)===0)bump("skeptic",1);if(askedAll&&(RUN.stats.askExtracts||0)===0)bump("readNoUse",1);
+if((RUN.stats.precise||0)===3)bump("exact3prec",1);
+if((RUN.helpSec||0)>=60&&(RUN.helpSec||0)*2>=(Date.now()-RUN.t0)/1000)bump("helpAlways",1);
+var wk=META.week||{t:0,n:0};if(Date.now()-wk.t>7*864e5)wk={t:Date.now(),n:0};wk.n++;META.week=wk;if(wk.n>=50)bump("fiftyWeek",1);
+META.okStreak=(META.okStreak||0)+1;if(META.okStreak>(META.bestOkStreak||0))META.bestOkStreak=META.okStreak;
+var durC=(Date.now()-(RUN.t0||Date.now()))/1000;if(!META.fastestClose||durC<META.fastestClose)META.fastestClose=Math.round(durC);}else META.okStreak=0;
+if(st===3&&(META.st3Streak||0)>(META.bestSt3Streak||0))META.bestSt3Streak=META.st3Streak;
+if((META.reqStreak||0)>(META.bestReqStreak||0))META.bestReqStreak=META.reqStreak;
 saveMeta();
 logLine("sys",ok?"Affaire classée : "+c.title+".":"Affaire close sans résolution.");
 if(ok){unlock("first");if(RUN.dead===0)unlock("clean");if(st===3)unlock("three");
@@ -3617,15 +3653,70 @@ h("button",{class:"sx","aria-label":"Fermer",onclick:ov.close,html:'<svg viewBox
 dw.append(body);
 dw.append(h("div",{class:"dwf"},h("button",{class:"btn bh sm",onclick:function(){ov.close();vPractice();}},ic("flask",12),"Entraînement"),
 h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:function(){ov.close();newCase();}},ic("shuffle",12),"Nouvelle enquête")));}
+function vDiff(){var s=h("div",{class:"sheet sSm"}),v=sheet(s),body=h("div",{class:"sbody"}),cur=SET.diff||"inspecteur";
+body.append(h("p",{style:"color:var(--dm);font-size:14px;line-height:1.65"},"Le niveau s'applique à la prochaine affaire ouverte, dossier du jour compris. L'affaire déjà sur le bureau garde le sien."));
+Object.keys(DIFFS).forEach(function(k){var d=DIFFS[k],on=k===cur;
+body.append(h("button",{class:"diffOpt"+(on?" on":""),onclick:function(){SET.diff=k;save("set",SET);SND.fx("click");toast("Niveau « "+d.name+" » : appliqué à la prochaine affaire.","ok","gauge");OVS.slice().forEach(function(o){o.close();});vDiff();}},
+h("b",{},d.name,on?h("span",{class:"tag d"+k.charAt(0).toUpperCase()},"en service"):null),
+h("small",{},d.desc),
+h("span",{class:"dm"},"Pénalités ×"+d.pen+" · extrait creux −"+Math.round(d.ext*d.pen)+" · fil mort −"+Math.round(PEN_NONE*d.pen)+" · "+d.intu+" Intuition · "+d.pre+" Précise · par ×"+d.par+" · Matoku "+d.gv+" cases données · 3 étoiles à "+d.stars[0]+" pts")));});
+s.append(sHead("Préférences du bureau","Difficulté",v.close));s.append(body);
+s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn bA",onclick:v.close},ic("check",14),"Compris")));}
+function vStats(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"}),body=h("div",{class:"dwb"}),m=META;
+var closed=ARCH.length,okN=ARCH.filter(function(a){return a.ok;}).length,rate=closed?Math.round(100*okN/closed):0;
+function box(v,l,gold){return h("div",{class:"dst"+(gold?" gold":"")},h("b",{},String(v)),h("span",{},l));}
+function sec(icn,t){var d=h("div",{class:"stSec"},h("h4",{},ic(icn,14),t));body.append(d);return d;}
+function row2(a,b,rec){return h("tr",{},h("td",{},a),h("td",{class:rec?"rec":""},b));}
+var hrs=m.hours||0,hrsTxt=hrs>=1?Math.floor(hrs)+" h "+Math.round((hrs%1)*60)+" min":Math.round(hrs*60)+" min";
+body.append(h("div",{class:"dstats"},box(m.plays,"nuits jouées"),box(m.closedn,"affaires classées",true),box(rate+" %","affaires résolues"),box((m.uniqueDecors||0)+"/22","décors visités")));
+body.append(h("div",{class:"dstats"},box(hrsTxt,"temps au bureau"),box(fN(m.extracts),"extraits relevés"),box(fN(m.deds),"déductions"),box(fN(ACHS.got?Object.keys(ACHS.got).length:0),"succès")));
+var r1=sec("trophy","Records du bureau");
+r1.append(h("table",{class:"stTable"},
+row2("Meilleur score sur une affaire",m.bestScore?fN(m.bestScore)+" pts":"—",!!m.bestScore),
+row2("Affaire classée la plus rapide",m.fastestClose?mmss(m.fastestClose):"—",!!m.fastestClose),
+row2("Série de trois étoiles",(m.st3Streak||0)+" en cours · record "+(m.bestSt3Streak||0)),
+row2("Réquisitions acceptées d'affilée",(m.reqStreak||0)+" en cours · record "+(m.bestReqStreak||0)),
+row2("Affaires classées d'affilée",(m.okStreak||0)+" en cours · record "+(m.bestOkStreak||0)),
+row2("Affaires closes sans aucun fil mort",String(m.blinds||0)),
+row2("Points de mérite",fN(ACHS.merit))));
+var r2=sec("flask","Records par épreuve");
+var tbl=h("table",{class:"stTable"},h("tr",{},h("th",{},"Épreuve"),h("th",{},"Parties"),h("th",{},"Temps"),h("th",{},"Finesse"),h("th",{},"Entraînement")));
+Object.keys(GAMES).forEach(function(k){var g=GAMES[k],p=(m.gamePlays&&m.gamePlays[k])||0,r=m.records&&m.records[k],rt=m.recordsTrain&&m.recordsTrain[k],bf=(m.recF&&m.recF[k])||0;
+tbl.append(h("tr",{},h("td",{},g.title+(g.finale?" · finale":"")),h("td",{},p?String(p):"—"),h("td",{class:r?"rec":""},r?mmss(r.t):"—"),h("td",{},bf?Math.round(bf*100)+" %":"—"),h("td",{},rt?mmss(rt.t):"—")));});
+r2.append(tbl);
+r2.append(h("div",{class:"hint",style:"margin-top:9px"},ic("info",12),h("span",{},"Un temps est enregistré à la résolution, sans Précise. Les records d'entraînement sont comptés à part : les par y sont nominaux.")));
+var r3=sec("doc","Lecture et interrogatoires");
+var precL=(m.extracts+m.creux)?Math.round(100*m.extracts/(m.extracts+m.creux)):"—";
+r3.append(h("table",{class:"stTable"},
+row2("Extraits probants / extraits creux",fN(m.extracts)+" / "+fN(m.creux)+" · "+(typeof precL==="number"?precL+" % de justesse":"—")),
+row2("Documents lus en entier",String(m.docsRead||0)),
+row2("Documents épuisés jusqu'au grisé",String(m.grayed||0)),
+row2("Questions posées",fN(m.questions||0)),
+row2("Affaires avec les trois suspects interrogés",String(m.talkedAll||0))));
+var r4=sec("gavel","Fil, laboratoire, procureur");
+var dp=(m.deds+m.deadFils)?Math.round(100*m.deds/(m.deds+m.deadFils)):"—";
+r4.append(h("table",{class:"stTable"},
+row2("Fils justes / fils morts",fN(m.deds)+" / "+fN(m.deadFils)+" · "+(typeof dp==="number"?dp+" %":"—")),
+row2("Épreuves réussies (dont à 100 %)",fN(m.labs)+" · "+fN(m.f100)),
+row2("Matokus scellés",String(m.mordokus||0)),
+row2("Réquisitions acceptées / du premier coup",fN(m.accuses)+" / "+fN(m.reqFirsts)),
+row2("Réquisitions rejetées",String(m.wrongs||0)),
+row2("Intuitions / Précise utilisées",fN(m.hints)+" / "+fN(m.precise)),
+row2("Appels au cryptographe",String(m.vasseur||0))));
+dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("grid",12),"Registre du bureau"),h("h2",{class:"disp"},"Statistiques")),
+h("button",{class:"sx","aria-label":"Fermer",onclick:ov.close,html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.x+"</svg>"})));
+dw.append(body);
+dw.append(h("div",{class:"dwf"},h("button",{class:"btn bh sm",onclick:function(){ov.close();vDiff();}},ic("gauge",12),"Difficulté"),h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:ov.close},"Fermer")));}
 function vArch(){var dw=h("div",{class:"drawer"}),ov=sheet(dw,{cls:"oDrawer"});bump("archOpens",1);saveMeta();scanAch();
 var total=ARCH.reduce(function(s,a){return s+a.score;},0),body=h("div",{class:"dwb"});
 function fill(){body.innerHTML="";
 body.append(h("button",{class:"mrow gold",onclick:function(){ov.close();vPractice();}},ic("flask",17),
-h("span",{class:"grow"},h("b",{},"Salle d'entraînement"),h("small",{},"Les 12 mini-jeux + le Matoku, hors enquête"))));
+h("span",{class:"grow"},h("b",{},"Salle d'entraînement"),h("small",{},"Les 15 mini-jeux + le Matoku, hors enquête"))));
+body.append(h("button",{class:"mrow",onclick:function(){ov.close();vStats();}},ic("grid",17),h("span",{class:"grow"},h("b",{},"Statistiques du bureau"),h("small",{},"Records personnels, séries, temps par épreuve"))));
 if(!ARCH.length)body.append(h("p",{class:"empty"},"Le bureau n'a encore rien classé."));
 ARCH.forEach(function(a){body.append(h("div",{class:"card arch"},
 h("div",{class:"archTop"},h("h4",{},a.title),h("span",{class:"tag "+(a.ok?"tD":"tS")},a.ok?"Classée":"Non résolue")),
-h("div",{class:"archMeta"},h("span",{},fD(a.date)),stars(a.stars,11),h("span",{class:"archScore"},fN(a.score)+" pts")),
+h("div",{class:"archMeta"},h("span",{},fD(a.date)),stars(a.stars,11),(DIFFS[a.diff]?h("span",{class:"tag d"+a.diff.charAt(0).toUpperCase()},DIFFS[a.diff].name):null),h("span",{class:"archScore"},fN(a.score)+" pts")),
 h("div",{},h("button",{class:"btn bh sm",onclick:function(){ov.close();replay(a.decor);}},ic("refresh",12),"Rouvrir ce décor"))));});}
 fill();
 dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("archive",12),"Mémoire"),h("h2",{class:"disp"},"Archives"),
@@ -3634,7 +3725,7 @@ h("button",{class:"sx","aria-label":"Fermer",onclick:ov.close,html:'<svg viewBox
 dw.append(body);
 dw.append(h("div",{class:"dwf"},h("button",{class:"btn bA sm",onclick:function(){ov.close();newCase();}},ic("shuffle",12),"Nouvelle enquête"),
 h("span",{class:"grow"}),ARCH.length?h("button",{class:"btn bD sm",onclick:function(){confirmBox({title:"Effacer les archives ?",text:"Les dossiers classés seront perdus. Les succès sont conservés.",ok:"Effacer",danger:true,onOk:function(){ARCH=[];save("arch",ARCH);renderTop();fill();}});}},"Effacer"):null));}
-function vHelp(){var s=h("div",{class:"sheet"}),ov=sheet(s),body=h("div",{class:"sbody"});bump("helpOpens",1);saveMeta();scanAch();
+function vHelp(){var s=h("div",{class:"sheet"}),hT=Date.now(),ov=sheet(s,{onClose:function(){if(RUN){RUN.helpSec=(RUN.helpSec||0)+(Date.now()-hT)/1000;saveRun();}}}),body=h("div",{class:"sbody"});bump("helpOpens",1);saveMeta();scanAch();
 body.append(h("div",{class:"helpSec"},h("h3",{},"Une affaire tirée, pas écrite"),
 h("p",{},"Chaque nuit, le bureau tire un mobile, une méthode, trois alibis, un objet, un poste et un coupable dans des réserves indépendantes, puis assemble ",h("b",{},"quatre familles de déduction")," parmi neuf. Les quatre associations logiques du fil ne sont donc jamais les mêmes d'une affaire à l'autre : tantôt le vêtement et la frappe, tantôt la clé et la serrure, tantôt l'heure et le lieu, tantôt l'objet et son usure."),
 h("p",{style:"margin-top:7px"},"Les signes distinctifs et les références sont aussi rebattus entre les trois personnages : le châle gris n'appartient pas toujours à la même personne.")));
@@ -3651,7 +3742,7 @@ h("p",{},"Beaucoup de suspects ne donnent plus aucune heure à l'oral. Seule la 
 body.append(h("div",{class:"helpSec"},h("h3",{},"Le Matoku du procureur"),
 h("p",{},"Chaque case vaut de 1 à 6, dans sa couleur. Six valeurs différentes par ligne, colonne et bloc de 2×3, sans doublon dans une cage. La valeur s'écrit en grand au centre de la case ; les cases à fond ambré viennent de l'enquête et ne se changent pas."),
 h("p",{style:"margin-top:6px"},"Six valeurs par ligne, colonne et bloc de 2×3. Chaque cage en pointillé affiche « total courant / total à atteindre » : additionnez les valeurs de la cage, sans doublon. Le badge passe au vert quand le compte est bon, au rouge en cas de dépassement. Point blanc : valeurs consécutives. Point noir : l'une vaut le double de l'autre. Chevron : pointe vers la plus petite valeur.")));
-var gb=h("div",{class:"helpSec"},h("h3",{},"Les "+Object.keys(GAMES).length+" épreuves"));
+var gb=h("div",{class:"helpSec"},h("h3",{},"Les quinze épreuves et le Matoku"));
 Object.keys(GAMES).forEach(function(k,i){var g=GAMES[k];
 gb.append(h("div",{class:"helpGame"},ic(g.icon,15),h("div",{},h("b",{},"nº "+(i+1)+" — "+g.title+(g.finale?" (finale)":"")),
 h("small",{},typeof g.ob==="function"?"Quatre chiffres distincts. Pastille verte : bien placé. Pastille jaune : présent ailleurs.":g.ob))));});
@@ -3666,7 +3757,9 @@ s.append(sHead("Bureau · menu","MINUIT",ov.close));
 s.append(h("div",{class:"sbody"},
 row("shuffle","Nouvelle enquête","Tout est retiré : mobile, méthode, alibis, logique.",newCase),
 row("moon","Dossier du jour",new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date()),dailyCase),
-row("flask","Salle d'entraînement","Les 12 mini-jeux + le Matoku, hors enquête.",vPractice),
+row("gauge","Difficulté",(DIFFS[SET.diff]||DIFFS.inspecteur).name+" · pénalités ×"+(DIFFS[SET.diff]||DIFFS.inspecteur).pen+" · à la prochaine affaire",vDiff),
+row("grid","Statistiques","Records personnels, séries, temps par épreuve.",vStats),
+row("flask","Salle d'entraînement","Les 15 mini-jeux + le Matoku, hors enquête.",vPractice),
 row("trophy","Succès",achN()+"/"+ACH.length+" · "+fN(ACHS.merit)+" mérite",vAch,achN(),true),
 row("archive","Archives","Dossiers classés, points, nuits.",vArch,ARCH.length),
 row("help","Aide","La boucle, les liens, le Matoku.",vHelp)));
@@ -3674,7 +3767,7 @@ s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn
 function onboarding(){var steps=[
 {i:"shuffle",t:"L'affaire est tirée, pas écrite.",x:"Mobile, méthode, alibis, objet, poste et coupable sortent de réserves indépendantes. Surtout, les quatre associations logiques du fil sont tirées parmi neuf familles : la structure de l'enquête change vraiment d'une nuit à l'autre."},
 {i:"thread",t:"Ni les codes, ni les titres ne parlent.",x:"Les identifiants changent de format, les titres sont neutres, les positions battues, et les signes distinctifs sont redistribués entre les suspects. Seul le texte des indices permet de décider."},
-{i:"gauge",t:"Une affaire se gagne en finesse.",x:"Chaque geste compte : extraits creux, fils infondés et réquisitions bâclées coûtent cinq fois plus cher qu'avant. Lis, croise, vérifie — puis clique. Le bureau note chaque faute, et la note finale s'en souvient."}];
+{i:"gauge",t:"Une affaire se gagne en finesse.",x:"Chaque geste compte : extraits creux, fils infondés et réquisitions bâclées retirent des points, au tarif du niveau choisi. Lis, croise, vérifie — puis clique. Le bureau note chaque faute, et la note finale s'en souvient."}];
 var idx=0,s=h("div",{class:"sheet sSm"});
 var ov=sheet(s,{onClose:function(){SET.onb=true;save("set",SET);}});
 var ib=h("div",{class:"onbI"}),ti=h("h3",{class:"onbT"}),tx=h("p",{class:"onbX"}),dt=h("div",{class:"onbD"});
@@ -3706,6 +3799,10 @@ $("#menuBtn").addEventListener("click",vMenu);
 $("#soundBtn").addEventListener("click",function(ev){ev.stopPropagation();SND.init();SND.setMuted(SET.sound);
 toast(SET.sound?"Pluie sur les vitres — son activé.":"Le bureau se tait.","info",SET.sound?"sound":"mute");});
 document.addEventListener("pointerdown",function(){SND.init();SND.resume();},{capture:true});
+setInterval(function(){if(RUN&&!RUN.closed&&document.visibilityState!=="hidden"){bump("hours",1/60);saveMeta();scanAch();}},60000);
+document.addEventListener("pointerdown",function(){if(RUN)RUN.lastAct=Date.now();},true);
+document.addEventListener("keydown",function(){if(RUN)RUN.lastAct=Date.now();},true);
+setInterval(function(){if(RUN&&!RUN.closed&&RUN.lastAct&&Date.now()-RUN.lastAct>=600000&&document.visibilityState!=="hidden"){if(!RUN.hadIdle){RUN.hadIdle=true;saveRun();}}},30000);
 resume();soundBtn();achBadge();scanAch();
 if(!SET.onb)setTimeout(onboarding,450);
 </script>
