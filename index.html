@@ -137,6 +137,9 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .doc p{font-size:14.5px;line-height:1.8;margin:0 0 10px;color:#2f2718}
 .pass{display:inline;font:inherit;color:inherit;border-bottom:1.5px dotted rgba(140,90,0,.8);padding:1px 3px;border-radius:3px;background:rgba(160,106,0,.07);text-align:left;cursor:pointer}
 .pass:hover{background:rgba(255,176,32,.4)}
+.pass.contextPass{border-bottom-style:dashed;background:rgba(75,145,170,.10);border-bottom-color:rgba(75,145,170,.75)}
+.pass.contextPass:hover{background:rgba(75,145,170,.22)}
+.pass.contextPass.got{background:rgba(75,145,170,.18);color:inherit;border-bottom-color:rgba(75,145,170,.65);box-shadow:none}
 .pass.got{background:#2d1e05;border-bottom:2px solid #ffd884;font-weight:600;color:#ffe9c4;cursor:default;box-shadow:inset 0 0 0 1px rgba(255,216,132,.5)}
 .pass.got::before{content:"✓ ";font-family:var(--dp);font-size:10px;color:#ffd884}
 .pass.got::after{content:attr(data-code);font-family:var(--dp);font-size:9.5px;color:#ffd884;border:1.3px solid #ffd884;border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:super;background:rgba(255,176,32,.18)}
@@ -1095,37 +1098,37 @@ var MOTIVES=[
 {i:"Récupérer un carnet où tout était noté, heure par heure.",v:"Le carnet où tout était noté, heure par heure."}];
 var UNI={
 mer:{objects:["le carnet de veille","la bobine de câble","le compas de bord","le registre des feux","la clé du coffre à huile"],
-methods:["la vanne à huile a été vissée à la main, doigts gantés","le câble de lanterne a été sectionné net","le flotteur de secours a été détaché","la porte étanche a été bloquée par une cale","le feu a été masqué par une plaque de tôle"],
+methods:["la vanne à huile a été vissée à la main, doigts gantés","le câble de lanterne a été sectionné net","le flotteur de secours a été détaché","la porte étanche a été bloquée par une cale","le feu a été masqué par une plaque de tôle","la conduite de retour a été inversée depuis la vanne de purge","le câble du signal a été dérivé dans le boîtier de secours","le registre de veille a été remplacé par une copie préparée à l’avance"],
 posts:["la salle des machines","le poste de veille","la capitainerie","le môle nord"],
 alibis:[{f:"En mer depuis {h}, tous feux dehors. C'est écrit sur le journal de bord.",v:"En mer, tous feux dehors. L'heure est sur le journal, pas dans ma tête."},
 {f:"À la messe de minuit ; le sacristain m'a vue fermer à {h}.",v:"À la messe. Le sacristain m'a vue fermer, je ne regarde jamais l'heure."},
 {f:"À la capitainerie jusqu'à {h}, sur les registres.",v:"À la capitainerie, sur les registres. Les heures sont dessus."}]},
 scene:{objects:["le flacon de brume","le rouleau de rideau","le carnet de régie","la clé du casier","la bobine du portant"],
-methods:["le flacon de brume a été échangé pendant la panne de courant","le contrepoids du rideau a été desserré","la consigne de noir a été anticipée de cinq minutes","le tampon du casier a été forcé à la pince","l'étiquette du flacon a été recollée à l'envers"],
+methods:["le flacon de brume a été échangé pendant la panne de courant","le contrepoids du rideau a été desserré","la consigne de noir a été anticipée de cinq minutes","le tampon du casier a été forcé à la pince","l'étiquette du flacon a été recollée à l'envers","le flacon de réserve a été substitué pendant le changement de décor","la trappe de scène a été bloquée depuis la fosse","le carnet de régie a été réécrit à l’encre encore humide"],
 posts:["la coulisse gauche","la loge 2","le portant des flacons","la caisse du soir"],
 alibis:[{f:"En loge, un ourlet à finir. La couturière est entrée deux fois, la dernière à {h}.",v:"En loge, un ourlet à finir. On ne compte pas les minutes quand on coud."},
 {f:"En coulisse dès {h}, prête à entrer. Il faisait noir.",v:"En coulisse, prête à entrer. Il faisait noir, je n'ai vu aucune horloge."},
 {f:"Près de la caisse avec le comptable jusqu'à {h}.",v:"Près de la caisse, avec le comptable. Demandez-lui, je ne regarde pas ma montre."}]},
 rail:{objects:["la mallette de dossiers","le carnet du coursier","la clé d'agent","le badge de service","la bobine vidéo"],
-methods:["les quatre caméras ont été coupées depuis l'armoire de service, avec la clé d'agent","le signal a été brouillé par une bobine posée sur le rail","le verrou a été ouvert avec une clé de service, sans effraction","le poinçon du ticket a été refait à la main","l'aiguillage a été bloqué sur la voie morte"],
+methods:["les quatre caméras ont été coupées depuis l'armoire de service, avec la clé d'agent","le signal a été brouillé par une bobine posée sur le rail","le verrou a été ouvert avec une clé de service, sans effraction","le poinçon du ticket a été refait à la main","l'aiguillage a été bloqué sur la voie morte","le verrou de service a été neutralisé avec une cale taillée sur mesure","le registre de circulation a été antidaté avant la relève","le signal d’occupation a été maintenu au rouge depuis le boîtier secondaire"],
 posts:["la cabine 4","le quai opposé","l'armoire de service","le dépôt de nuit"],
 alibis:[{f:"En cabine 4, sur les registres, de {h} à l'aube.",v:"En cabine, sur les registres. Les heures sont dessus, pas dans ma mémoire."},
 {f:"Sur le quai opposé, appareil en main, de {h} à la fermeture. Clichés horodatés.",v:"Sur le quai opposé, appareil en main. Mes clichés sont horodatés, moi je ne le suis pas."},
 {f:"Au dépôt, inventaire signé à {h} par deux magasiniers.",v:"Au dépôt, un inventaire. Les magasiniers ont signé, lisez leurs heures."}]},
 livre:{objects:["le catalogue annoté","la page 44","la presse à dorer","le bon de sortie","le tampon d'atelier"],
-methods:["la page 44 du catalogue a été arrachée à la règle, puis le lot sorti sans bon","la reliure a été refaite à neuf pour masquer une substitution","le thé a été servi avec un sucre qui n'était pas du sucre","le bon de sortie a été antidaté","la fiche d'âge a été réécrite à l'encre neuve"],
+methods:["la page 44 du catalogue a été arrachée à la règle, puis le lot sorti sans bon","la reliure a été refaite à neuf pour masquer une substitution","le thé a été servi avec un sucre qui n'était pas du sucre","le bon de sortie a été antidaté","la fiche d'âge a été réécrite à l'encre neuve","la fiche de provenance a été remplacée avant l’inventaire","le bon de sortie a été copié puis signé avec un faux paraphe","la presse à dorer a servi à masquer une ancienne marque de propriété"],
 posts:["le comptoir de la réserve","l'atelier mitoyen","le rayon 44","le salon du soir"],
 alibis:[{f:"À Drouot jusqu'à {h}, vente du soir. Le commissaire-priseur m'a vue enchérir.",v:"À Drouot, la vente du soir. Le commissaire-priseur m'a vue enchérir, demandez-lui l'heure."},
 {f:"Rentré à {h}. L'atelier est mitoyen : on entend la boutique.",v:"Rentré chez moi. L'atelier est mitoyen : on peut être chez soi et entendre la boutique."},
 {f:"Dîner en ville jusqu'à {h} ; douze couverts et un maître d'hôtel bavard.",v:"Dîner en ville, douze couverts. Un maître d'hôtel bavard vous dira ce que vous voulez."}]},
 presse:{objects:["la page fraîche","le volant de presse","le jeu de tampons","le bon de commande","la matrice du sceau"],
-methods:["la seconde presse a été réglée par une main formée, atelier vide","le volant a été tourné à la main pour effacer un comptage","les tampons authentiques ont servi à signer des actes faux","la page a été tirée deux fois, la seconde sans bon","la matrice du sceau a été chauffée pour rester marquée"],
+methods:["la seconde presse a été réglée par une main formée, atelier vide","le volant a été tourné à la main pour effacer un comptage","les tampons authentiques ont servi à signer des actes faux","la page a été tirée deux fois, la seconde sans bon","la matrice du sceau a été chauffée pour rester marquée","la matrice du tampon a été inversée pour produire une empreinte falsifiée","le compteur de tirage a été bloqué avant le dernier passage","le registre des corrections a été remplacé après le bouclage"],
 posts:["l'établi du fond","le marbre de l'entrée","la cage aux tampons","le café du coin"],
 alibis:[{f:"Au chevet de ma mère jusqu'à {h}. La voisine m'a apporté du café.",v:"Au chevet de ma mère. La voisine est passée avec du café, je ne sais pas quand."},
 {f:"Au café jusqu'à {h}, puis rentré. On a le droit de rentrer sans témoin.",v:"Au café, puis rentré. On a le droit de rentrer sans témoin et sans regarder l'horloge."},
 {f:"Parti à {h}, bon signé. Deux kilomètres de tournée ensuite.",v:"Parti en tournée, bon signé. L'heure est sur le bon, pas sur moi."}]},
 autre:{objects:["le registre de bord","la clé de secours","le carnet de comptes","la bobine de scellé","le gant de service"],
-methods:["le compteur a été remis à zéro à la main","le scellé a été refait avec une bobine neuve","la clé de secours a été recopiée dans du savon","le carnet a été amputé d'une page au massicot","le gant de service a été retourné pour cacher une trace"],
+methods:["le compteur a été remis à zéro à la main","le scellé a été refait avec une bobine neuve","la clé de secours a été recopiée dans du savon","le carnet a été amputé d'une page au massicot","le gant de service a été retourné pour cacher une trace","le registre de garde a été substitué pendant la relève","le scellé a été déplacé puis reposé avec une empreinte reproduite","le mécanisme de fermeture a été neutralisé depuis le panneau intérieur"],
 posts:["le local technique","le bureau de nuit","le couloir de service","le poste de garde"],
 alibis:[{f:"En service dès {h}, jusqu'au terminus.",v:"En service, jusqu'au terminus. On ne relève pas les heures en roulant."},
 {f:"En cabine de tête, carnet tenu heure par heure depuis {h}.",v:"En cabine de tête, le carnet ouvert. Tout y est, heure par heure — lisez-le."},
@@ -1397,6 +1400,26 @@ function TPLS(){return [
  l:function(c){return{icon:"wave",src:"Laboratoire · horodatage",x:"Un capteur indépendant enregistre une anomalie à "+c.hT+", localisée à "+c.key+". Deux horloges, quelques minutes d'écart, même endroit."};},
  d:function(c){return{ti:["Deux horloges, un lieu","Le passage situé"],tx:"La main courante dit "+c.hR+" à "+c.key+" ; le capteur dit "+c.hT+" au même endroit. Le passage est situé, à quelques minutes près."};}}
 ];}
+var MTR=[["un géomètre réglé en espèces pour poser des bornes avant que l'offre de vendredi n'expire", "{c} m'a emprunté un décamètre et voulait savoir où l'on range les plans du cadastre."], ["un courrier annonce la visite d'un expert jeudi ; la valeur déclarée a été raturée, à la hausse", "{c} m'a demandé deux fois à quelle heure passait « l'homme de jeudi », et si on pouvait le devancer."], ["une coupure de presse jaunie, dix ans d'âge : un nom souligné à l'encre fraîche, et les mots « devant tous »", "Au dernier repas, quelqu'un a reparlé de la fameuse soirée. {c} riait encore moins que d'habitude, et a dit que son tour viendrait."], ["un tableau de service où une seule place est entourée, avec en marge : « sauf désistement avant lundi »", "{c} essayait déjà le fauteuil d'à côté et demandait ce qui se passe quand quelqu'un ne se présente pas."], ["une convocation chez un graphologue, fixée au lendemain matin, au sujet d'une « signature à comparer »", "{c} s'est exercé des soirs entiers à écrire, puis a brûlé toutes les feuilles dans le poêle."], ["la lettre de mission d'un vérificateur aux comptes, avec onze lignes cochées dans la marge", "{c} restait tard à feuilleter les registres et a sursauté quand on a parlé du contrôleur."], ["le bon de réservation d'une colonne en première page, « à confirmer avant le bouclage des autres »", "{c} téléphonait à voix basse à une rédaction et répétait qu'il fallait être les premiers."], ["un devis et une facture pour les mêmes fournitures : la seconde annonce exactement le double", "{c} cherchait partout les vieux talons de livraison, en disant qu'ils ne devaient pas traîner."], ["un relevé de dépenses du foyer, chaque nuit du jeudi barrée, et la mention « il faut que ça cesse »", "{c} m'a confié ne plus dormir à cause de ce qui se trafique sous son propre toit."], ["une reconnaissance de dette à échéance du matin, et au dos le prix proposé « pour la bobine »", "Des messieurs ont attendu {c} à la sortie ; dans la soirée, {c} demandait qui achète les enregistrements."], ["une liasse de notes de frais dont les numéros de tickets se suivent sur trois mois différents", "{c} a voulu reprendre son classeur de reçus, prétextant une erreur de rangement."], ["une circulaire : tout contrôle ouvert suspend les gratifications de fin d'année, sans recours", "{c} comptait déjà sur l'argent de décembre pour le loyer et pestait contre la venue des inspecteurs."], ["une demande de consultation d'archives, renouvelée chaque année depuis onze ans, toujours refusée", "{c} m'a dit qu'il ne manquait qu'un seul feuillet, et que cette fois on ne demanderait plus la permission."], ["un faire-part pas encore envoyé, avec au dos un calcul de parts refait après la noce", "{c} a demandé, l'air de rien, si un testament change quand on passe devant le maire."], ["la copie d'un acte de caution engageant toute une famille, où un seul prénom est entouré", "{c} m'a parlé d'un frère qui signe tout ce qu'on lui tend, et qu'il faudrait bien rattraper."], ["un projet de contrat avec un second fournisseur, au nom de la victime, à signer lundi", "{c} répétait qu'ici il n'y a place que pour une seule enseigne, et que ça durerait."], ["des talons de retraits mensuels, la somme montant à chaque fois, sans destinataire", "{c} glissait une enveloppe sous une porte chaque premier du mois, la mine de plus en plus grise."], ["une page arrachée : des heures alignées minute par minute, et « la suite est dans le petit livre noir »", "{c} m'a demandé si la victime notait vraiment tout, et dans quelle poche."]];
+MTR.forEach(function(t,i){MOTIVES[i].p=t[0];MOTIVES[i].r=t[1];});
+/* Banque élargie : chaque mobile possède une trace documentaire, un témoignage indirect et une famille narrative. */
+var EXTRA_MOTIVES=[
+{i:"Empêcher la vente d'un bien dont la valeur réelle aurait ruiné son détenteur.",v:"La vente d'un bien dont la vraie valeur devait rester cachée.",p:"Une estimation contradictoire, annotée : « ne surtout pas transmettre avant la signature ».",r:"{c} a fait venir deux experts, puis a demandé que le second rapport disparaisse.",tag:"financial"},
+{i:"Récupérer une somme détournée avant qu'un associé ne découvre le manque.",v:"Une somme détournée qu'un associé était sur le point de découvrir.",p:"Un rapprochement de caisse : trois versements manquent, tous validés par la même initiale.",r:"{c} demandait qui avait accès aux doubles des comptes et quand le prochain rapprochement aurait lieu.",tag:"financial"},
+{i:"Faire taire une personne qui pouvait prouver une identité usurpée.",v:"Une identité usurpée qu'une personne pouvait prouver.",p:"Une copie d'état civil porte deux écritures différentes sur la même date de naissance.",r:"{c} s'est renseigné sur les registres anciens et sur la personne qui pouvait les consulter.",tag:"secret"},
+{i:"Empêcher la publication d'une lettre qui aurait détruit une réputation.",v:"Une lettre dont la publication aurait détruit une réputation.",p:"Une enveloppe ouverte, adressée à la rédaction, avec la mention « à publier si rien ne change ».",r:"{c} a supplié qu'on ne reparle plus de cette lettre et cherchait à savoir qui l'avait lue.",tag:"reputation"},
+{i:"Écarter un rival avant l'attribution d'une charge très convoitée.",v:"Une charge convoitée qui devait revenir à un rival.",p:"Un procès-verbal de nomination provisoire, annoté du nom d'un seul concurrent.",r:"{c} répétait que la décision n'était pas définitive et demandait ce qui pouvait encore l'invalider.",tag:"power"},
+{i:"Protéger un proche impliqué dans une faute qui allait être révélée.",v:"Un proche impliqué dans une faute qui allait être révélée.",p:"Une lettre familiale demande de « prendre tout sur soi » avant l'arrivée des inspecteurs.",r:"{c} a demandé si une faute commise par un parent pouvait retomber sur toute la famille.",tag:"family"},
+{i:"Récupérer un objet transmis illégalement et dont la provenance allait être vérifiée.",v:"Un objet à la provenance douteuse dont la vérification approchait.",p:"Un reçu sans vendeur, daté du lendemain de la disparition de l'objet.",r:"{c} cherchait à savoir si l'inventaire serait fait pièce par pièce ou seulement par valeur globale.",tag:"theft"},
+{i:"Faire cesser une menace qui exigeait toujours davantage d'argent.",v:"Une menace qui exigeait toujours davantage d'argent.",p:"Deux billets identiques, le second portant une somme doublée et la date d'un prochain rendez-vous.",r:"{c} a demandé si l'on pouvait faire disparaître une dette sans que le créancier s'en aperçoive.",tag:"blackmail"},
+{i:"Empêcher la fermeture d'un établissement qui faisait vivre plusieurs proches.",v:"La fermeture d'un établissement qui faisait vivre plusieurs proches.",p:"Une notification de fermeture provisoire, avec une liste de salariés dont les noms sont entourés.",r:"{c} disait que tout le monde serait à la rue si la décision était confirmée.",tag:"family"},
+{i:"Éviter une sanction pour une falsification commise plusieurs années auparavant.",v:"Une falsification ancienne qui allait enfin être vérifiée.",p:"Un ancien formulaire porte une date grattée et une encre différente sur la signature.",r:"{c} demandait si les archives conservaient les brouillons et les doubles des formulaires.",tag:"fraud"},
+{i:"Obtenir le contrôle d'un commerce avant l'arrivée d'un concurrent mieux financé.",v:"Un commerce que la victime s'apprêtait à céder à un concurrent.",p:"Un projet de cession avec deux offres ; l'une est barrée au crayon rouge.",r:"{c} a proposé de racheter l'affaire, puis a menacé de faire échouer la vente.",tag:"power"},
+{i:"Se venger d'une trahison intime que la victime niait publiquement.",v:"Une trahison intime que la victime continuait de nier.",p:"Une photographie découpée dans un album, avec au dos une date et deux initiales.",r:"{c} a demandé si la victime avait conservé les lettres de cette époque et à qui elle en avait parlé.",tag:"revenge"}
+];
+MOTIVES=MOTIVES.concat(EXTRA_MOTIVES);
+var MOTIVE_TAGS=["financial","financial","revenge","power","secret","fraud","reputation","financial","family","blackmail","fraud","financial","secret","family","family","power","blackmail","secret"];
+MOTIVES.forEach(function(m,i){if(!m.tag)m.tag=MOTIVE_TAGS[i]||"secret";});
 function buildCase(did,seed,dk,seq){
 var D=null;for(var i=0;i<DECORS.length;i++)if(DECORS[i].id===did)D=DECORS[i];if(!D)D=DECORS[0];
 var r=rng(seed),U=UNI[D.uni];
@@ -1408,7 +1431,21 @@ var cp=cast[ci];
 var inn=cast.filter(function(s,k){return k!==ci;});
 var wit=inn[0],oth=inn[1]||inn[0];
 var motives=shuf(r,MOTIVES).slice(0,3);
-var method=pick(r,U.methods),obj=pick(r,U.objects);
+var culpritMotive=motives[ci];
+/* Le geste reste propre au décor, mais sa sélection privilégie une manière d'agir compatible avec l'enjeu. */
+var METHOD_FIT={
+ financial:/registre|bon|carnet|clé|cle|compteur|vanne|page|tampon|volant|aiguillage|câble|cable|bobine|verrou|sorti|refait/i,
+ fraud:/registre|bon|tampon|page|compteur|carnet|signature|clé|cle|volant|matrice|poinçon|poincon/i,
+ secret:/porte|flacon|rideau|caméra|camera|câble|cable|page|carnet|scellé|scelle|clé|cle|étiquette|etiquette/i,
+ reputation:/flacon|rideau|tampon|page|brume|verre|geste|cliché|cliche|micro|signal|feu|caméra|camera|masqué|masque|lumière|lumiere/i,
+ revenge:/bloqué|bloque|desserré|dessere|échangé|echange|masqué|masque|verre|contrepoids|aiguillage|retourné|retourne|détaché|detache|substitué|substitue|refait/i,
+ power:/clé|cle|verrou|poste|tampon|matrice|aiguillage|registre|armoire|presse/i,
+ family:/porte|clé|cle|registre|carnet|scellé|scelle|verrou|page|compteur/i,
+ blackmail:/carnet|bobine|micro|câble|cable|caméra|camera|page|porte|clé|cle|scellé|scelle/i,
+ theft:/clé|cle|verrou|porte|page|objet|carnet|registre|bon|bobine/i
+};
+var fit=METHOD_FIT[culpritMotive.tag],methodPool=fit?U.methods.filter(function(x){return fit.test(x);}):[];
+var method=pick(r,methodPool.length?methodPool:U.methods),obj=pick(r,U.objects);
 var posts=U.posts.filter(function(p){return p!==D.key&&p!==D.alt;});
 var post=posts.length?pick(r,posts):pick(r,U.posts);
 var hR=String(ri(r,21,23)).padStart(2,"0")+"h"+pick(r,["00","15","30","45"]);
@@ -1426,7 +1463,7 @@ var all=TPLS();
 var spines=all.filter(function(t){return t.spine;});
 var spine=pick(r,spines);
 var famsUsed={};famsUsed[spine.fam]=true;
-var restPool=shuf(r,all.filter(function(t){return t.fam!==spine.fam;}));
+var restPool=shuf(r,all.filter(function(t){return !t.spine;}));
 var chosen=[spine];
 for(var i2=0;i2<restPool.length&&chosen.length<4;i2++){var t2=restPool[i2];
 if(famsUsed[t2.fam])continue;famsUsed[t2.fam]=true;chosen.push(t2);}
@@ -1508,20 +1545,28 @@ if(i%2===0){dA.push(para(seg));}else{dB.push(para(seg));}});
 while(dA.length<3)dA.push(r()<.5?para(nd()):filler());
 while(dB.length<3)dB.push(r()<.5?para(nd()):filler());
 dA.push(para(nd()));dB.push(para(nd()));
+var contexts=[];
+shuf(r,motives).forEach(function(m,i){
+var id="CTX"+i,src=["Épinglé au dossier, sans nom","Retrouvé dans une corbeille, non signé","Recopié par le greffe, auteur inconnu"][i];
+var rec={id:id,text:m.p,source:src,motiveTag:m.tag};contexts.push(rec);
+(i%2?dB:dA).push([{x:src+" : "+m.p+". ",ctx:id}]);
+});
 var docs=[{id:"dA",title:fillS(D.docTitle,ctx),source:D.docSrc,style:"serif",paras:shuf(r,dA)},
 {id:"dB",title:"Déposition du témoin de nuit",source:"Recueillie au petit matin — témoin : "+wit.name,style:"sten",paras:shuf(r,dB)},
 {id:"dC",title:"Recueil des dépositions",source:"Trois dépositions écrites",style:"serif",paras:shuf(r,dC)}];
 /* saisies du laboratoire : preuves versées en interrogatoire, une seule fois chacune, 4 au maximum */
-var saisiePool=shuf(r,clues.filter(function(c){return c.kind==="lab";}));
+var saisiePool=shuf(r,clues.filter(function(c){return c.kind==="lab";})).filter(function(c){return c.id!=="L"+spine.k;});
 var saisies=[],saisieCount=0,saisieMax=4;
 cast.forEach(function(s,k){
 var n=Math.min(ri(r,1,2),saisieMax-saisieCount),mine=[];
 while(mine.length<n&&saisiePool.length)mine.push(saisiePool.shift());
 saisieCount+=mine.length;
 saisies.push(mine);});
+var witnessShift=pick(r,[1,2]);
 var sus=cast.map(function(s,k){
+var target=(k+witnessShift)%3, witnessLead=pick(r,["J'ai entendu parler de ceci, sans être certain de tout : ","Je ne sais pas ce qu'il en dira, mais j'ai remarqué : ","Je n'ai pas tous les détails, mais j'ai remarqué ceci : ","Je préfère ne pas m'avancer ; voici ce que j'ai entendu : "]);
 var qa=[{q:"Où étiez-vous cette nuit-là ?",a:[s._oral]},
-{q:"Qu'aviez-vous à perdre dans cette affaire ?",stake:true,a:["Parlons franchement, puisque tout se sait tôt ou tard. ",{x:motives[k].i,n:"Un intérêt n'est pas un geste : le bureau note l'enjeu, mais il ne prouve rien."}," Voilà. Vous cherchez un geste, pas un mobile — et ce n'est pas une preuve."]}];
+{q:"Qu'est-ce qui se jouait, ces jours-ci ?",stake:true,a:[witnessLead,fillS(motives[target].r,{c:cast[target].name})]}];
 if(s.name===wit.name){var gest=method.charAt(0).toUpperCase()+method.slice(1);
 var isMeth=chosen.some(function(t){return t.fam==="method";});
 var methTpl=chosen.filter(function(t){return t.fam==="method";})[0];
@@ -1533,22 +1578,22 @@ else qa.push({q:"Que savez-vous du geste lui-même ?",a:[nd()," Je n'ai rien vu 
 var sais=saisies[k].filter(Boolean);
 if(sais.length){
 sais.forEach(function(c2){c2.mentionedBy=s.name;});
-var parts=[pick(r,["On me montre ça ? Voyez-vous ça. ","Tenez, regardez — et jugez après. ","Mes affaires, mes traces : le bureau est bien documenté. "])];
+var parts=[pick(r,["On me montre ça ? Voyez-vous ça. ","Tenez, lisez — et jugez après. ","Le bureau est bien documenté. Voyons ce papier. "])];
 sais.forEach(function(c2,i2){
 parts.push({x:(i2?"; ":"")+"Saisie n° "+c2.code+" — "+c2.text,c:c2.id});
 if(i2<sais.length-1)parts.push(" ; ");});
-parts.push(pick(r,[" Voilà ce qu'on a trouvé sur moi. Est-ce tout, ou faut-il s'attendre à pire ?"," C'est à moi, oui. Et alors ? Vous en ferez ce que le bureau voudra."," Je ne peux rien nier : c'est signé, scellé, et tenu contre moi."]));
-qa.push({q:"Vos mains, vos affaires — que dit le labo ?",a:parts});}
-else qa.push({q:"Vos mains, vos affaires — que dit le labo ?",a:["On n'a rien sur moi, et ça se voit : cherchez mieux."," Le labo n'a rien à me montrer, et je ne vais pas l'aider. "]});
+parts.push(pick(r,[" Je ne vois là aucun nom, et certainement pas le mien."," Et en quoi cela me regarde ? Rien ne me désigne là-dedans."," Faites-en ce que vous voulez : ce relevé n'accuse personne."]));
+qa.push({q:"Que pensez-vous de ce relevé du labo ?",a:parts});}
+else qa.push({q:"Que pensez-vous de ce relevé du labo ?",a:["On ne m'a soumis aucun relevé."," Revenez quand vous aurez quelque chose à me montrer."]});
 return{id:"s"+k,name:s.name,role:s.role,hat:s.hat,look:s.look,sign:s.sign,mark:s.mark,alibi:s._oral,hourHidden:s._hidden,motive:motives[k],qa:qa};});
 /* réparer les ids texte des déductions method (interrogatoire) */
 ded.forEach(function(d){if(byId[d.a]&&!byId[d.a])d.a=d.a;});
-var crit=pick(r,ded),critPiece=pieces[3];
+var crit=ded.filter(function(d){return d.tpl===spine.k;})[0],critPiece=pieces[3];
 for(var pi=0;pi<pieces.length;pi++)if(pieces[pi].unlocks.indexOf(crit.b)>=0)critPiece=pieces[pi];
-var mo=shuf(r,motives);var mi=mo.indexOf(motives[ci]);if(mi<0)mi=0;
+var mo=shuf(r,motives.concat(shuf(r,MOTIVES.filter(function(m){return motives.indexOf(m)<0;})).slice(0,3)));var mi=mo.indexOf(motives[ci]);if(mi<0)mi=0;
 return{decor:D.id,code:"Nº "+(hash(D.id+seed)%900+100),title:D.title,tag:D.tag,place:D.place,date:D.night,
 brief:D.brief,note:"Les heures circulent : veille, consignes, appareils déréglés. Seules celles que deux sources donnent ensemble comptent. Les titres et les codes ne disent rien du contenu.",
-suspects:sus,docs:docs,pieces:pieces,clues:clues,deductions:ded,motives:mo,perm:shuf(r,range(12)),
+suspects:sus,docs:docs,pieces:pieces,clues:clues,deductions:ded,motives:mo,contexts:contexts,perm:shuf(r,range(12)),
 solution:{suspect:"s"+ci,motive:mi,piece:critPiece.id,criterion:crit.id},
 epilogue:fillS(D.epi,{c:cp.name,mot:motives[ci].i}),seed:seed,diffKey:dk,seq:seq||0};}
 /* ================= ÉTAT ================= */
@@ -1597,12 +1642,12 @@ if(o.daily)seq=hash("minuit"+todayKey())%997;else{META.cases++;seq=META.cases;sa
 CASE=buildCase(did,seed,SET.diff,seq);
 if(o.daily)bump("days",1);bump("playsTotal",1);
 var h=new Date().getHours();if(h===3)bump("deepNight",1);if(h>=4&&h<5)bump("a4am",1);
-RUN={decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[],t0:Date.now()};
+RUN={v:2,decor:did,seed:seed,seq:seq,diff:SET.diff,daily:!!o.daily,tab:"dossier",score:0,pts:fPts(),stats:fStats(),tokens:{intu:D().intu,pre:D().pre},pieces:{},found:[],ded:[],pos:{},log:[],asked:{},read:{},contextRead:{},att:0,dead:0,tries:{},mDone:false,closed:false,verdict:null,newAch:[],t0:Date.now()};
 logLine("sys","Ouverture du dossier « "+CASE.title+" » ("+CASE.code+").");saveRun();renderAll();scanAch();}
 function resume(){var r=load("run",null);
-if(!r||!DECORS.some(function(d){return d.id===r.decor;})){newRun(nextDecor());return;}
+if(!r||r.v!==2||!DECORS.some(function(d){return d.id===r.decor;})){newRun(nextDecor());return;}
 RUN=r;RUN.pts=Object.assign(fPts(),RUN.pts||{});RUN.stats=Object.assign(fStats(),RUN.stats||{});
-RUN.tokens=Object.assign({intu:3,pre:1},RUN.tokens||{});
+RUN.tokens=Object.assign({intu:3,pre:1},RUN.tokens||{});if(!RUN.contextRead||typeof RUN.contextRead!=="object")RUN.contextRead={};
 ["newAch","found","ded","log"].forEach(function(k){if(!Array.isArray(RUN[k]))RUN[k]=[];});
 ["pieces","pos","asked","read"].forEach(function(k){if(!RUN[k]||typeof RUN[k]!=="object")RUN[k]={};});
 if(typeof RUN.dead!=="number")RUN.dead=0;if(typeof RUN.att!=="number")RUN.att=0;
@@ -1962,6 +2007,8 @@ h("span",{class:"stamp "+(RUN.verdict.ok?"sR":"sG"),style:"font-size:12px"},RUN.
 h("div",{style:"flex:1;min-width:110px;font-family:var(--mo);font-size:11px;color:#5d5236"},fN(RUN.verdict.score)+" pts · "+fD(RUN.verdict.date)),stars(RUN.verdict.stars,14));
 VIEW.append(h("section",{class:"dossier"},h("div",{},rep,bn),h("aside",{class:"side"},obj,tok,acc,ac,tr,rl)));}
 function passNode(s,docId){if(typeof s==="string")return document.createTextNode(s);
+if(s.ctx){var seen=!!(RUN.contextRead&&RUN.contextRead[s.ctx]);var cb=h("button",{class:"pass contextPass"+(seen?" got":""),type:"button",disabled:seen});cb.textContent=s.x;
+if(!seen)cb.addEventListener("click",function(ev){ev.preventDefault();if(!RUN.contextRead)RUN.contextRead={};RUN.contextRead[s.ctx]=true;saveRun();cb.classList.add("got");cb.disabled=true;var item=(CASE.contexts||[]).filter(function(x){return x.id===s.ctx;})[0];if(item)logLine("context","Élément de contexte consulté — « "+item.source+" ». À rapprocher des témoignages.");SND.fx("paper");toast("Note de contexte versée au carnet. Aucun point : elle sert au recoupement.","ok","journal");});return cb;}
 var key=s.c?"p:"+s.c:"n:"+hash(s.x),got=!!(s.c&&RUN.found.indexOf(s.c)>=0),dead=RUN.read[key]===true,auto=false;
 if(!s.c&&!got&&!dead&&docId){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===docId)d=CASE.docs[i];
 if(d){var p=dProg(d);auto=p.total>0&&p.got===p.total;}}
@@ -1972,7 +2019,7 @@ b.addEventListener("click",function(ev){ev.preventDefault();try{extract(s,b,docI
 return b;}
 function grayDoc(id){var d=null;for(var i=0;i<CASE.docs.length;i++)if(CASE.docs[i].id===id)d=CASE.docs[i];if(!d)return;
 var p=dProg(d);if(!(p.total>0&&p.got===p.total))return;
-var ns=document.querySelectorAll('[data-doc="'+id+'"] .pass');
+var ns=document.querySelectorAll('[data-doc="'+id+'"] .pass:not(.contextPass)');
 for(var k=0;k<ns.length;k++)if(!ns[k].classList.contains("got")){ns[k].classList.add("no");ns[k].disabled=true;}}
 function extract(s,b,docId){if(!RUN||b.disabled)return;
 if(s.c){var c=CL(s.c);
@@ -2043,7 +2090,7 @@ for(var i=0;i<c.clues.length-f.length;i++)cg.append(h("div",{class:"ghost"},ic("
 VIEW.append(cg);}}
 function vSuspects(){var c=CASE,q=qProg();
 VIEW.append(h("div",{class:"stitle"},h("div",{class:"grow"},h("div",{class:"kick"},ic("users",12),"Salle d'interrogatoire"),h("h2",{class:"disp"},"Trois ombres au tableau")),h("span",{class:"cnt","data-qp":"1"},q.got+"/"+q.total+" preuve")));
-VIEW.append(h("div",{class:"hint"},ic("quote",13),h("span",{},"Les fiches ne donnent ni mobile ni culpabilité. Beaucoup de suspects ne précisent aucune heure à l'oral : seule la déposition écrite la consigne — et pas toujours. Chaque extrait probant du dossier écrit porte un nom : croise la lecture avec la fiche du suspect, l'alibi déclaré et le signe distinctif. Les enjeux se disent en interrogatoire, question en violet. Une seule réponse décrit le geste : elle se relève comme un extrait.")));
+VIEW.append(h("div",{class:"hint"},ic("quote",13),h("span",{},"Les fiches ne donnent ni mobile ni culpabilité. Beaucoup de suspects ne précisent aucune heure à l'oral : seule la déposition écrite la consigne — et pas toujours. Chaque extrait probant du dossier écrit porte un nom : croise la lecture avec la fiche du suspect, l'alibi déclaré et le signe distinctif. Personne n'avoue son mobile : la question en violet fait parler chacun d'un autre, à recouper avec les papiers sans nom du dossier écrit. Une seule réponse décrit le geste : elle se relève comme un extrait.")));
 var g=h("div",{class:"sgrid"});
 c.suspects.forEach(function(s){var nt=notesFor(s.id);
 var sealed=c.deductions.filter(function(d){return d.note&&d.note.suspect===s.id&&RUN.ded.indexOf(d.id)<0;}).length;
@@ -2249,13 +2296,13 @@ s.append(sHead("Déduction · "+t.label,fresh?"Le fil se resserre":"Déduction �
 s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn bA",onclick:v.close},ic("check",14),"Continuer")));
 var cancel=tw(tx,d.text,58),g=setInterval(function(){if(!v.el.isConnected){cancel();clearInterval(g);}},500);
 if(fresh){SND.fx("stamp");var r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+80,28);}}
-function vCarnet(){var grp={all:null,preuves:["preuve","extrait","indice"],fil:["fil"],sys:["sys","faute","succes"]};
-var icn={preuve:"flask",extrait:"mark",indice:"pin",fil:"thread",sys:"info",faute:"alert",succes:"trophy"};
+function vCarnet(){var grp={all:null,preuves:["preuve","extrait","indice"],context:["context"],fil:["fil"],sys:["sys","faute","succes"]};
+var icn={preuve:"flask",extrait:"mark",indice:"pin",context:"journal",fil:"thread",sys:"info",faute:"alert",succes:"trophy"};
 var list=h("div",{class:"loglist"}),rows=RUN.log.filter(function(x){return !grp[logFilter]||grp[logFilter].indexOf(x.k)>=0;});
 if(!rows.length)list.append(h("p",{class:"empty"},"Rien à cette page du registre."));
 rows.forEach(function(x){list.append(h("div",{class:"logrow"},h("span",{class:"logI"},ic(icn[x.k]||"info",13)),h("span",{class:"logT"},fT(x.t)),h("p",{},x.x)));});
 var seg=h("div",{class:"seg"});
-[["all","Tout"],["preuves","Preuves"],["fil","Le fil"],["sys","Système"]].forEach(function(p){
+[["all","Tout"],["preuves","Preuves"],["context","Contexte"],["fil","Le fil"],["sys","Système"]].forEach(function(p){
 seg.append(h("button",{class:logFilter===p[0]?"on":"",onclick:function(){logFilter=p[0];renderView();SND.fx("click");}},p[1]));});
 VIEW.append(h("div",{class:"stitle"},h("div",{class:"grow"},h("div",{class:"kick"},ic("journal",12),"Registre"),h("h2",{class:"disp"},"Main courante")),seg));
 VIEW.append(list);}
@@ -3387,7 +3434,7 @@ h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:ov.close},"Fermer
 function vReq(){var c=CASE;
 if(RUN.ded.length<c.deductions.length){toast("Le fil n'est pas complet.","warn","thread");return;}
 var cp=c.pieces[3];
-if(cp&&!(RUN.pieces[cp.id]&&RUN.pieces[cp.id].done)){toast("Le coffre scellé n'a pas cédé — le procureur exige la pièce décisive.","warn","lock");SND.fx("err");return;}
+if(cp&&!(RUN.pieces[cp.id]&&RUN.pieces[cp.id].done)){toast("Le coffre scellé n'a pas cédé — le procureur exige la pièce sous scellé.","warn","lock");SND.fx("err");return;}
 if(RUN.closed){vVerdict();return;}
 var cln=[],sht=h("div",{class:"sheet sLg"}),body=h("div",{class:"sbody"}),foot=h("div",{class:"sfoot"});
 var ov=sheet(sht,{onClose:function(){cln.forEach(function(f){try{f();}catch(x){}});cln.length=0;}});
@@ -3417,13 +3464,11 @@ SND.fx("stamp");bAt(sht,32);toast("Matoku scellé. Le procureur passe aux questi
 setTimeout(phaseB,420);}};
 try{GAMES.mordoku.mount(host,api);}catch(e){host.append(h("div",{class:"mgNote",style:"color:#ff8d99;padding:20px"},"Le Matoku n'a pas pu être dressé. Utilise « Nouvelle grille »."));}}
 function phaseB(){body.innerHTML="";foot.innerHTML="";
-var sel={s:null,m:null,p:null},cd=DD(CASE.solution.criterion);
+var sel={s:null,m:null,p:null};
 var rc=h("div",{class:"recapWrap"},h("table",{class:"recap"},
-h("tr",{},h("th",{},"Déduction"),h("th",{},"Nature"),h("th",{},"Extrait"),h("th",{},"Analyse · pièce")),
-CASE.deductions.map(function(d){var lab=CL(d.b),pp=null;
-for(var i=0;i<CASE.pieces.length;i++)if(CASE.pieces[i].unlocks.indexOf(d.b)>=0)pp=CASE.pieces[i];
-return h("tr",{},h("td",{},h("b",{},d.title)),h("td",{style:"color:"+TYPES[d.type].color},TYPES[d.type].glyph+" "+TYPES[d.type].label),
-h("td",{},(CL(d.a)?CL(d.a).code:"?")+" — "+(CL(d.a)?CL(d.a).title:"?")),h("td",{},(lab?lab.code:"?")+" — "+(pp?pp.name:"?")));})));
+h("tr",{},h("th",{},"Déduction"),h("th",{},"Nature"),h("th",{},"Extrait")),
+CASE.deductions.map(function(d){return h("tr",{},h("td",{},h("b",{},d.title)),h("td",{style:"color:"+TYPES[d.type].color},TYPES[d.type].glyph+" "+TYPES[d.type].label),
+h("td",{},(CL(d.a)?CL(d.a).code+" — "+CL(d.a).title:"?")));})));
 var sr=h("div",{class:"accSus"}),sbs=CASE.suspects.map(function(s){
 var b=h("button",{class:"accSusBtn",onclick:function(){sel.s=s.id;sbs.forEach(function(z){z.classList.remove("sel");});b.classList.add("sel");SND.fx("tick");sync();}},
 h("img",{src:portrait(s.id+s.name,s.hat),alt:s.name,width:"46",height:"58"}),h("div",{},h("b",{},s.name),h("small",{},s.role)));
@@ -3447,18 +3492,18 @@ ov.close();finalize(true);return;}
 bump("wrongs",1);META.reqStreak=0;saveMeta();
 RUN.wrongsThisRun=(RUN.wrongsThisRun||0)+1;saveRun();
 RUN.att++;saveRun();addScore(-375,"acc");logLine("faute","Réquisition rejetée ("+RUN.att+") : "+wrong+" élément(s) faux. (−375)");
-stat.textContent="Le procureur refuse : "+wrong+" élément(s) sur trois ne tient pas. (−75 pts)";
+stat.textContent="Le procureur refuse : "+wrong+" élément(s) sur trois ne tient pas. (−375 pts)";
 sht.classList.remove("shake");void sht.offsetWidth;sht.classList.add("shake");SND.fx("err");
 if(RUN.att>=2&&!ab.isConnected)foot.append(ab);}},ic("gavel",14),"Prononcer la réquisition");
 function sync(){go.disabled=!(sel.s&&sel.m!==null&&sel.p);}
 var ab=h("button",{class:"btn bD sm",onclick:function(){ov.close();confirmBox({title:"Clore sans résoudre ?",text:"La vérité sera versée aux archives, sans gloire.",ok:"Clore",onOk:function(){finalize(false);}});}},"Clore sans résoudre");
-body.append(h("div",{class:"reqIntro"},h("b",{},"Seconde exigence — trois questions.")," Les fiches ne donnent aucun mobile : les enjeux s'entendent en interrogatoire. La pièce décisive est celle qui a produit l'analyse utilisée dans la déduction « ",h("b",{},cd?cd.title:"—")," ». Le récapitulatif ci-dessous permet de la retrouver."),
+body.append(h("div",{class:"reqIntro"},h("b",{},"La défense prend la parole."),h("i",{}," « Un moment, un lieu, une manière : admettons. Tout cela n'accuse personne. Montrez au tribunal l'épreuve sans laquelle aucun nom ne pourrait être prononcé, et dites pourquoi mon client aurait agi. »")),
 h("div",{class:"qBlock"},h("div",{class:"kick"},ic("user",12),"1 · Qui a commis le geste ?"),sr,
 h("div",{class:"qHelp"},"Relis les déductions : l'une d'elles nomme la personne, ou fait tomber son alibi écrit.")),
 h("div",{class:"qBlock"},h("div",{class:"kick"},ic("alert",12),"2 · Pourquoi ?"),mw,
-h("div",{class:"qHelp"},"Aucun mobile n'est écrit sur les fiches : pose à chacun la question en violet, en interrogatoire. Ici, les enjeux sont reformulés — retrouver la bonne case demande d'avoir écouté le suspect, pas de recopier sa phrase.")),
+h("div",{class:"qHelp"},"Personne n'avoue son propre enjeu. Relie le témoignage indirect au papier anonyme qui raconte la même histoire. Les notes de contexte ne rapportent ni ne coûtent de points : elles servent à comprendre les enjeux. Certaines propositions sont des leurres.")),
 h("div",{class:"qBlock"},h("div",{class:"kick"},ic("flask",12),"3 · Quelle pièce emporte la conviction ?"),pw,
-h("div",{class:"qHelp"},"Suis la ligne « "+(cd?cd.title:"—")+" » du récapitulatif : elle donne le code de l'analyse, donc la pièce qui l'a produite.")),
+h("div",{class:"qHelp"},"Quelle analyse matérielle rattache personnellement le suspect au geste ? Une bonne pièce ne confirme pas seulement un fait : elle permet d'écarter les deux autres suspects. Retrouve au Laboratoire l'épreuve qui a livré l'indice décisif.")),
 h("div",{class:"qBlock"},h("div",{class:"kick"},ic("thread",12),"Récapitulatif du fil"),rc));
 foot.append(stat,h("button",{class:"btn bh",onclick:ov.close},"Se retirer"),go);}
 if(RUN.mDone)phaseB();else phaseA();}
