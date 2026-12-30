@@ -3952,7 +3952,9 @@ if(ok)addScore(300,"acc");
 var bonus=RUN.tokens.intu*25+RUN.tokens.pre*50;if(ok&&bonus>0){addScore(bonus,"bonus");bump("bonuses",1);}
 var ex=Math.max(0,c.deductions.length-4),th0=D().stars[0]+ex*120,th1=D().stars[1]+ex*80,st=ok?(RUN.score>=th0?3:(RUN.score>=th1?2:1)):0;
 RUN.closed=true;RUN.verdict={ok:ok,stars:st,score:RUN.score,pts:Object.assign({},RUN.pts),att:RUN.att,date:Date.now()};
-ARCH.unshift({title:c.title,decor:c.decor,score:RUN.score,stars:st,ok:ok,daily:RUN.daily,diff:RUN.diff,date:Date.now(),special:c.specials||[],dur:Math.max(0,Math.round((Date.now()-(RUN.t0||Date.now()))/1000)),trap:!!RUN.trapLinked});
+ARCH.unshift({title:c.title,decor:c.decor,score:RUN.score,stars:st,ok:ok,daily:RUN.daily,diff:RUN.diff,date:Date.now(),special:c.specials||[],dur:Math.max(0,Math.round((Date.now()-(RUN.t0||Date.now()))/1000)),trap:!!RUN.trapLinked,verdict:RUN.verdict,case:{specials:c.specials||[],solution:c.solution,motives:c.motives,suspects:c.suspects.map(function(su){return{name:su.name,id:su.id};}),pieces:c.pieces.map(function(p){return{name:p.name,id:p.id};}),traps:(c.traps||[]).map(function(t){return{id:t.id,linked:!!(RUN.traps&&RUN.traps[t.id]&&RUN.traps[t.id].linked)};}),epilogue:c.epilogue,title:c.title,code:c.code}});
+if(ARCH.length>40){ARCH.length=40;}
+function a_trap(t){return t&&t.linked;}
 save("arch",ARCH);saveRun();played(c.decor);
 /* — stats cumulées pour succès — */
 bump("totalScore",Math.max(0,RUN.score));
@@ -4010,10 +4012,11 @@ if(RUN.stats.creux===0&&(RUN.stats.hints||0)===0&&(RUN.stats.precise||0)===0&&(R
 saveMeta();}
 else unlock("open");
 scanAch();saveRun();renderAll();vVerdict();SND.fx("stamp");setTimeout(function(){SND.fx(ok?"win":"err");},250);}
-function vVerdict(){var c=CASE,v=RUN.verdict;if(!v)return;
-var mob=innerWidth<=760,s=c.solution,cn=SU(s.suspect).name,sht=h("div",{class:mob?"drawer pSheet":"sheet pSheet"}),ov=mob?sheet(sht,{cls:"oDrawer"}):sheet(sht);
+function vVerdict(arch){var c=arch?arch.case:CASE,v=arch?arch.verdict:RUN.verdict;if(!v)return;
+var mob=innerWidth<=760,sht=h("div",{class:mob?"drawer pSheet":"sheet pSheet"}),ov=mob?sheet(sht,{cls:"oDrawer"}):sheet(sht);
+var s=c.solution,cn=(arch&&c.suspects?c.suspects.filter(function(x){return x.id===s.suspect;})[0]:SU(s.suspect))||{},cn=cn.name||"?",pN=(arch&&c.pieces?c.pieces.filter(function(x){return x.id===s.piece;})[0]:PC(s.piece))||{},pN=pN.name||"?";
 var spLines=h("div",{});(c.specials||[]).forEach(function(k,i){var o=(s.specials||[])[i]||{};
-spLines.append(h("div",{class:"truth",style:"margin-top:6px"},({menteur:"Témoin mensonger : ",complice:"Complice : ",gestes:"Geste du coupable : ",faux:"Indice planté : "})[k],h("b",{},k==="gestes"?o.gestures[0]:(k==="faux"?(CL(o.planted)?CL(o.planted).code+" — "+CL(o.planted).title:"?"):SU(o.who)?SU(o.who).name:"?"))));});
+spLines.append(h("div",{class:"truth",style:"margin-top:6px"},({menteur:"Témoin mensonger : ",complice:"Complice : ",gestes:"Geste du coupable : ",faux:"Indice planté : "})[k],h("b",{},k==="gestes"?o.gestures[0]:(k==="faux"?"l'indice du scellé recollé":(arch?(c.suspects?c.suspects.filter(function(x){return x.id===o.who;})[0]:null):SU(o.who)||{name:"?"}).name))));});
 /* — Bilan de la nuit : où le temps est allé, et dans quel ordre le fil s'est fait — */
 var tt=RUN.tabTime||{},ph=[["Lecture","textes"],["Interrogatoire","suspects"],["Laboratoire","pieces"],["Fil","fil"]];
 var reqT=Math.max(0,Math.round(((v.date||Date.now())-(RUN.reqT0||v.date||Date.now()))/1000));
@@ -4031,7 +4034,7 @@ if((RUN.labDurs||[]).length){var slow=RUN.labDurs.slice().sort(function(a,b){ret
 bilan.append(h("p",{class:"bAdvice"},advice.join(" ")));}
 var dl=RUN.dedLog||[];
 if(dl.length)bilan.append(h("div",{class:"bTlWrap"},h("b",{class:"bTlT"},"Le fil, dans l'ordre"),dl.map(function(e){var d=DD(e.id);return d?h("div",{class:"bTl"},h("span",{class:"bt"},"à "+mmss(e.t)),h("span",{style:"color:"+TYPES[d.type].color},TYPES[d.type].glyph+" "+TYPES[d.type].label),h("span",{},d.title)):null;})));
-var tl2=(c.traps||[]).filter(function(t){return RUN.traps&&RUN.traps[t.id]&&RUN.traps[t.id].linked;});
+var tl2=(arch?(c.traps||[]):(c.traps||[])).filter(function(t){return arch?(a_trap(t)):(RUN.traps&&RUN.traps[t.id]&&RUN.traps[t.id].linked);});
 if(tl2.length)bilan.append(h("p",{class:"bTrap"},ic("alert",12),(tl2.length===1?"Un fil piégé":"Deux fils piégés ou plus")+" relié(s) avant d'être démentis : "+Math.round(150*D().pen)+" points par fausse piste."));
 if((RUN.confDone||[]).length)bilan.append(h("p",{class:"bTrap"},ic("user",12),((RUN.confDone||[]).length===1?"Une confrontation":(RUN.confDone||[]).length+" confrontations")+" au box ont fait sortir un papier absent des documents."));
 var st=h("div",{class:"stars"});
@@ -4045,7 +4048,7 @@ sht.append(sHead("Rapport final · "+c.code,c.title,ov.close));
 if(mob)sht.classList.add("vDraw");
 sht.append(h("div",{class:"sbody"},
 h("div",{class:"vTop"},h("span",{class:"stamp "+(v.ok?"sR":"sG"),style:"font-size:22px"},v.ok?"Affaire classée":"Non résolu"),st,
-h("span",{class:"truth"},"Coupable : ",h("b",{},cn)," · Mobile : ",h("b",{},c.motives[s.motive].v)," · Pièce : ",h("b",{},PC(s.piece).name)),
+h("span",{class:"truth"},"Coupable : ",h("b",{},cn)," · Mobile : ",h("b",{},c.motives[s.motive].v)," · Pièce : ",h("b",{},pN)),
 spLines),
 h("table",{class:"vTable"},row("Extraits relevés",v.pts.txt||0),row("Épreuves (finesse)",v.pts.lab||0),row("Déductions & Matoku",v.pts.ded||0),
 row("Pénalités",v.pts.pen||0,(v.pts.pen||0)<0),row("Réquisition"+(v.att?" ("+v.att+" rejet)":""),v.pts.acc||0,(v.pts.acc||0)<0),
@@ -4171,7 +4174,8 @@ if(!ARCH.length)body.append(h("p",{class:"empty"},"Le bureau n'a encore rien cla
 ARCH.forEach(function(a){body.append(h("div",{class:"card arch"},
 h("div",{class:"archTop"},h("h4",{},a.title),h("span",{class:"tag "+(a.ok?"tD":"tS")},a.ok?"Classée":"Non résolue")),
 h("div",{class:"archMeta"},h("span",{},fD(a.date)),stars(a.stars,11),(DIFFS[a.diff]?h("span",{class:"tag d"+a.diff.charAt(0).toUpperCase()},DIFFS[a.diff].name):null),h("span",{class:"archScore"},fN(a.score)+" pts")),
-h("div",{},h("button",{class:"btn bh sm",onclick:function(){ov.close();replay(a.decor);}},ic("refresh",12),"Rouvrir ce décor"))));});}
+h("div",{style:"display:flex;gap:7px;flex-wrap:wrap"},h("button",{class:"btn bh sm",onclick:function(){ov.close();replay(a.decor);}},ic("refresh",12),"Rouvrir ce décor"),
+h("button",{class:"btn bh sm",onclick:function(){vVerdict(a);}},ic("journal",12),"Rapport"))));});}
 fill();
 dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("archive",12),"Mémoire"),h("h2",{class:"disp"},"Archives"),
 h("div",{class:"dstats"},h("div",{class:"dst"},h("b",{},fN(total)),h("span",{},"pts")),h("div",{class:"dst"},h("b",{},String(ARCH.length)),h("span",{},"dossiers")),h("div",{class:"dst"},h("b",{},String(META.plays)),h("span",{},"nuits")))),
