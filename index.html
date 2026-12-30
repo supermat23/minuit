@@ -210,6 +210,24 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 .labQuote p{font-size:13px;color:var(--dm);margin:3px 0;line-height:1.55}
 .labQuote small{color:var(--ft);font-size:11px;font-style:italic}
 .labEmpty{color:var(--ft);font-style:italic;font-size:13px}
+.bSortLbl{font-family:var(--mo);font-size:10px;color:var(--ft)}
+.bCard.tryBad{border-color:#ff4d5f;box-shadow:0 0 0 3px rgba(255,77,95,.35),0 10px 24px rgba(0,0,0,.5)}
+.bCard.tryType{border-color:#4fc8ff;box-shadow:0 0 0 3px rgba(79,200,255,.35),0 10px 24px rgba(0,0,0,.5)}
+.bCard.tryBad.sel{border-color:var(--am)}.bCard.tryType.sel{border-color:var(--am)}
+.bCardTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bTag{display:inline-flex;align-items:center;gap:4px;font-family:var(--mo);font-size:9.5px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.08);color:inherit}
+.bTag .ic{width:10px;height:10px}
+.bTag.h{background:rgba(255,176,32,.22);color:#6d4500}.bCard.lab .bTag.h{color:#0f4570}
+.bTag.p{background:rgba(79,200,255,.22)}
+.bTag.bad{background:rgba(255,77,95,.18);color:#a01828}.bTag.typ{background:rgba(79,200,255,.2);color:#0f4570}
+.node.tryBad:not(.sel){box-shadow:0 0 0 3px rgba(255,77,95,.6),0 11px 25px rgba(0,0,0,.6)}
+.node.tryType:not(.sel){box-shadow:0 0 0 3px rgba(79,200,255,.6),0 11px 25px rgba(0,0,0,.6)}
+.viewGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.viewOpt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:12px;border-radius:11px;border:1px solid var(--ln);background:var(--i2);color:var(--dm)}
+.viewOpt.on{border-color:var(--am);background:rgba(255,176,32,.1)}
+.viewOpt .ic{color:var(--am)}.viewOpt b{font-family:var(--dp);font-weight:400;font-size:15px;color:var(--tx)}.viewOpt span{font-size:12.5px;line-height:1.45}
+.viewChk{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--dm);margin-top:8px;cursor:pointer}.viewChk input{margin-top:3px;width:16px;height:16px;accent-color:var(--am)}
+@media(max-width:760px){.viewGrid{grid-template-columns:1fr}}
 .ntext{font-size:10.5px;line-height:1.35;margin-top:3px;color:#3b3120;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .node.lab .ntext{color:#1d3348}
 .board[data-size="0"] .ntext{-webkit-line-clamp:2;font-size:10px}
@@ -1796,7 +1814,7 @@ suspects:sus,docs:docs,pieces:pieces,clues:clues,deductions:ded,motives:mo,conte
 solution:sol,epilogue:fillS(D.epi,{c:cp.name,mot:motives[ci].i}),seed:seed,diffKey:dk,seq:seq||0,nS:nS,special:specials[0]||null,specials:specials,trap:trap,traps:traps,confronts:confronts,scene:scene,gN:gN};}
 /* ================= ÉTAT ================= */
 var SET=load("set",{sound:true,onb:false,diff:"inspecteur",board:{mode:"auto",size:1}});
-if(!SET||typeof SET!=="object")SET={sound:true,onb:false,diff:"inspecteur",board:{mode:"auto",size:1}};
+if(!SET||typeof SET!=="object")SET={sound:true,onb:false,diff:"inspecteur",board:{mode:"auto",size:1},filPop:"on"};
 if(!DIFFS[SET.diff])SET.diff="inspecteur";if(!SET.board)SET.board={mode:"auto",size:1};
 var ARCH=load("arch",[]);if(!Array.isArray(ARCH))ARCH=[];
 var META=load("meta",{deck:[],recent:[],plays:0,cases:0,games:{},types:{},closed:{},extracts:0,trained:{}});
@@ -2431,8 +2449,8 @@ VIEW.append(g);}
 var SCT=[[13,12],[47,10],[81,15],[16,36],[50,33],[84,40],[14,60],[48,57],[83,64],[24,82],[57,80],[86,86]];
 function vFil(){var c=CASE,mob=innerWidth<=760;
 var ids=found().filter(function(id){for(var i=0;i<RUN.ded.length;i++){var du=DD(RUN.ded[i]);if(du&&(du.a===id||du.b===id))return false;}return true;});
-if(SET.board.mode==="auto")SET.board.mode=mob?"liste":"free";
-if(["grid","free","liste"].indexOf(SET.board.mode)<0)SET.board.mode="free";
+if(SET.board.mode==="auto"||["grid","free","liste"].indexOf(SET.board.mode)<0){SET.board.mode=mob?"liste":"free";}
+if(SET.board.saved!==SET.board.mode){SET.board.saved=SET.board.mode;save("set",SET);}
 if(SET.board.size==null)SET.board.size=mob?0:1;
 var stx=h("span",{},"Relier : touche un indice, puis un autre."),bs=h("div",{class:"bstat"},ic("link",13),stx);
 var dc=h("span",{class:"dcount"},"Déductions "+RUN.ded.length+"/"+c.deductions.length);
@@ -2466,17 +2484,38 @@ buildDone();
 var listWrap=h("div",{class:"bListWrap",style:"display:none"}),listEl=h("div",{class:"bList"}),lf={k:"all",q:""},tip=null;
 (function(){var seg=h("div",{class:"seg"});[["all","Tous"],["tex","Textes"],["lab","Laboratoire"]].forEach(function(p){var b=h("button",{class:lf.k===p[0]?"on":"",onclick:function(){lf.k=p[0];var bs=seg.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",["all","tex","lab"][i]===lf.k);fillList();SND.fx("click");}},p[1]);seg.append(b);});
 var q=h("input",{class:"bSearch",type:"search",placeholder:"Chercher une heure, un lieu, un nom…","aria-label":"Chercher un indice",oninput:function(){lf.q=this.value;fillList();}});
-listWrap.append(h("div",{class:"bListTools"},seg,q));listWrap.append(listEl);})();
+var sb=h("div",{class:"seg bSort"});[["dec","Découverte"],["heure","Heure"],["lieu","Lieu"]].forEach(function(p){var b=h("button",{class:(lf.sort||"dec")===p[0]?"on":"",title:"Ordre des indices",onclick:function(){lf.sort=p[0];var bs=sb.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",["dec","heure","lieu"][i]===p[0]);fillList();SND.fx("click");}},p[1]);sb.append(b);});
+listWrap.append(h("div",{class:"bListTools"},seg,q,h("span",{class:"bSortLbl"},"Tri"),sb));listWrap.append(listEl);})();
+var PLACES=(function(){var D=DECORS.filter(function(d){return d.id===CASE.decor;})[0],U=UNI[D.uni];return [D.key,D.alt].concat(U.posts||[]).filter(Boolean);})();
+function hourKey(id){var t=CL(id).text,m,re=/(\d{1,2})h(\d{2})/g,mi=1e9;while((m=re.exec(t))){var v=Number(m[1])*60+Number(m[2]);if(v<720)v+=1440;if(v<mi)mi=v;}return mi;}
+function hourTxt(id){var m=/(\d{1,2})h(\d{2})/.exec(CL(id).text);return m?m[0]:null;}
+function placeName(id){var t=CL(id).text.toLowerCase();for(var i=0;i<PLACES.length;i++)if(t.indexOf(PLACES[i].toLowerCase())>=0)return PLACES[i];return null;}
+function placeKey(id){var t=CL(id).text.toLowerCase();for(var i=0;i<PLACES.length;i++)if(t.indexOf(PLACES[i].toLowerCase())>=0)return i;return 99;}
+function sortList(arr){if(lf.sort==="heure")return arr.slice().sort(function(a,b){return hourKey(a)-hourKey(b)||placeKey(a)-placeKey(b)||a.localeCompare(b);});if(lf.sort==="lieu")return arr.slice().sort(function(a,b){return placeKey(a)-placeKey(b)||hourKey(a)-hourKey(b)||a.localeCompare(b);});return arr;}
+
 function fillList(){listEl.innerHTML="";var qs=lf.q.trim().toLowerCase();
-var shown=ids.filter(function(id){var cu=CL(id);return (lf.k==="all"||cu.kind===lf.k)&&(!qs||(cu.text+" "+cu.title+" "+cu.source).toLowerCase().indexOf(qs)>=0);});
+var shown=sortList(ids.filter(function(id){var cu=CL(id);return (lf.k==="all"||cu.kind===lf.k)&&(!qs||(cu.text+" "+cu.title+" "+cu.source).toLowerCase().indexOf(qs)>=0);}));
 if(!shown.length)listEl.append(h("div",{class:"bempty"},ic("search",22),h("span",{},"Aucun indice ne correspond.")));
-shown.forEach(function(id){var cu=CL(id),card=h("div",{class:"bCard "+(cu.kind==="lab"?"lab":"tex")+(sel===id?" sel":""),tabindex:"0",role:"button","data-id":id,
+shown.forEach(function(id){var cu=CL(id),tk=tryKind(id),card=h("div",{class:"bCard "+(cu.kind==="lab"?"lab":"tex")+(sel===id?" sel":"")+(tk==="none"?" tryBad":tk==="type"?" tryType":""),tabindex:"0",role:"button","data-id":id,
 onclick:function(e){if(e.target.closest(".neye"))return;selectN(id);},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectN(id);}}},
 h("div",{class:"bCardH"},h("span",{class:"ncode"},cu.code),h("span",{class:"nkind"},cu.kind==="lab"?"LABO":"TEXTE"),cu.by&&SU(cu.by)?h("span",{class:"nwho"},ic("user",10),SU(cu.by).name.split(" ")[0]):null,
 h("button",{class:"neye","aria-label":"Lire l'indice en détail",onclick:function(e){e.stopPropagation();openClue(cu);},html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'+ICON.eye+"</svg>"})),
-h("b",{class:"bCardT"},cu.title),h("p",{class:"bCardX"},cu.text),h("div",{class:"bCardS"},cu.source));
+h("b",{class:"bCardT"},cu.title),h("p",{class:"bCardX"},cu.text),h("div",{class:"bCardS"},cu.source),h("div",{class:"bCardTags"},hourTxt(id)?h("span",{class:"bTag h"},ic("clock",10),hourTxt(id)):null,(lf.sort==="lieu"&&placeName(id))?h("span",{class:"bTag p"},ic("pin",10),placeName(id)):null,tk==="none"?h("span",{class:"bTag bad"},"Fil mort tenté avec la carte sélectionnée"):tk==="type"?h("span",{class:"bTag typ"},"Mauvaise nature tentée avec la carte sélectionnée"):null));
 listEl.append(card);});
 dc.textContent="Indices "+shown.length+"/"+ids.length+" · déductions "+RUN.ded.length+"/"+c.deductions.length;}
+/* Fenêtre présentant les vues du fil : une fois par affaire tant que « ne plus montrer » n'est pas coché */
+function filViewsPop(){var s=h("div",{class:"sheet sSm viewsPop"}),v=sheet(s),body=h("div",{class:"sbody"});
+function mini(mode,title,txt,icn){return h("button",{class:"viewOpt"+(SET.board.mode===mode?" on":""),onclick:function(){SET.board.mode=mode;SET.board.saved=mode;save("set",SET);SND.fx("click");v.close();BA.re();toast("Vue mémorisée : "+title+".","ok","grid");}},ic(icn,24),h("b",{},title),h("span",{},txt));}
+body.append(h("p",{style:"color:var(--dm);font-size:14px;line-height:1.6"},"Le tableau propose trois vues pour lire les indices sans ouvrir chaque fiche. Choisis celle qui te convient : elle reste mémorisée d'une affaire à l'autre, et le bouton « Vue… » la change à tout moment."));
+body.append(h("div",{class:"viewGrid"},
+mini("liste","Vue liste","Le texte entier de chaque indice, avec filtre, recherche et tri par heure ou par lieu. La plus comfortable pour recouper.","doc"),
+mini("grid","Vue grille","Toutes les fiches rangées en colonnes, trois lignes de texte sur chacune ; le texte complet au survol.","grid"),
+mini("free","Vue libre","Des fiches à placer soi-même sur le tableau, pour rapprocher celles qui se répondent.","gauge")));
+var cb=h("input",{type:"checkbox",onchange:function(){SET.filPop=this.checked?"off":"on";save("set",SET);}});
+body.append(h("label",{class:"viewChk"},cb,h("span",{},"Ne plus montrer cette fenêtre. Sinon, elle revient à chaque nouvelle affaire, la première fois que tu ouvres le fil.")));
+s.append(sHead("Le tableau — le fil","Trois vues pour lire les indices",v.close));s.append(body);
+s.append(h("div",{class:"sfoot"},h("span",{class:"grow"}),h("button",{class:"btn bh",onclick:v.close},"Plus tard")));}
+
 function hideTip(){if(tip){tip.remove();tip=null;}}
 function showTip(id,n){if(SET.board.mode==="liste")return;hideTip();var cu=CL(id),br=bd.getBoundingClientRect(),nr=n.getBoundingClientRect();
 tip=h("div",{class:"bTip "+(cu.kind==="lab"?"lab":"tex")},h("div",{class:"ntipH"},h("span",{class:"ncode",style:"position:static;transform:none"},cu.code),h("span",{class:"nkind"},cu.kind==="lab"?"LABO":"TEXTE"),h("b",{},cu.title)),h("p",{},cu.text),h("div",{class:"ntipS"},cu.source));
@@ -2505,10 +2544,10 @@ ids.forEach(function(id){var n=nodes[id];if(!n)return;var p=g?g[id]:pos(id);n.st
 function setS(t,a){bs.classList.toggle("ar",!!a);stx.textContent=t;}
 function des(){if(sel&&nodes[sel])nodes[sel].classList.remove("sel");sel=null;pend=null;markTries(null);if(typeof fillList==="function"&&SET.board.mode==="liste")fillList();
 setS(SET.board.mode==="grid"?"Vue grille : tout est visible. Touche deux fiches pour les relier.":(SET.board.mode==="liste"?"Vue liste : le texte entier de chaque indice, avec filtre et recherche. Touche deux fiches pour les relier.":"Relier : touche un indice, puis un autre."),false);redraw();}
-function markTries(id){ids.forEach(function(x){var n=nodes[x];if(!n)return;n.classList.remove("tryBad","tryType");});
-if(id==null||!RUN.tries)return;ids.forEach(function(x){if(x===id)return;var k=x<id?x+"|"+id:id+"|"+x;
-var t=RUN.tries[k];if(!t)return;var n=nodes[x];if(!n)return;
-if(t==="none")n.classList.add("tryBad");else if(t==="type")n.classList.add("tryType");});}
+/* Marques des essais ratés : seulement lorsqu'un indice est sélectionné — elles montrent lesquels des autres indices ont déjà été tentés avec lui (rouge = fil infondé, bleu = mauvaise nature). Sans sélection, aucune marque. */
+function tryKind(id){if(!RUN.tries||!sel||sel===id)return null;var k=sel<id?sel+"|"+id:id+"|"+sel,t=RUN.tries[k];return t||null;}
+function refreshTries(){ids.forEach(function(x){var n=nodes[x];if(!n)return;var t=tryKind(x);n.classList.toggle("tryBad",t==="none");n.classList.toggle("tryType",t==="type");});if(SET.board.mode==="liste")fillList();}
+function markTries(id){refreshTries();}
 function selectN(id){if(RUN.closed){openClue(CL(id));return;}
 if(!nodes[id])return;if(sel===id){des();return;}
 if(!sel){sel=id;nodes[id].classList.add("sel");SND.fx("pin");var cu0=CL(id);setS("« "+cu0.title+" » — "+(cu0.text.length>170?cu0.text.slice(0,170)+"…":cu0.text)+"  ▸ Choisis le second indice.",true);
@@ -2516,7 +2555,7 @@ if(SET.board.mode==="liste"){fillList();var cd0=listEl.querySelector('[data-id="
 markTries(id);pend=document.createElementNS("http://www.w3.org/2000/svg","path");pend.setAttribute("class","pend");redraw();}
 else{markTries(null);var a=sel,b=id;openLink(CL(a),CL(b),function(t){des();apply(a,b,t);},des);}}
 function penalty(a,b,amt,m,kind){RUN.dead++;RUN.stats.dead++;addScore(-amt,"pen");bump("deadFils",1);logLine("faute","Fil mort (−"+amt+" pts).");SND.fx("pen");toast(m+" (−"+amt+" pts)","err","x");
-if(kind){if(!RUN.tries)RUN.tries={};var k=a<b?a+"|"+b:b+"|"+a;RUN.tries[k]=kind;saveRun();}}
+if(kind){if(!RUN.tries)RUN.tries={};var k=a<b?a+"|"+b:b+"|"+a;RUN.tries[k]=kind;saveRun();refreshTries();}}
 function findTrap(a,b){return (c.traps||[]).filter(function(t){return (t.a===a&&t.b===b)||(t.a===b&&t.b===a);})[0]||null;}
 function linkTrap(tr){RUN.traps=RUN.traps||{};RUN.traps[tr.id]={linked:true,exposed:false};RUN.trapLinked=true;RUN.trapAt=Math.round((Date.now()-RUN.t0)/1000);saveRun();addScore(150,"ded");logLine("fil","Déduction : « "+tr.title+" » (+150).");
 buildDone();showTrap(tr);SND.fx("tie");setTimeout(function(){SND.fx("ded");},180);}
@@ -2537,7 +2576,7 @@ var trp=findTrap(a,b);
 if(trp&&RUN.traps&&RUN.traps[trp.id]&&RUN.traps[trp.id].exposed){toast("Ce fil a été démenti : l'indice "+CL(trp.b).code+" ne fait pas foi.","info","x");return;}
 if(trp){if(type!==trp.type){penalty(a,b,Math.round(PEN_TYPE*D().pen),"Bonne paire, mauvaise nature de lien.","type");return;}linkTrap(trp);return;}
 if(!d){penalty(a,b,Math.round(PEN_NONE*D().pen),"Ce fil ne mène nulle part.","none");return;}
-if(RUN.tries){var tk=a<b?a+"|"+b:b+"|"+a;delete RUN.tries[tk];saveRun();}
+if(RUN.tries){var tk=a<b?a+"|"+b:b+"|"+a;delete RUN.tries[tk];saveRun();}refreshTries();
 RUN.ded.push(d.id);RUN.dedLog=RUN.dedLog||[];RUN.dedLog.push({id:d.id,t:Math.round((Date.now()-RUN.t0)/1000)});saveRun();addScore(150,"ded");logLine("fil","Déduction : « "+d.title+" » (+150).");
 exposeTraps(d.tpl);
 if(d.unlockPiece)logLine("sys","Pièce déscellée : "+PC(d.unlockPiece).name+".");
@@ -2588,6 +2627,8 @@ if(!ids.length)bd.append(h("div",{class:"bempty"},ic("thread",34),
 h("p",{},"Le tableau est nu. Lis les documents et relève les passages probants, puis analyse les pièces au laboratoire. Les fiches crème viennent des textes, les bleues du laboratoire."),
 h("button",{class:"btn bA",onclick:function(){setTab("textes");}},ic("doc",14),"Ouvrir les textes")));
 VIEW.append(h("div",{class:"bhead"},bs,tools));VIEW.append(bd);VIEW.append(listWrap);VIEW.append(dzone);
+refreshTries();
+if(!RUN.filPop&&SET.filPop!=="off"){RUN.filPop=true;saveRun();setTimeout(filViewsPop,380);}
 var lg=h("div",{class:"legend"});
 TKEYS.forEach(function(k){lg.append(h("span",{class:"lg"},h("span",{class:"dot",style:"background:"+TYPES[k].color+";color:"+TYPES[k].color}),TYPES[k].label));});
 lg.append(h("span",{class:"lhint"},"Crème = texte, bleu = laboratoire. Les identifiants et les titres changent à chaque dossier et ne disent rien du contenu : seul le texte des indices permet de décider. Tous ne se relient pas : seules les paires des déductions tiennent ("+c.deductions.length+" cette nuit). Trois vues au choix : grille, libre (fiches déplaçables) et liste, qui montre le texte entier de chaque indice avec filtre et recherche. Au survol d'une fiche, son texte s'affiche en entier. Situe = une heure ET un lieu fixés ensemble ; Corrobore = deux sources qui confirment sans rien situer. Au choix du premier indice, un liseré rouge signale les essais infondés déjà tentés, un liseré bleu les bonnes paires mal qualifiées."));
@@ -4023,7 +4064,8 @@ h("span",{class:"grow"}),h("button",{class:"btn bA sm",onclick:function(){ov.clo
 function vDiff(o){o=o||{};var s=h("div",{class:"sheet sSm"}),v=sheet(s),body=h("div",{class:"sbody"}),cur=SET.diff||"inspecteur";
 body.append(h("p",{style:"color:var(--dm);font-size:14px;line-height:1.65"},o.start?"Choisis le régime de cette affaire : il s'applique dès l'ouverture du dossier — nombre de suspects et de déductions, fréquence des affaires inhabituelles, pénalités, jetons et objectifs.":"Le niveau s'applique à la prochaine affaire ouverte, dossier du jour compris. L'affaire déjà sur le bureau garde le sien."));
 Object.keys(DIFFS).forEach(function(k){var d=DIFFS[k],on=k===cur;
-body.append(h("button",{class:"diffOpt"+(on?" on":""),onclick:function(){SET.diff=k;save("set",SET);SND.fx("click");OVS.slice().forEach(function(x){x.close();});vDiff(o);}},
+body.append(h("button",{class:"diffOpt"+(on?" on":""),"data-k":k,onclick:function(){SET.diff=k;save("set",SET);SND.fx("click");var opts=body.querySelectorAll(".diffOpt");for(var i=0;i<opts.length;i++){var on2=opts[i].getAttribute("data-k")===k,tg=opts[i].querySelector("b .tag");opts[i].classList.toggle("on",on2);
+if(on2&&!tg)opts[i].querySelector("b").append(h("span",{class:"tag d"+k.charAt(0).toUpperCase()},o.start?"sélectionné":"en service"));else if(!on2&&tg)tg.remove();}}},
 h("b",{},d.name,on?h("span",{class:"tag d"+k.charAt(0).toUpperCase()},o.start?"sélectionné":"en service"):null),
 h("small",{},d.desc),
 h("span",{class:"dm"},"Structure : 3 à 5 suspects, 3 à 6 déductions, affaire inhabituelle une fois sur "+Math.round(1/d.sp)+" environ"+(d.sp2?" · deux particularités une fois sur "+Math.round(1/d.sp2):"")+(d.big?" · grille 4 × 4 et chronologie à six fragments":"")+"."),
