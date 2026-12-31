@@ -47,6 +47,7 @@ p,h1,h2,h3,h4,li,small,b,td,th{overflow-wrap:anywhere}
 .bname{font-family:var(--dp);font-size:20px;letter-spacing:.15em;display:block;line-height:1}
 .bsub{display:block;font-family:var(--mo);font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--ft);margin-top:3px}
 .chip{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--i3),var(--i2));font-family:var(--mo);font-size:11px;color:var(--dm);white-space:nowrap}
+.chip.viewMode{border-color:var(--am);background:linear-gradient(180deg,rgba(255,176,32,.18),rgba(255,176,32,.06));color:var(--am2)}
 .chip .ic{width:12px;height:12px;color:var(--am)}.chip b{color:var(--tx)}
 .ta{margin-left:auto;display:flex;align-items:center;gap:7px}
 .score{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:linear-gradient(180deg,#20325a,#141f3a);border:1px solid var(--la);font-family:var(--mo)}
@@ -345,6 +346,8 @@ h2.disp{font-family:var(--dp);font-size:21px;font-weight:400;margin-top:4px}
 @media(max-width:760px){.logrow{padding:8px 10px}.logrow p{font-size:12.5px}}
 .empty{color:var(--ft);font-style:italic;padding:24px;text-align:center}
 #ovls{position:fixed;inset:0;z-index:200;pointer-events:none}
+.ovl{--ovl:0}
+.ovl .drawer,.ovl .sheet{z-index:calc(1 + var(--ovl,0))}
 .ovl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:auto}
 .oback{position:absolute;inset:0;background:rgba(2,5,11,.8);backdrop-filter:blur(7px);opacity:0;transition:opacity .18s}\n@supports(-webkit-touch-callout:none){.oback{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,5,11,.88)}}
 .oDrawer .oback{background:rgba(2,5,11,.8);backdrop-filter:blur(7px)}
@@ -675,7 +678,9 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .accSus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .accSusBtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 7px;border-radius:11px;border:1.5px solid var(--ln);background:var(--i2);text-align:center;min-width:0}
 .accSusBtn img{width:46px;height:58px;border-radius:6px;flex:none}
-.accSusBtn b{font-size:11.5px;line-height:1.25}
+.accSusBtn b{font-size:11.5px;line-height:1.25;display:block}
+.accSusBtn b+small{margin-top:4px}
+.accSusBtn small{display:block}
 .accSusBtn small{font-family:var(--mo);font-size:8px;color:var(--ft);text-transform:uppercase}
 .accSusBtn.sel{border-color:var(--rd);background:rgba(255,77,95,.1);box-shadow:0 0 0 3px rgba(255,77,95,.12)}
 .accRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 13px;border-radius:9px;border:1.5px solid var(--ln);background:var(--i2);margin-bottom:6px;font-size:13px;line-height:1.45}
@@ -712,6 +717,10 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .vTop{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:13px}
 .stars{display:flex;gap:5px}
 .star{width:24px;height:24px;color:#8c7a54}.star.on{color:#8a5c00}.star.on svg{fill:currentColor}
+.howBox{margin:12px 0 2px;padding:12px 14px;border:1px dashed rgba(93,82,54,.5);border-radius:11px;background:rgba(255,255,255,.28)}
+.howBox h4{font-family:var(--dp);font-weight:400;font-size:13.5px;color:#6d4a00;margin:0 0 7px;display:flex;align-items:center;gap:6px}
+.howBox p{font-size:12.5px;line-height:1.6;color:#3a3122;margin:6px 0 0}
+.howBox p:first-of-type{margin-top:0}
 .vTable{width:100%;border-collapse:collapse;font-family:var(--mo);font-size:11.5px;margin:12px 0}
 .vTable td{padding:5px 4px;border-bottom:1px dashed rgba(93,82,54,.45);color:#3a3122}
 .vTable td:last-child{text-align:right;font-weight:700;color:#241c10}
@@ -1483,7 +1492,7 @@ function TPLS(){return [
  d:function(c){return{ti:["Le vêtement et la marque","Un signalement, une frappe"],tx:"Le témoin décrit "+c.sign+" ; le laboratoire relève « "+c.mark+" ». Ces deux traces appartiennent à "+c.name+"."};},note:"Son signe a été vu sur les lieux, et sa marque y a été relevée."},
 {k:"tool_i",fam:"tool",ty:"identifie",spine:true,usesAlibi:false,
  t:function(c){return{icon:"ticket",src:"Document · inventaire",x:"Un bordereau d'inventaire note que "+c.obj+" portait la référence « "+c.mark+" » — une référence nominative, attribuée à une seule personne du service."};},
- l:function(c){return{icon:"flask",src:"Laboratoire · analyse",x:"L'examen de "+c.obj+" révèle une usure caractéristique : la prise en main correspond à la morphologie et aux habitudes de la personne enregistrée sous « "+c.mark+" »."};},
+ l:function(c){return{icon:"flask",src:"Laboratoire · analyse",x:"L'examen "+dloc(c.obj)+" révèle une usure caractéristique : la prise en main correspond à la morphologie et aux habitudes de la personne enregistrée sous « "+c.mark+" »."};},
  d:function(c){return{ti:["L'objet et sa référence","Une prise en main nominative"],tx:"Le bordereau rattache "+c.obj+" à « "+c.mark+" » ; l'usure relevée au laboratoire confirme la même main. Cette personne, c'est "+c.name+"."};},note:"L'objet qu'elle manie porte sa référence, et l'usure le confirme."},
 {k:"alibi_c",fam:"alibi",ty:"contredit",spine:true,usesAlibi:true,
  t:null,
@@ -1507,7 +1516,7 @@ function TPLS(){return [
  d:function(c){return{ti:["Le poste concordant","Deux papiers, un poste"],tx:"Le document poinçonné et le registre d'affectation nomment tous deux « "+c.post+" ». Deux papiers indépendants, une seule affectation."};}},
 {k:"obj_c",fam:"object",ty:"corrobore",spine:false,usesAlibi:false,
  t:function(c){return{icon:"doc",src:"Document · note",x:"Une note de service mentionne que "+c.obj+" a été déplacé cette nuit-là, sans bon ni signature. Le fait est noté, pas expliqué."};},
- l:function(c){return{icon:"copy",src:"Laboratoire · comparaison",x:"Le laboratoire confirme le déplacement de "+c.obj+" : les marques de poussière et l'empreinte du support ne laissent aucun doute. Aucun bon n'existe."};},
+ l:function(c){return{icon:"copy",src:"Laboratoire · comparaison",x:"Le laboratoire confirme le déplacement "+dloc(c.obj)+" : les marques de poussière et l'empreinte du support ne laissent aucun doute. Aucun bon n'existe."};},
  d:function(c){return{ti:["L'objet déplacé","Deux traces d'un même transfert"],tx:"La note et l'examen matériel disent la même chose : "+c.obj+" a été déplacé sans bon. Deux sources, un seul fait."};}},
 {k:"key_i",fam:"access",ty:"identifie",spine:true,usesAlibi:false,
  t:function(c){return{icon:"key",src:"Document · registre",x:"Le registre des clés ne compte qu'un seul détenteur de la clé ouvrant "+c.key+" cette nuit-là : la référence « "+c.mark+" ». Personne d'autre n'a signé."};},
@@ -1712,7 +1721,7 @@ var decoyTxt=[
 {icon:"user",src:"Document · déposition",x:"Un témoin évoque "+oth.sign+" aperçu vers "+hB+", mais il ne jurait de rien et l'heure est douteuse."},
 {icon:"clock",src:"Document · consigne",x:"La consigne de service impose un rondage à "+hA+" à "+post+". Elle est affichée, pas signée."}];
 if(specials.indexOf("faux")>=0){var SF=SPS.filter(function(x){return x.kind==="faux";})[0];
-decoyTxt.push({icon:"user",src:"Document · signalement",x:"Un signalement anonyme assure avoir vu "+SF.who.sign+" près de "+D.key+" vers "+hR+". Personne ne l'a signé.",n:"Un signalement anonyme, sans témoin identifié, ne désigne personne."});}
+decoyTxt.push({icon:"user",src:"Document · signalement",x:"Un signalement anonyme assure avoir vu "+SF.who.sign+" près "+dloc(D.key)+" vers "+hR+". Personne ne l'a signé.",n:"Un signalement anonyme, sans témoin identifié, ne désigne personne."});}
 var decoyLab=[
 {icon:"wave",src:"Laboratoire · relevé",x:"Un relevé porte "+hB+" à "+altPlace+", mais l'appareil était déréglé : la trace est inutilisable."},
 {icon:"flask",src:"Laboratoire · analyse",x:"Le laboratoire conclut que "+pick(r,OTHER_G)+". Rien qui rejoigne le geste décrit cette nuit."},
@@ -1834,7 +1843,7 @@ var trap=traps[0]||null;
 var noteTxt="Les heures circulent : veille, consignes, appareils déréglés. Seules celles que deux sources donnent ensemble comptent. Les indices matériels viennent tous du laboratoire : chaque épreuve délivre ceux d'une déduction précise. Les titres et les codes ne disent rien du contenu.";
 if(confronts.length)noteTxt+=" Certains papiers ne sortent qu'au box : montre les relevés à celui qu'ils concernent.";
 if(specials.indexOf("faux")>=0)noteTxt+=" Méfie-toi des traces trop commodes : un indice peut avoir été planté.";
-return{decor:D.id,mpath:mpath,code:"Nº "+(hash(D.id+seed)%900+100),title:D.title,tag:D.tag,place:D.place,date:D.night,
+return{decor:D.id,mpath:mpath,motP:culpritMotive.p,motV:culpritMotive.v,code:"Nº "+(hash(D.id+seed)%900+100),title:D.title,tag:D.tag,place:D.place,date:D.night,
 brief:D.brief,note:noteTxt,
 suspects:sus,docs:docs,pieces:pieces,clues:clues,deductions:ded,motives:mo,contexts:contexts,perm:shuf(r,range(12)),finale:pieces[fin].id,
 solution:sol,epilogue:fillS(D.epi,{c:cp.name,mot:motives[ci].i}),seed:seed,diffKey:dk,seq:seq||0,nS:nS,special:specials[0]||null,specials:specials,trap:trap,traps:traps,confronts:confronts,scene:scene,gN:gN};}
@@ -1857,7 +1866,7 @@ if(!ACHS.got||typeof ACHS.got!=="object")ACHS.got={};if(typeof ACHS.merit!=="num
 var RUN=null,CASE=null,labTab="pieces",BA=null,CV=[],achRef=null,logFilter="all";
 SND.muted=!SET.sound;
 function D(){return DIFFS[(RUN&&RUN.diff)||SET.diff]||DIFFS.inspecteur;}
-function saveMeta(){save("meta",META);}function saveRun(){save("run",RUN);}function achN(){return Object.keys(ACHS.got).length;}
+function saveMeta(){save("meta",META);}function saveRun(){if(RUN&&RUN.viewMode)return;/* consultation : ne pas écraser l'affaire en cours */save("run",RUN);}function achN(){return Object.keys(ACHS.got).length;}
 function refill(){var d=shuf(rng((Date.now()^Math.floor(Math.random()*4294967295))>>>0),DECORS.map(function(x){return x.id;}));
 if(META.recent.length&&d[0]===META.recent[0]&&d.length>1){var j=1+Math.floor(Math.random()*(d.length-1)),t=d[0];d[0]=d[j];d[j]=t;}META.deck=d;}
 function nextDecor(){META.deck=META.deck.filter(function(id){return DECORS.some(function(d){return d.id===id;});});
@@ -1917,7 +1926,7 @@ if(o.cls==="oDrawer"&&mob2){var grip=h("div",{class:"dGrip"},h("i",{}));ct.prepe
 grip.addEventListener("pointerdown",function(e){gy=e.clientY;grip.setPointerCapture(e.pointerId);});
 grip.addEventListener("pointermove",function(e){if(gy==null)return;var d=e.clientY-gy;if(d>0)ct.style.transform="translateY("+Math.min(d,140)+"px)";});
 grip.addEventListener("pointerup",function(e){if(gy==null)return;var d=e.clientY-gy;gy=null;ct.style.transform="";if(d>60){var i2=OVS.length-1;if(i2>=0){OVS[i2].close();}}else SND.fx("click");});}
-w.append(b);w.append(ct);$("#ovls").append(w);document.documentElement.classList.add("lock");
+w.style.setProperty("--ovl",String(OVS.length));w.append(b);w.append(ct);$("#ovls").append(w);document.documentElement.classList.add("lock");
 var e={w:w,ok:o.dismiss!==false,shut:false};OVS.push(e);
 function close(){if(e.shut)return;e.shut=true;w.classList.remove("in");setTimeout(function(){w.remove();},200);
 var i=OVS.indexOf(e);if(i>-1)OVS.splice(i,1);if(!OVS.length)document.documentElement.classList.remove("lock");
@@ -2254,7 +2263,8 @@ x.strokeStyle="rgba(93,82,54,.55)";x.lineWidth=3;x.strokeRect(2,2,156,196);
 PORTS[id]=c.toDataURL();return PORTS[id];}
 var VIEW=$("#view");
 function renderTop(){$("#scoreVal").textContent=fN(RUN.score);$("#archBadge").textContent=ARCH.length||"";
-$("#caseLabel").textContent=RUN.daily?"Dossier du jour":"Nuit "+META.plays;$("#caseDate").textContent="";soundBtn();achBadge();}
+var chip=$("#caseChip");chip.classList.toggle("viewMode",!!RUN.viewMode);chip.title=RUN.viewMode?"Affaire en consultation (relecture) — « Nouvelle enquête » pour reprendre":"Ouvrir le dossier";
+$("#caseLabel").textContent=RUN.viewMode?"Consultation":(RUN.daily?"Dossier du jour":"Nuit "+META.plays);$("#caseDate").textContent="";soundBtn();achBadge();}
 function soundBtn(){var b=$("#soundBtn");if(!b)return;
 b.innerHTML='<span class="ic" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(SET.sound?ICON.sound:ICON.mute)+"</svg></span>";
 b.classList.toggle("on",!!SET.sound);b.classList.toggle("off",!SET.sound);
@@ -3896,7 +3906,7 @@ CASE.deductions.map(function(d){return h("tr",{},h("td",{},h("b",{},d.title)),h(
 h("td",{},(CL(d.a)?CL(d.a).code+" — "+CL(d.a).title:"?")));})));
 var sr=h("div",{class:"accSus"}),sbs=CASE.suspects.map(function(s){
 var b=h("button",{class:"accSusBtn",onclick:function(){sel.s=s.id;sbs.forEach(function(z){z.classList.remove("sel");});b.classList.add("sel");SND.fx("tick");sync();}},
-h("img",{src:portrait(s.id+s.name,s.hat),alt:s.name,width:"46",height:"58"}),h("div",{},h("b",{},s.name),h("small",{},s.role)));
+h("img",{src:portrait(s.id+s.name,s.hat),alt:s.name,width:"46",height:"58"}),h("div",{style:"margin-left:4px"},h("b",{},s.name),h("small",{},s.role)));
 sr.append(b);return b;});
 var mbs=[],mw=h("div",{});
 CASE.motives.forEach(function(m,i){var b=h("button",{class:"accRow",onclick:function(){sel.m=i;mbs.forEach(function(z){z.classList.remove("sel");});b.classList.add("sel");SND.fx("tick");sync();}},ic("alert",14),m.v);mbs.push(b);mw.append(b);});
@@ -3918,7 +3928,7 @@ CASE.clues.filter(function(cl){return cl.kind==="lab"&&cl.id!=="B0";}).forEach(f
 xh.append("Un indice matériel a été planté pour désigner quelqu'un. Le greffe et le laboratoire l'ont établi : lequel ?");}
 else{xl.append(ic(sp==="menteur"?"quote":"users",12),num+(sp==="menteur"?"Qui a menti dans sa déposition écrite ?":"Qui a secondé le coupable ?"));
 var xr=h("div",{class:"accSus"});
-CASE.suspects.forEach(function(su){var bt=h("button",{class:"accSusBtn",onclick:function(){xsel(si,su.id,bt,xbs);}},h("img",{src:portrait(su.id+su.name,su.hat),alt:su.name,width:"46",height:"58"}),h("div",{},h("b",{},su.name),h("small",{},su.role)));xbs.push(bt);xr.append(bt);});
+CASE.suspects.forEach(function(su){var bt=h("button",{class:"accSusBtn",onclick:function(){xsel(si,su.id,bt,xbs);}},h("img",{src:portrait(su.id+su.name,su.hat),alt:su.name,width:"46",height:"58"}),h("div",{style:"margin-left:4px"},h("b",{},su.name),h("small",{},su.role)));xbs.push(bt);xr.append(bt);});
 blk.append(xr);
 xh.append(sp==="menteur"?"Une déposition écrite est démentie par un relevé du laboratoire. Le mensonge ne fait pas le coupable : il désigne le témoin qui a menti.":"Le laboratoire a relevé deux jeux de traces sur les lieux. Le second n'est pas celui du coupable.");}
 blk.append(xh);xws.push(blk);xw.append(blk);});
@@ -3955,7 +3965,9 @@ if(ok)addScore(300,"acc");
 var bonus=RUN.tokens.intu*25+RUN.tokens.pre*50;if(ok&&bonus>0){addScore(bonus,"bonus");bump("bonuses",1);}
 var ex=Math.max(0,c.deductions.length-4),th0=D().stars[0]+ex*120,th1=D().stars[1]+ex*80,st=ok?(RUN.score>=th0?3:(RUN.score>=th1?2:1)):0;
 RUN.closed=true;RUN.verdict={ok:ok,stars:st,score:RUN.score,pts:Object.assign({},RUN.pts),att:RUN.att,date:Date.now()};
-ARCH.unshift({title:c.title,decor:c.decor,score:RUN.score,stars:st,ok:ok,daily:RUN.daily,diff:RUN.diff,date:Date.now(),special:c.specials||[],dur:Math.max(0,Math.round((Date.now()-(RUN.t0||Date.now()))/1000)),trap:!!RUN.trapLinked,verdict:RUN.verdict,case:{specials:c.specials||[],solution:c.solution,motives:c.motives,suspects:c.suspects.map(function(su){return{name:su.name,id:su.id};}),pieces:c.pieces.map(function(p){return{name:p.name,id:p.id};}),traps:(c.traps||[]).map(function(t){return{id:t.id,linked:!!(RUN.traps&&RUN.traps[t.id]&&RUN.traps[t.id].linked)};}),epilogue:c.epilogue,title:c.title,code:c.code}});
+ARCH.unshift({title:c.title,decor:c.decor,score:RUN.score,stars:st,ok:ok,daily:RUN.daily,diff:RUN.diff,date:Date.now(),special:c.specials||[],dur:Math.max(0,Math.round((Date.now()-(RUN.t0||Date.now()))/1000)),trap:!!RUN.trapLinked,run:(function(){try{return JSON.parse(JSON.stringify(RUN));}catch(e){return null;}})(),
+case_full:(function(){try{return JSON.parse(JSON.stringify(CASE));}catch(e){return null;}})(),
+verdict:RUN.verdict,case:{specials:c.specials||[],mpath:c.mpath||0,motP:c.motP||"",solution:c.solution,motives:c.motives,suspects:c.suspects.map(function(su){return{name:su.name,id:su.id};}),pieces:c.pieces.map(function(p){return{name:p.name,id:p.id};}),traps:(c.traps||[]).map(function(t){return{id:t.id,linked:!!(RUN.traps&&RUN.traps[t.id]&&RUN.traps[t.id].linked)};}),epilogue:c.epilogue,title:c.title,code:c.code}});
 if(ARCH.length>40){ARCH.length=40;}
 save("arch",ARCH);saveRun();played(c.decor);
 /* — stats cumulées pour succès — */
@@ -4017,6 +4029,15 @@ scanAch();saveRun();renderAll();vVerdict();SND.fx("stamp");setTimeout(function()
 function vVerdict(arch){var c=arch?arch.case:CASE,v=arch?arch.verdict:RUN.verdict;if(!v)return;
 var mob=innerWidth<=760,sht=h("div",{class:mob?"drawer pSheet":"sheet pSheet"}),ov=mob?sheet(sht,{cls:"oDrawer"}):sheet(sht);
 var s=c.solution,cn=(arch&&c.suspects?c.suspects.filter(function(x){return x.id===s.suspect;})[0]:SU(s.suspect))||{},cn=cn.name||"?",pN=(arch&&c.pieces?c.pieces.filter(function(x){return x.id===s.piece;})[0]:PC(s.piece))||{},pN=pN.name||"?";
+var mp=(c.mpath==null?CASE.mpath:c.mpath),mpP=(c.motP!=null?c.motP:(!arch&&CASE?CASE.motP:""))||"";mpP=mpP.replace(/«/g,"“").replace(/»/g,"”");/* guillemets internes en quotes, pour ne pas doubler les « » */
+var howMotive=[0,"La question violette de "+cn+" (« Qu'est-ce qui se jouait ? ») et un papier anonyme du dossier racontaient la même histoire : « "+mpP+" ».",
+1,"Aucun suspect ne parlait de son propre mobile. Un papier au nom de "+cn+", retrouvé dans ses affaires, le racontait : « "+mpP+" ».",
+2,"Aucun papier ne racontait ce mobile : seule la réponse orale de "+cn+" à la question violette le disait. Les papiers du dossier étaient des leurres.",
+3,"Un papier anonyme (« "+mpP+" ») et une expertise du laboratoire formaient la déduction « Le mobile » du fil : c'est elle qui l'établissait."][mp]||
+"La question violette d'un suspect et un papier du dossier se répondaient.";
+var critD=(!arch&&CASE)?DD(s.criterion):null,critTxt=critD?("La déduction « "+critD.title+" » ("+critD.a+" + "+critD.b+") identifiait "+cn+" : elle rattachait sa marque à l'acte."):"";
+var pieceHow="La pièce décisive (« "+pN+" ») était l'épreuve du laboratoire qui livrait justement l'indice de cette déduction : sans elle, aucun nom ne pouvait être prononcé.";
+var howBox=h("div",{class:"howBox"},h("h4",{},ic("eye",13),"Comment on les trouvait"),h("p",{},h("b",{},"Le mobile — "),"",howMotive),critTxt?h("p",{},h("b",{},"La preuve — "),critTxt):h("p",{},h("b",{},"La preuve — "),pieceHow));
 var spLines=h("div",{});(c.specials||[]).forEach(function(k,i){var o=(s.specials||[])[i]||{};
 spLines.append(h("div",{class:"truth",style:"margin-top:6px"},({menteur:"Témoin mensonger : ",complice:"Complice : ",gestes:"Geste du coupable : ",faux:"Indice planté : "})[k],h("b",{},k==="gestes"?o.gestures[0]:(k==="faux"?"l'indice du scellé recollé":(arch?(c.suspects?c.suspects.filter(function(x){return x.id===o.who;})[0]:null):SU(o.who)||{name:"?"}).name))));});
 /* — Bilan de la nuit : où le temps est allé, et dans quel ordre le fil s'est fait — */
@@ -4051,7 +4072,7 @@ if(mob)sht.classList.add("vDraw");
 sht.append(h("div",{class:"sbody"},
 h("div",{class:"vTop"},h("span",{class:"stamp "+(v.ok?"sR":"sG"),style:"font-size:22px"},v.ok?"Affaire classée":"Non résolu"),st,
 h("span",{class:"truth"},"Coupable : ",h("b",{},cn)," · Mobile : ",h("b",{},c.motives[s.motive].v)," · Pièce : ",h("b",{},pN)),
-spLines),
+spLines,howBox),
 h("table",{class:"vTable"},row("Extraits relevés",v.pts.txt||0),row("Épreuves (finesse)",v.pts.lab||0),row("Déductions & Matoku",v.pts.ded||0),
 row("Pénalités",v.pts.pen||0,(v.pts.pen||0)<0),row("Réquisition"+(v.att?" ("+v.att+" rejet)":""),v.pts.acc||0,(v.pts.acc||0)<0),
 row("Jetons gardés",v.pts.bonus||0),h("tr",{class:"total"},h("td",{},"Total"),h("td",{},fN(v.score)+" pts"))),
@@ -4176,7 +4197,7 @@ if(!ARCH.length)body.append(h("p",{class:"empty"},"Le bureau n'a encore rien cla
 ARCH.forEach(function(a){body.append(h("div",{class:"card arch"},
 h("div",{class:"archTop"},h("h4",{},a.title),h("span",{class:"tag "+(a.ok?"tD":"tS")},a.ok?"Classée":"Non résolue")),
 h("div",{class:"archMeta"},h("span",{},fD(a.date)),stars(a.stars,11),(DIFFS[a.diff]?h("span",{class:"tag d"+a.diff.charAt(0).toUpperCase()},DIFFS[a.diff].name):null),h("span",{class:"archScore"},fN(a.score)+" pts")),
-h("div",{style:"display:flex;gap:7px;flex-wrap:wrap"},h("button",{class:"btn bh sm",onclick:function(){ov.close();replay(a.decor);}},ic("refresh",12),"Rouvrir ce décor"),
+h("div",{style:"display:flex;gap:7px;flex-wrap:wrap"},h("button",{class:"btn bh sm",onclick:function(){ov.close();replayView(a);}},ic("refresh",12),"Rouvrir ce décor"),
 h("button",{class:"btn bh sm",onclick:function(){vVerdict(a);}},ic("journal",12),"Rapport"))));});}
 fill();
 dw.append(h("div",{class:"dwh"},h("div",{class:"grow"},h("div",{class:"kick"},ic("archive",12),"Mémoire"),h("h2",{class:"disp"},"Archives"),
@@ -4245,13 +4266,18 @@ s.append(h("div",{class:"sbody"},ib,ti,tx,dt));
 s.append(h("div",{class:"sfoot"},h("button",{class:"btn bh",onclick:ov.close},"Passer"),h("span",{class:"grow"}),nx));
 paint();}
 function busyThen(fn){var p=Object.keys(RUN.pieces).length||RUN.found.length||RUN.ded.length;
+if(RUN&&RUN.viewMode){fn();return;}/* consultation : pas d'abandon à proposer */
 if(!RUN.closed&&p>0)confirmBox({title:"Abandonner l'enquête ?",text:"Le dossier « "+CASE.title+" » restera inachevé.",ok:"Ouvrir un autre",onOk:fn});
 else fn();}
-function newCase(){busyThen(function(){vDiff({start:true,pick:function(){newRun(nextDecor());toast("Nouvelle enquête : « "+CASE.title+" » · niveau "+D().name+".","ok","folder");setTab("dossier");}});});}
+function leaveView(){if(RUN&&RUN.viewMode){var k=RUN._keep;delete RUN.viewMode;if(k&&k.decor){RUN=JSON.parse(JSON.stringify(k));CASE=buildCase(RUN.decor,RUN.seed,RUN.diff||SET.diff,RUN.seq||0);saveRun();}renderAll();toast("Retour à ton enquête en cours.","ok","folder");return !!k;}return false;}
+function newCase(){if(leaveView()){setTimeout(newCase,60);return;}busyThen(function(){vDiff({start:true,pick:function(){newRun(nextDecor());toast("Nouvelle enquête : « "+CASE.title+" » · niveau "+D().name+".","ok","folder");setTab("dossier");}});});}
 function dailyCase(){var id=DECORS[hash("minuit"+todayKey())%DECORS.length].id;
 if(RUN.daily&&RUN.decor===id&&!RUN.closed){toast("Le dossier du jour est déjà sur ton bureau.","info","moon");setTab("dossier");return;}
 busyThen(function(){vDiff({start:true,pick:function(){played(id);newRun(id,{daily:true,seed:hash("minuit"+todayKey())});setTab("dossier");}});});}
 function replay(id){busyThen(function(){vDiff({start:true,pick:function(){played(id);bump("replays",1);saveMeta();newRun(id);toast("Décor rouvert — tout est rebattu.","ok","refresh");setTab("dossier");}});});}
+/* Revoir une affaire close : l'affaire d'origine, telle qu'elle a été jouée, en consultation. */
+function replayView(a){(function(){if(a.run&&a.case_full&&a.case_full.decor){var keep=(function(){try{return JSON.parse(JSON.stringify(RUN));}catch(e){return null;}})();CASE=a.case_full;RUN=a.run;RUN._keep=keep;RUN.viewMode=true;delete RUN.closed;RUN.closed=true;RUN.tab="dossier";RUN.tabT=RUN.tabT||Date.now();saveRun();setTab("dossier");renderAll();toast("Affaire reprise en consultation — tout est tel que tu l'avais laissé.","ok","archive");}
+else{toast("Cette affaire ne peut être reprise qu'en nouvelle partie.","info","info");}})();}
 $("#brandBtn").addEventListener("click",function(){setTab("dossier");});
 $("#caseChip").addEventListener("click",function(){setTab("dossier");});
 $("#achBtn").addEventListener("click",vAch);
